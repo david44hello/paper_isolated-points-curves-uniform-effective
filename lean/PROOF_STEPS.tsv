@@ -1,0 +1,28 @@
+paper_id	lean_declaration	proof_module	summary
+Lemma 2.2(2)(a)	IsolatedPoints085.vandermonde_chart_cover	IsolatedPoints085/VandermondeCover.lean	prod_r sum_j x(r)_j T^j is a nonzero polynomial of degree <= dN; it cannot vanish at the dN+1 points 0..dN
+Lemma 2.2(2)(b) Step 2(b)	IsolatedPoints085.power_sums_eq_zero_iff	IsolatedPoints085/PowerSumCutout.lean	Newton (Mathlib mul_esymm_eq_sum) gives k e_k = 0, so e_1..e_d = 0; Vieta gives prod (T - a_r) = T^d
+Lemma 4.4	IsolatedPoints085.spectral_floor_selfAdjoint_of_isRoot	IsolatedPoints085/SpectralFloor.lean	product of the roots of a monic integer polynomial is a nonzero integer, so >= 1; each root >= 1/c^(n-1); Rayleigh bound via the spectral theorem
+Lemma 6.1(3)	IsolatedPoints085.perm_action_det	IsolatedPoints085/PermDeterminant.lean	Matrix.det_permutation + Equiv.Perm.sign_prodCongrLeft
+Remark 6.5(2)(a)	IsolatedPoints085.fermat_hyperplane_jacobian_independent	IsolatedPoints085/FermatSection.lean	a != 0 forces |z_1|=..=|z_4|=r, |z_5|^15 = 16 r^15, and 16|z_5| <= 4r: then 4^15*16 <= 1, false
+Lemma 6.1(1)	IsolatedPoints085.finrank_fixed_perm_action	IsolatedPoints085/ReidTaiFixed.lean	fixed vectors = functions constant on tau-orbits = (orbits -> K^m); orbit count = c (nat_card_quotient_sameCycle)
+Lemma 6.1(2)	IsolatedPoints085.parts_card_lt_of_ne_one	IsolatedPoints085/ReidTaiFixed.lean	tau != 1 has a cycle of length >= 2, so c = (d - |supp|) + #cycles < d
+Lemma 2.2(3)	IsolatedPoints085.lem_2_2_part3_numeric	IsolatedPoints085/Numerics.lean	C(e+4,4) >= 3e+2 by Pascal induction; C(5g-6+e,e) >= C(4+e,e)
+Lemma 2.2(2)(b) Step 2(b)	IsolatedPoints085.psum_eq_aeval_esymm	IsolatedPoints085/CutoutDegree.lean	strong induction on s with Newton (psum_eq_mul_esymm_sub_sum); e_i has weight i >= 1, so total degree <= s
+Lemma 2.2(2)(b)	IsolatedPoints085.chart_cutout_weight	IsolatedPoints085/ChowChart.lean	equations = Brill's (deg <= d+1) and R_{f,j} = sum_beta a_{f^j,beta} Q_beta (deg <= j sigma); at c = c(y), R_{f,j}(c) = sum_r f(y_r)^j; Newton cutout gives y_r in X
+Lemma 4.4	IsolatedPoints085.card_GL_two_g_zmod_three_lt	IsolatedPoints085/Numerics.lean	|GL_n(F_q)| = prod_{i<n} (q^n - q^i) < q^(n^2) (Mathlib card_GL_field)
+Lemma 2.2(2)(b) Step 2(b)	IsolatedPoints085.powerSumDegreeBound	IsolatedPoints085/PowerSumDegree.lean	univariate identity in K[u] for L_r = sum_j y_rj u_j; generic F_k has coefficients of degree <= 1; coefficient of u^beta is multinomial(beta) p_beta; divide in char 0
+Lemma 2.2(1)	IsolatedPoints085.chowCoord_eq_iff_perm	IsolatedPoints085/ChowInjective.lean	equal coordinates give equal Chow forms; evaluate at u = (1,t,..,t^(N-1)) with t separating the points; equal esymm gives equal multisets; fiberwise equivalence gives sigma
+Lemma 2.2	IsolatedPoints085.card_chartIndex	IsolatedPoints085/ChartCount.lean	{|gamma| <= d} ~ {|alpha| = d on N+1 variables} (prepend d - |gamma|) ~ Sym (Fin (N+1)) d; Sym.card_sym_eq_choose; remove gamma = 0
+Lemma 2.2(3)	IsolatedPoints085.tricanonical_chart_cutout	IsolatedPoints085/TricanonicalChart.lean	chart_cutout_weight_of_brill with N = 5g-6, sigma = 3; max(e+1,3e) = 3e < C(5g-6+e,e)-1 <= sigma_C; card_chartIndex
+Lemma 2.2(1)	IsolatedPoints085.chowCoord_fixed	IsolatedPoints085/ChowRational.lean	coefficients commute with ring maps (coeff_map); the product is symmetric (Equiv.prod_comp)
+Lemma 2.2(2)(b)	IsolatedPoints085.chart_cutout_weight_all	IsolatedPoints085/ChartsAll.lean	the U_m image equals symChart d G' with G' = G composed with g_m^{-1}(1, .); degrees preserved (degree-1 substitution); homogeneity; then chart_cutout_weight_of_brill
+Lemma 2.2(3)	IsolatedPoints085.tricanonical_chart_cutout_all	IsolatedPoints085/TricanonicalAll.lean	chart_cutout_weight_all with sigma = 3, then monotonicity and the numerical step
+Lemma 2.2(1)	IsolatedPoints085.chowCoord_rational_iff	IsolatedPoints085/ChowGalois.lean	<=: chowCoord_fixed + InfiniteGalois.mem_range_algebraMap_iff_fixed; =>: fixed coordinates give chowCoord (sigma y) = chowCoord y, then chowCoord_eq_iff_perm
+Theorem 3.1 Step 1	IsolatedPoints085.thm_3_1_step1	IsolatedPoints085/InputABridge.lean	number the chart coordinates by Fin M (card_chartIndex); tricanonical_chart_cutout_all gives weight sigma_C on chart U_m; apply hLang
+Lemma 2.2(2)(a)+(1)	IsolatedPoints085.rational_cycle_chart	IsolatedPoints085/RationalCover.lean	Vandermonde chart with all l_m != 0; transported points are scale-invariant and l_m has integer coefficients, so Gal-stability passes to y'; chowCoord_rational_iff
+Theorem 3.1 Step 1	IsolatedPoints085.thm_3_1_step1_cover	IsolatedPoints085/Step1Cover.lean	choose the per-chart families of thm_3_1_step1; rational_cycle_chart puts each rational cycle in some chart's K-points with l_m != 0
+Lemma 6.1(2)	IsolatedPoints085.reidTai_age	IsolatedPoints085/ReidTaiAge.lean	charpoly of a permutation matrix by cycle decomposition; Kronecker form for (K^m)^d; complex roots of X^l - 1; sum of r/l over r < l is (l-1)/2
+Lemma 4.4(2)	IsolatedPoints085.spectral_descent	IsolatedPoints085/SpectralDescent.lean	spectral floor gives ||x||^2 / c^(n-1) <= <x, Psi x> = d1 sum ||pi_i x||^2 <= s d1 U^2
+Lemma 4.2 (Appendix A)	IsolatedPoints085.tate_telescoping	IsolatedPoints085/TateTelescoping.lean	differences of h_k/4^k are bounded by c 4^-(k+1); summable; telescoping; compare with the geometric sum 1/3
+Lemma 4.6	IsolatedPoints085.chow_specialization	IsolatedPoints085/ChowSpecialization.lean	aeval of each linear factor: only the a and b terms survive (Fintype.sum_eq_add)
+Lemma 6.1(1)	IsolatedPoints085.finrank_diagonal	IsolatedPoints085/ReidTaiDiagonal.lean	the diagonal is the fixed space of the transposition (a b), which has d-1 cycles; finrank_fixed_perm_action
