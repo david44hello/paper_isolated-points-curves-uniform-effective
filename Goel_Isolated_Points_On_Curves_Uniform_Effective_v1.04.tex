@@ -1,0 +1,1206 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\graphicspath{{figures/}{../figures/}}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+
+\hypersetup{
+  pdftitle={Isolated Points on Curves Are Uniformly Bounded with Effective Heights in Every Degree},
+  pdfauthor={Dave Goel}
+}
+
+\setlist[enumerate]{leftmargin=2em,itemsep=2pt,topsep=3pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Br}{Br}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Der}{Der}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\Split}{Split}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Ch}{Ch}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\gon}{gon}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\age}{age}
+\DeclareMathOperator{\ack}{ack}
+\DeclareMathOperator{\indexop}{index}
+\DeclareMathOperator{\divop}{div}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\logHeight}{logHeight}
+\DeclareMathOperator{\coeffHeight}{coeffHeight}
+\DeclareMathOperator{\CutOutInWeight}{CutOutInWeight}
+\DeclareMathOperator{\Irred}{Irred}
+\DeclareMathOperator{\Regular}{Regular}
+\DeclareMathOperator{\GeneralType}{GeneralType}
+\DeclareMathOperator{\Dominates}{Dominates}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\AAff}{\mathbb{A}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\fp}{\mathfrak{p}}
+
+\title[Isolated points on curves are uniformly bounded]{Isolated Points on Curves Are Uniformly Bounded with Effective Heights in Every Degree}
+
+\author{Dave Goel}
+
+\subjclass[2020]{Primary 11G30, 11G50; Secondary 11G10, 14G05, 14G25, 14G40, 14J29}
+\keywords{isolated points on curves, uniform boundedness, effective heights, symmetric powers, Mordell--Lang conjecture, Bombieri--Lang conjecture, Chow forms, Rosati involution}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 9, 2026. This version: December 9, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+On a smooth projective curve of genus at least two over a number field, isolated algebraic points are those lying outside rational and positive-rank abelian-variety families; by Riemann--Roch every isolated point has degree at most the genus. Building on the 2026 uniform Lang, uniform torsion, effective Faltings, and hyperbolic height theorems of Alp\"oge and an anonymous collaborator, we prove explicit rank-free uniform bounds on all isolated points of every degree---including points inside positive-dimensional rank-zero abelian translates even in the presence of arbitrary rational and positive-rank abelian loci---together with explicit effective height bounds and an effective algorithm computing a finite superset with no rank restriction. Using the same geometric framework, we establish uniform rank-free bounds and effective heights for symmetric-power Mordell--Lang on subvarieties of abelian varieties, and uniform bounded-degree Bombieri--Lang theorems in every dimension at least two.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Building directly on four theorems of Alp\"oge and an anonymous collaborator~\cite{Alp26} on uniform Lang decomposition, uniform torsion of abelian varieties, effective Faltings cosets, and hyperbolic projective heights (recalled in Section~\ref{sec:foundations}), we prove four uniform and effective Diophantine theorems over number fields: rank-free uniform bounds and structural decomposition for all isolated points on curves of genus $g \ge 2$; explicit effective height bounds and a certified bounding algorithm for all isolated degree-$\le d$ points with no rank restriction; uniform rank-free symmetric-power Mordell--Lang bounds and effective heights on closed subvarieties of abelian varieties; and uniform degree-$\le d$ Bombieri--Lang theorems in dimensions $m \ge 2$.
+
+On a smooth projective curve $C/K$ of genus $g \ge 2$, closed points $x \in C$ of exact residue degree $e = [K(x):K] \le d$ embed via their Galois-orbit divisors $E_x$ into the $e$-th symmetric power $\Sym^e C(K)$, which maps via the Abel--Jacobi morphism $\alpha_e^{\Pic} : \Sym^e C \to \Pic^e(C)$ onto $W_e^{\Pic^e}(C) \subseteq \Pic^e(C)$. Infinite families of degree-$e$ divisors arise from only two geometric sources~\cite{Fal91,AH91,Fre94,BELOV19,VV26}: positive-dimensional linear systems $|D| \cong \PP^r_K$ ($\PP^1$-parametrized; a divisor with $h^0(C,\cO_C(E)) = 1$ is called \emph{$\PP^1$-isolated}) and positive-rank translates $[E] + A \subseteq W_e^{\Pic^e}(C)$ of $K$-abelian subvarieties $A \subseteq \Jac(C)$ (AV-parametrized; a translate is called \emph{$K$-dense} if $A(K)$ is Zariski-dense in $A$). Points outside both families are called \emph{isolated}; an isolated point $x$ of degree $e$ is called \emph{Ueno} if $[E_x]$ lies in a positive-dimensional translate of a rank-$0$ abelian subvariety inside $W_e^{\Pic^e}(C)$, and \emph{non-Ueno} otherwise. A closed point of degree $e$ is \emph{sporadic} if $C$ has only finitely many closed points of degree $\le e$. While Faltings's theorem~\cite{Fal91} yields finiteness of isolated points on each fixed curve~\cite{BELOV19,VV26}, uniform bounds previously either assumed the weak Lang conjecture together with high gonality $\gon_{\overline{\QQ}}(C) > 2d$~\cite[Corollary~3.4]{AV96} (cf.~\cite{CHM97,Pac97}) or depended on the Mordell--Weil rank $r = \rk \Jac(C)(K)$ on non-Ueno loci~\cite{DGH21,GGK26,VV26}; Viray and Vogt~\cite[\S 7.3.1, p.~38]{VV26} note that extending uniform bounds to Ueno isolated points ``remains open'' and highlight computing isolated points when $\rk \Jac(C)(K) > 0$ as an active frontier~\cite[\S 7.3.2]{VV26}. Figure~\ref{fig:before-after} illustrates our geometric resolution inside $W_e^{\Pic^e}(C)$, and Table~\ref{tab:comparison} summarizes all four main theorems.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_before_after.pdf}
+  \caption{Degree-$e$ points in the Abel--Jacobi image $W_e^{\Pic^e}(C) \subseteq \Pic^e(C)$ ($1 \le e \le d$) for a curve $C/K$ of genus $g \ge 2$, before and after this work. \textbf{Left (Before):} outside excluded $\PP^1$-fibers and positive-rank translates $[E] + A_+$,~\cite{Alp26} settles $d = 1$ counts and heights while prior $d \ge 2$ uniform counts on non-Ueno isolated points depended on $\rk \Jac(C)(K)$~\cite{DGH21,GGK26,VV26} (or assumed Lang's conjecture for $\gon > 2d$~\cite{AV96}), and Ueno uniformity and $d \ge 2$ effective heights remained open~\cite[\S 7.3]{VV26}. \textbf{Right (After, building on~\cite{Alp26}):} Theorems~\ref{thm:curves-uniform} and~\ref{thm:effective-heights} establish rank-free uniform counts, uniformly bounded covering translates, and explicit effective heights across all isolated points of every degree ($d \le g$).}
+  \label{fig:before-after}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.22}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}@{}}
+    \toprule
+    \textbf{Diophantine Problem} & \textbf{Before (Prior Literature \&~\cite{Alp26})} & \textbf{After (This Paper)} \\
+    \midrule
+    Isolated points on curves ($g \ge 2$) &
+    Rank-dependent bounds on non-Ueno loci~\cite{DGH21,GGK26,VV26} (Ueno uniformity ``remains open''~\cite[\S 7.3.1]{VV26}); bounds for $\gon > 2d$ under the weak Lang conjecture~\cite{AV96}; affine uniform Lang and uniform torsion~\cite{Alp26}. &
+    Explicit rank-free uniform bound on all isolated points of degree $\le d$---and across all degrees by setting $d = g$---even with arbitrary $\PP^1$- and AV-loci; uniform decomposition, total count when finite, and uniform bounds across modular curves $X_H$ of fixed genus $g$ (Theorem~\ref{thm:curves-uniform}, Corollaries~\ref{cor:finite-curves}--\ref{cor:modular-curves}, Remark~\ref{rem:all-degrees}). \\
+    \addlinespace[3pt]
+    Effective heights for isolated points on curves &
+    Qualitative finiteness~\cite{Fal91,Fre94,BELOV19,KV25,VV26}; $d = 1$ and Jacobian coset height foundations~\cite{Alp26}; no effective height bound or positive-rank algorithm for $d \ge 2$ or Ueno rank-$0$ translates~\cite[\S 7.3.2]{VV26}. &
+    Explicit computable height bound for every $K$-isolated degree-$\le d$ point with no rank restriction, covering positive-dimensional rank-$0$ translates via Poincar\'e--Rosati descent and non-degenerating fiber height inversion, plus a Gr\"obner-certified bounding algorithm (Theorem~\ref{thm:effective-heights}, Corollary~\ref{cor:algorithm}). \\
+    \addlinespace[3pt]
+    Symmetric-power Mordell--Lang ($X \subseteq A$) &
+    Classical $d=1$ Mordell--Lang~\cite{Fal91}, rank-dependent uniform $d=1$ bounds for finite-rank $\Gamma \subset A(\CC)$~\cite{GGK26}, and $d=1$ off-coset height bounds~\cite{Alp26}; no uniform rank-free $A(K)$ bounds or effective heights for degree-$d$ zero-cycles or sumsets $X^{(d)}$. &
+    Explicit uniform rank-free bounds on summation-isolated degree-$d$ zero-cycles and maximal $K$-dense positive-rank translates in $X^{(d)}$ (independent of the number of addition laws), plus effective Bost--Gillet--Soul\'e slicing heights given defining equations of $X^{(d)}$ (Theorems~\ref{thm:sym-ml}, \ref{thm:sym-ml-translates}, \ref{thm:sym-ml-heights}). \\
+    \addlinespace[3pt]
+    Degree-$\le d$ Bombieri--Lang in dim $m \ge 2$ &
+    Canonical singularities and $\kappa(\Sym^e X) = e\,\kappa(X)$ for smooth general-type $X$ ($\dim X \ge 2$)~\cite{AA03}; affine uniform Lang and hyperbolic projective height bounds~\cite{Alp26}. &
+    All-DVR valuation-theoretic general-type transfer pairing~\cite{AA03} with Lemma~\ref{lem:general-type-equiv} (Theorem~\ref{thm:sym-general-type}); uniform proper hypersurface, special-locus cover, total degree-$\le d$ count when the special locus is empty, direct Input~D Brody-hyperbolic heights on $\Sym^e X$, and rational sharpness examples (Theorem~\ref{thm:higher-dim-bl}, Remark~\ref{rem:sharpness}). \\
+    \bottomrule
+  \end{tabular}
+  \caption{Summary of prior results (including the foundational inputs of~\cite{Alp26}) and the four uniform and effective Diophantine theorems established in this paper.}
+  \label{tab:comparison}
+\end{table}
+
+\subsection{Main results}\label{subsec:main-results}
+
+We summarize our four main theorems here; exact explicit bounds in terms of the Ackermann function (defined in Section~\ref{subsec:inputs}) and full hypotheses appear in Sections~\ref{sec:curves-uniform}--\ref{sec:higher-dim}. Throughout, $K \subset \overline{\QQ}$ is a number field of degree $[K : \QQ] \le D$.
+
+\begin{theorem}[Uniform boundedness and decomposition for isolated points on curves; see Theorem~\ref{thm:curves-uniform}]\label{thm:intro-1}
+For all integers $g \ge 2$, $d \ge 1$, and $D \ge 1$, there exist explicit computable constants $N_{\mathrm{AV}}(g,e,D)$, $B_{\mathrm{iso}}(g,e,D)$, and $B_{\mathrm{iso}}^{\le d}(g,d,D) = \sum_{e=1}^d B_{\mathrm{iso}}(g,e,D)$ such that for every number field $K$ with $[K:\QQ] \le D$ and every smooth projective geometrically integral curve $C/K$ of genus $g$:
+\begin{enumerate}
+  \item For each $1 \le e \le d$, $\Sym^e C(K)$ is covered by the $K$-rational Abel--Jacobi preimages of at most $N_{\mathrm{AV}}(g,e,D)$ positive-rank $K$-abelian-subvariety translates in $W_e^{\Pic^e}(C)$, together with at most $B_{\mathrm{iso}}(g,e,D)$ positive-dimensional $K$-rational complete linear systems $|D_\ell|$ and at most $B_{\mathrm{iso}}(g,e,D)$ $\PP^1$-isolated effective divisors (containing all isolated effective divisors of degree $e$). Moreover, $W_e^{\Pic^e}(C)$ contains at most $B_{\mathrm{iso}}(g,e,D)$ maximal $K$-dense positive-rank $K$-abelian-subvariety translates $[E] + A \subseteq W_e^{\Pic^e}(C)$ ($E \in \Sym^e C(K)$).
+  \item Even in the presence of arbitrary $\PP^1$-parametrized and positive-rank AV-parametrized loci, the number of isolated closed points of degree $\le d$ on $C$ satisfies
+  \[
+    \#\bigl\{x \in C \text{ closed} : [K(x):K] \le d \text{ and } x \text{ is isolated}\bigr\} \;\le\; B_{\mathrm{iso}}^{\le d}(g,d,D).
+  \]
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:intro-1} eliminates both the Mordell--Weil rank dependence of prior non-Ueno bounds~\cite{DGH21,GGK26,VV26} and the high-gonality restriction $\gon_{\overline{\QQ}}(C) > 2d$ used under the weak Lang conjecture in~\cite[Corollary~3.4]{AV96}, upgrading the fixed-curve finiteness results of~\cite{Fal91,AH91,DF93,Fre94,BELOV19,KV25,Ter26} to rank-free uniform bounds at fixed genus, and extending the $d = 1$ uniform counts of~\cite{CHM97,Pac97} (given~\cite{Alp26}) to all isolated points of every degree. By Riemann--Roch, every effective divisor of degree $e \ge g + 1$ is $\PP^1$-parametrized~\cite[Corollary~4.1.2]{VV26}, so taking $d = g$ in Theorem~\ref{thm:intro-1}(2) bounds \emph{all} isolated closed points of \emph{every} degree on $C/K$ uniformly by $B_{\mathrm{iso}}^{\le g}(g, g, D)$ (Remark~\ref{rem:all-degrees}), settling the open uniformity question of~\cite[\S 7.3.1, p.~38]{VV26} across both non-Ueno and Ueno isolated points. Theorem~\ref{thm:intro-1} also yields immediate uniform total bounds whenever a curve has finitely many degree-$\le d$ points (Corollary~\ref{cor:finite-curves}) and bounds on all isolated and sporadic degree-$\le d$ points that are uniform across all modular curves $X_H$ of fixed genus $g \ge 2$ (Corollary~\ref{cor:modular-curves}).
+
+\begin{theorem}[Effective heights and algorithm for isolated points on curves; see Theorem~\ref{thm:effective-heights} and Corollary~\ref{cor:algorithm}]\label{thm:intro-2}
+For every $d \ge 1$ and every smooth projective geometrically integral curve $C \subset \PP^m_K$ of genus $g \ge 2$ over $K$ ($[K:\QQ] \le D$) equipped with a finite extension $K_1 / K$ of degree at most $6g - 6$ (with discriminant $\Delta_{K_1}$) containing a basepoint $P_0 \in C(K_1)$ and a presented curve-and-Jacobian model $(C \subset \PP^m_K, \Jac(C) \subset \PP^r_K, P_0 \in C(K_1))$ of arithmetic complexity at most $\Gamma \ge 3$ (Definition~\ref{def:complexity}), every $K$-isolated closed point $x \in C(\overline{K})$ of degree $\le d$---with no restriction on $\rk \Jac(C)(K)$ and including Ueno points lying in positive-dimensional rank-$0$ translates inside $W_e^{\Pic^e}(C)$---satisfies an explicit computable absolute Weil height bound
+\[
+  h_{\PP^m}(x) \;\le\; H_{\mathrm{eff}}(g, d, D, \Gamma, |\Delta_{K_1}|).
+\]
+Consequently, an effective algorithm computes a certified finite superset $\cS(C,d) \subset C(\overline{K})$ containing all $K$-isolated closed points of degree $\le d$ on $C$, and outputs the exact set whenever $W_e^{\Pic^e}(C)$ contains no positive-dimensional $K$-abelian translates for $1 \le e \le d$.
+\end{theorem}
+
+\begin{theorem}[Uniform symmetric-power Mordell--Lang and effective heights; see Theorems~\ref{thm:sym-ml}, \ref{thm:sym-ml-translates}, and \ref{thm:sym-ml-heights}]\label{thm:intro-3}
+Let $A/K \subseteq \PP^N_K$ be a $g$-dimensional abelian variety cut out in degree $\le \sigma$ with a complete system of $K$-rational addition laws of bidegree $\le (\delta_A,\delta_A)$ (for any symmetric ample line bundle $\cM$ on $A$, the embedding $|\cM^{\otimes 4}|$ achieves degree~$2$ for $A$ and $\delta_A = 2$ by~\cite{Mum70,LR85}), and let $X \subseteq A$ be a closed $K$-subvariety cut out in degree $\le \sigma$. For every $d \ge 1$, let $\sigma_d : \Sym^d X \to X^{(d)} \subseteq A$ be the summation morphism, and call $E \in \Sym^d X(K)$ \emph{summation-isolated} if $\sigma_d(E)$ lies in no positive-rank $K$-abelian translate inside $X^{(d)}$ and $E$ is an isolated point of its geometric fiber $\sigma_d^{-1}(\sigma_d(E))$. Then both the set $\Sym^d X(K)_{\mathrm{iso}}$ of summation-isolated degree-$d$ zero-cycles and the set $\cM_{\mathrm{AV}}^{\mathrm{dense}}(X^{(d)}, K)$ of maximal $K$-dense positive-rank $K$-abelian translates in $X^{(d)}$ satisfy explicit uniform rank-free bounds (independent of the number of addition laws). Furthermore, under effective presentation data, every summation-isolated cycle $E \in \Sym^d X(K)_{\mathrm{iso}}$ satisfies an explicit computable height bound for all points in $\supp(E)$.
+\end{theorem}
+
+\begin{theorem}[Uniform degree-$\le d$ Bombieri--Lang in higher dimensions; see Theorems~\ref{thm:sym-general-type} and \ref{thm:higher-dim-bl}]\label{thm:intro-4}
+Let $X \subset \PP^N_K$ be a projective geometrically integral variety of general type of dimension $m \ge 2$ cut out in degree $\le \sigma$, and for $1 \le e \le d$ embed $\Sym^e X \hookrightarrow \PP^{M(N,e)}_K$ via the Chow form (where $M(N,e) = \binom{N+e}{e} - 1$). Then $\Sym^e X$ satisfies the all-DVR valuation-theoretic general-type property of~\cite{Alp26} (that is, its function field admits pluricanonical differentials that are regular at every discrete valuation ring, equivalent to classical general type on smooth models by Lemma~\ref{lem:general-type-equiv}), and for every $1 \le e \le d$:
+\begin{enumerate}
+  \item all of $\Sym^e X(K)$ lies in a single proper hypersurface of $\Sym^e X$ of uniformly bounded degree $\le B_e(N,\sigma,D) + 1$;
+  \item $\Sym^e X(K)$ is covered by at most $(eN+1)B_e(N,\sigma,D)$ proper irreducible subvarieties not dominating any positive-dimensional variety of general type;
+  \item if the special locus $\Sp(\Sym^e X)$ (the union of all positive-dimensional subvarieties of $\Sym^e X_{\overline{\QQ}}$ not of general type) is empty for $1 \le e \le d$, then $|\{P \in X \text{ closed} : [K(P):K] \le d\}| \le \sum_{e=1}^d (eN+1)B_e(N,\sigma,D)$;
+  \item if $\Sym^e X_{\CC}$ is Brody hyperbolic, every $y \in \Sym^e X(K)$ satisfies an explicit effective Chow height bound.
+\end{enumerate}
+\end{theorem}
+
+Explicit rational examples---the smooth octic double plane $w^2 = x^8 + y^8 + z^8$~\cite{CCPV25} and the smooth Brody-hyperbolic Fermat hyperplane section $\{\sum_{i=1}^5 z_i^{16} = 0\} \cap \{z_1+z_2+z_3+z_4+16z_5 = 0\} \subset \PP^4_\QQ$ after~\cite{Gre75,SZ02}---show that Theorem~\ref{thm:intro-4} controls the \emph{cycle locus} in $\Sym^e X$ rather than point support in $X$, and that Brody hyperbolicity of $X$ alone cannot replace Brody hyperbolicity of $\Sym^e X$ (Remark~\ref{rem:sharpness}).
+
+\subsection{Overview of the proof architecture}\label{subsec:overview}
+
+The four main theorems are built from a compact set of geometric and arithmetic-geometric constructions linking the inputs of~\cite{Alp26} to symmetric powers and sumsets (Figure~\ref{fig:architecture}):
+\begin{itemize}
+  \item \emph{Vandermonde Chow-form affine cover and uniform cutout weight (Lemma~\ref{lem:chow-cutout}, feeding Sections~\ref{sec:curves-uniform} and~\ref{sec:higher-dim}).} The Chow-form embedding $\iota_{N,d} : \Sym^d(\PP^N) \hookrightarrow \PP^{M(N,d)}$ is covered by $dN + 1$ explicit $\QQ$-rational $\SL_{N+1}(\QQ)$-translates of a single chart via Vandermonde linear forms. Combining Brill--Gordan equations (degree $d+1$) with formal-logarithm power-sum identities bounds the affine cutout weight of $\Sym^d X$ uniformly by $\delta(N,\sigma,d) = \max(d+1, d\sigma)$---and for any curve of genus $g \ge 2$ under $|3K_C|$ (cutout weight $\delta(5g-6, 3, e) = 3e$), yields the joint Input~A parameter $\sigma_C(g,e,D) = \max(M(5g-6,e), D)$.
+  \item \emph{Galois-Intersection-Torsion Descent (Sections~\ref{sec:curves-uniform} and \ref{sec:sym-ml}).} Applying the uniform Lang decomposition of~\cite{Alp26} on the Vandermonde charts of $\Sym^e C$ (Section~\ref{sec:curves-uniform}) or on the projective charts of the sumset $X^{(d)} \subseteq A \subseteq \PP^N$ via weighted-degree B\'ezout bounds on the iterated addition graph $\Gamma_d$ (Lemmas~\ref{lem:weighted-bezout}--\ref{lem:fiber-cutout}, Section~\ref{sec:sym-ml}) reduces to non-dominating subvarieties. Ueno's theorem forces their images in the ambient abelian variety to be geometric translates $[E_0] + A_Z$; intersecting all Galois conjugates $H_Z = \bigcap_{\sigma \in G_K} \sigma(A_Z)$ and applying uniform torsion~\cite{Alp26} to the quotient by $H_Z^0$ and to rank-$0$ cores yields complete rank-free control of isolated points and maximal $K$-dense translates.
+  \item \emph{Poincar\'e--Rosati Eigenvalue Descent and non-degenerating fiber inversion (Section~\ref{sec:effective-heights}, Section~\ref{subsec:sym-ml-heights}, and Appendix~\ref{app:height-transfers}).} To bound heights of Ueno isolated points lying inside positive-dimensional rank-$0$ translates $P_1 + H \subseteq W_e$, we average the Rosati-orthogonal projections $\pi_i$ onto the conjugates $H_i^\perp$ into an integral Rosati-symmetric endomorphism $\Psi = \sum_{i=1}^s (d_1 \id_A - f_{H_i}) \in \End_K(A)$ whose smallest eigenvalue on $B^\perp$ obeys the spectral floor $\lambda_{\min}(\Psi|_{B^\perp}) \ge (sd_1)^{-(2g-1)}$ (Lemma~\ref{lem:poincare-rosati}). Combining this with a non-degenerating Koll\'ar--Rabinowitsch--Cramer fiber inversion (Lemma~\ref{lem:fiber-inversion}) and univariate Chow specialization (Lemma~\ref{lem:chow-spec}) transfers Jacobian heights cleanly back to $h_{\PP^m}(x)$ without degenerating near $W_e^1(C) := \{[D] \in W_e^{\Pic^e}(C) : h^0(C, \cO_C(D)) \ge 2\}$. On arbitrary $X \subseteq A$, Theorem~\ref{thm:sym-ml-heights}(1) applies the off-coset height theorem of~\cite{Alp26} directly to $X^{(d)}$, while Parts~(2)--(3) establish the new Bost--Gillet--Soul\'e hypersurface-slicing fiber transfer and reuse Lemmas~\ref{lem:naive-nt}--\ref{lem:poincare-rosati} verbatim for non-principally polarized abelian varieties.
+  \item \emph{All-DVR valuation-theoretic general-type transfer (Section~\ref{sec:higher-dim}).} Building on Arapura--Archava's canonical singularities for $\Sym^d X$ ($m \ge 2$)~\cite{AA03}, we construct $md + 1$ strictly $S_d$-invariant even-multiple pluricanonical sections (neutralizing the odd-$m$ sign obstruction) and transfer them across resolutions via the valuative criterion of properness to verify the all-DVR predicate $\GeneralType$ (Lemma~\ref{lem:general-type-equiv} and Theorem~\ref{thm:sym-general-type}), yielding Theorem~\ref{thm:higher-dim-bl}(1)--(3) on the Vandermonde charts (while Part~(4) applies the hyperbolic height theorem of~\cite{Alp26} directly to $\Sym^e X_{\CC}$).
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_architecture.pdf}
+  \caption{Logical dependency structure of the four main theorems (Sections~\ref{sec:curves-uniform}--\ref{sec:higher-dim}) on the $\QQ$-defined Vandermonde Chow cutout construction (Lemma~\ref{lem:chow-cutout}(2)), the classical Chow form (Lemma~\ref{lem:chow-cutout}(1)), the iterated addition graph $\Gamma_d$ and weighted B\'ezout bound (Lemmas~\ref{lem:weighted-bezout}--\ref{lem:fiber-cutout}), the all-DVR general-type criterion (Lemma~\ref{lem:general-type-equiv}), and Inputs~A--D of~\cite{Alp26}, showing the direct reuse of Poincar\'e--Rosati eigenvalue descent (Lemmas~\ref{lem:naive-nt}--\ref{lem:poincare-rosati}) from Section~\ref{sec:effective-heights} in Theorem~\ref{thm:sym-ml-heights}(3).}
+  \label{fig:architecture}
+\end{figure}
+
+\section{Foundations: Prior-Work Inputs, Vandermonde Chow Cutouts, and General Type}\label{sec:foundations}
+
+\subsection{Heights, Ackermann bounds, polynomial complexity, and prior-work inputs}\label{subsec:inputs}
+
+Throughout this paper we work over characteristic-$0$ fields, fixing an algebraic closure $\overline{\QQ}$ of $\QQ$ and regarding all number fields $K$ as finite subextensions $K \subset \overline{\QQ}$ with degree $[K : \QQ] \le D$. For any number field $L$, let $M_L = M_L^{\mathrm{fin}} \sqcup M_L^{\infty}$ denote its set of places partitioned into finite (non-archimedean) and infinite (archimedean) places, with local degrees $n_v = [L_v : \QQ_v]$ normalized so that $\sum_{v \in M_L} n_v \log |a|_v = 0$ for all $a \in L^\times$. For a projective point $z = [z_0 : \dots : z_r] \in \PP^r(L)$, we write
+\[
+  h(z) \;=\; h_{\PP^r}(z) \;:=\; \frac{1}{[L:\QQ]} \sum_{v \in M_L} n_v \log \max_{0 \le i \le r} |z_i|_v, \qquad \logHeight_L(z) \;:=\; [L:\QQ] \cdot h(z)
+\]
+for its \emph{absolute} and \emph{relative} logarithmic Weil heights. For a polynomial $p \in L[X_0, \dots, X_N]$ with nonzero coefficient vector $c(p)$, we write $h_{\mathrm{proj}}(p) := h(c(p))$, $h_{\mathrm{aff}}(p) := h([1 : c(p)])$, and $\coeffHeight_L(p) := \sum_{\alpha \in \supp(p)} [L:\QQ]\, h([1 : p_\alpha])$.
+
+We use the standard Ackermann--P\'eter function $\ack : \NN \times \NN \to \NN$ defined recursively by
+\[
+  \ack(0, n) \;:=\; n + 1, \qquad \ack(m + 1, 0) \;:=\; \ack(m, 1), \qquad \ack(m + 1, n + 1) \;:=\; \ack\bigl(m,\; \ack(m + 1, n)\bigr).
+\]
+For any multivariate polynomial $P \in \ZZ[Y_1, \dots, Y_s]$, let $\|P\|_{\ell^1} := \sum_\alpha |P_\alpha|$ denote the sum of the absolute values of its integer coefficients. Following~\cite{Alp26}, we use four uniform polynomial-complexity notions for an integer $\gamma \in \NN$:
+\begin{itemize}
+  \item $P \in \ZZ[Y_1, \dots, Y_s]$ has \emph{size at most $\gamma$} if its total degree satisfies $\deg P \le \gamma$ and $\|P\|_{\ell^1} \le 2^\gamma$.
+  \item A scalar $\theta \in K$ has \emph{integral complexity at most $\gamma$} if there exists a nonzero polynomial $H \in \ZZ[T]$ of size at most $\gamma$ with $H(\theta) = 0$.
+  \item Over a field $L$ with a tuple $y_T = (y_j)_{j \in T}$ in $L$, an element $x \in L$ is \emph{algebraic of size at most $\gamma$ over $y_T$} if there exists a nonzero polynomial $F \in \ZZ[X, (Y_j)_{j \in T}]$ of size at most $\gamma$ with $F(x, y_T) = 0$.
+  \item Given $\theta \in K$, a polynomial $p(X) \in K[X_0, \dots, X_r]$ has \emph{size at most $\gamma$ in $\theta$} if there exists $q \in \ZZ[T, X_0, \dots, X_r]$ of size at most $\gamma$ such that $p(X) = q(\theta, X)$ (and similarly for bihomogeneous polynomials $p(X, Y) = q(\theta, X, Y)$).
+\end{itemize}
+
+We build directly on four theorems of Alp\"oge and an anonymous collaborator~\cite{Alp26}, posted in December 2026 as a formal Lean~4 archive of theorem statements (not yet peer-reviewed). We state below the exact self-contained mathematical hypotheses and explicit bounds of Inputs~A--D used throughout this paper:
+
+\begin{enumerate}
+  \item \textbf{Input A (Uniform Lang Decomposition).} Let $k$ be an algebraically closed field of characteristic $0$, and let $M \in \NN$.
+  \begin{itemize}
+    \item \emph{Cutout weight:} $X \subseteq k^M$ satisfies $\CutOutInWeight(\sigma, X)$ if there exists $T \subseteq k[X_1, \dots, X_M]$ with $\deg A \le \sigma$ for all $A \in T$ such that $X = \{x \in k^M : \forall A \in T,\ A(x) = 0\}$.
+    \item \emph{Irreducibility:} $Z \subseteq X$ satisfies $\Irred(X, Z)$ if $Z$ is nonempty, Zariski-closed in $X$, and whenever $A, B \in k[X_1, \dots, X_M]$ satisfy $(AB)|_Z \equiv 0$, either $A|_Z \equiv 0$ or $B|_Z \equiv 0$.
+    \item \emph{Valuation-theoretic general type:} For a field extension $K_0 / k$, $n \in \NN$, $D = (D_1, \dots, D_n) \in \Der_k(K_0, K_0)^n$, $m \in \NN$, and $g \in K_0$, $\Regular(D, m, g)$ holds if for every discrete valuation subring $O \subset K_0$ (with $\operatorname{Frac}(O) = K_0$) containing $k$, there exist $a \in O$ and $u = (u_1, \dots, u_n) \in O^n$ such that
+    \[
+      g \;=\; a \cdot \bigl(\det(D_i(u_j))_{1 \le i,j \le n}\bigr)^m.
+    \]
+    Then $\GeneralType(k, K_0)$ holds if $K_0/k$ is finitely generated and there exist $n \in \NN$, a transcendence basis $z = (z_1, \dots, z_n)$ of $K_0/k$, derivations $D = (D_1, \dots, D_n)$ with $D_i(z_j) = \delta_{ij}$, an integer $m > 0$, and $g \in K_0^\times$ such that $\Regular(D, m, g)$ and $\Regular(D, m, g z_i)$ hold for all $1 \le i \le n$.
+    \item \emph{Dominance:} $X \subseteq k^M$ satisfies $\Dominates(\delta, X)$ if there exist a field extension $L/k$, a generic point $\xi \in L^M$ ($P(\xi) = 0 \iff P|_X \equiv 0$ for all $P \in k[X_1, \dots, X_M]$), polynomials $a_1, \dots, a_\delta, b \in k[X_1, \dots, X_M]$ of total degree $\le \delta$ with $b(\xi) \neq 0$, and $W = k(a_1(\xi)/b(\xi), \dots, a_\delta(\xi)/b(\xi)) \subseteq L$ with $W \neq k$ and $\GeneralType(k, W)$ (in the convention of~\cite{Alp26}, $W \neq k$ automatically forces $b(\xi) \neq 0$).
+    \item \emph{Uniform Point Bounds:} For every algebraically closed field $k$ of characteristic $0$, every $\sigma, M \in \NN$ with $M \le \sigma$, every subset $t \subseteq k$ algebraically independent over $\QQ$, every intermediate field $K$ between $\QQ(t)$ and $k$ with $[K : \QQ(t)] \le \sigma$, and every $X \subseteq k^M$ satisfying $\CutOutInWeight(\sigma, X)$, setting $B := \ack(23, \sigma + 1)$ and $X(K) := \{x \in X : \forall i,\ x_i \in K\}$:
+    \begin{enumerate}[label=(\alph*)]
+      \item \emph{(Lang)} There exists $\cZ$ with $|\cZ| \le B$ such that $X(K) \subseteq \bigcup_{Z \in \cZ} Z$ and every $Z \in \cZ$ satisfies $\Irred(X, Z)$, $\CutOutInWeight(B, Z)$, and $\forall e \in \NN,\ \neg\,\Dominates(e, Z)$.
+      \item \emph{(Uniform)} If $\exists e,\ \Dominates(e, X)$, then there exists $P \in k[X_1, \dots, X_M]$ of total degree $\le B$ not vanishing identically on $X$ such that $P(x) = 0$ for all $x \in X(K)$.
+      \item \emph{(Count)} If every specialization $\xi \in L^M$ of $X$ ($P|_X \equiv 0 \implies P(\xi) = 0$) satisfies $\GeneralType(k, k(\xi))$, then $|X(K)| \le B$.
+    \end{enumerate}
+  \end{itemize}
+  \item \textbf{Input B (Uniform Torsion Bound).} Setting
+  \[
+    T(g, D) \;:=\; \bigl(\ack(6, g + 9) \cdot D\bigr)^{\ack(6, g + 9)},
+  \]
+  every abelian variety $A$ of dimension $\le g$ over a number field $K \subset \overline{\QQ}$ with $[K : \QQ] \le D$ satisfies $|A(K)_{\mathrm{tors}}| \le T(g, D)$.
+  \item \textbf{Input C (Effective Faltings Cosets and Off-Coset Heights).} First, for any presented projective abelian variety $A \subset \PP^r_{K_1}$ of arithmetic complexity $\Gamma$ carrying a global basis of regular translation-invariant $1$-forms without boundary poles and complete bihomogeneous subtraction laws (Definition~\ref{def:complexity}), and any closed subvariety $W \subseteq A$ cut out by homogeneous polynomials of size $\le \Gamma$ in $\theta$, every $P \in W(K_1)$ lies in a coset $Q + H \subseteq W$ of a bounded-degree subgroup $H \subseteq A(\overline{K})$ of complexity $A_{\mathrm{EF}}(\Gamma) = \ack(18, \Gamma + 5)$ with $Q \in A(F')$ ($[F':K_1] \le A_{\mathrm{EF}}(\Gamma)$) satisfying $\logHeight_{F'}(Q) \le \ack(18, \Gamma + [K_1:\QQ] + 5)(1 + \log|\Delta_{K_1}|)$ (detailed in Section~\ref{subsec:eff-setup}). Second, for any projective abelian variety $A \subset \PP^N_K$ with complete bihomogeneous subtraction laws and a closed subvariety $Y \subseteq A$ cut out in exact affine-cone form with combined complexity $\le g_0$ (Theorem~\ref{thm:sym-ml-heights}), every $y \in Y(K)$ not lying in any infinite translate $y + H \subseteq Y_{\overline{\QQ}}$ satisfies $\logHeight_K(y) \le \ack(17, g_0 + 5)(H_Y^{\mathrm{rel}} + H_{\mathrm{law}}^{\mathrm{rel}}) + \ack(17, g_0 + [K:\QQ] + 5)(1 + \log|\Delta_K|)$.
+  \item \textbf{Input D (Hyperbolic Projective Height Bounds).} For a projective variety $Y \subset \PP^M_K$ over a number field $K = \QQ(\theta)$ ($[K:\QQ] \le D$) cut out by integer polynomials $P(\theta, Z)$ of complexity $\le g_{\mathrm{eff}}$ (with $M \le g_{\mathrm{eff}}$ and $\theta$ of integral complexity $\le g_{\mathrm{eff}}$) whose complex points $Y_{\CC}$ are Brody hyperbolic---equivalently, every holomorphic map $f : \CC \to \CC^{M+1} \setminus \{0\}$ into the punctured complex affine cone of $Y_{\CC}$ has constant projectivization---every $y \in Y(K)$ satisfies $\logHeight_K(y) \le \ack(21, g_{\mathrm{eff}} + D + 6)(1 + \log|\Delta_K|)$ (applied in Theorem~\ref{thm:higher-dim-bl}(4)).
+\end{enumerate}
+
+\begin{remark}[Archive cross-reference for~\cite{Alp26}]\label{rem:archive-map}
+{\sloppy In the archive~\cite{Alp26}, Inputs~A--D correspond respectively to \texttt{UniformPoints.\allowbreak PointBounds.\allowbreak \{Lang, Uniform, Count\}} and \texttt{BirationalTypes.\allowbreak GeneralType} in \texttt{Uniform\allowbreak BombieriLang.lean}; \texttt{Torsion\allowbreak Conjecture.\allowbreak Torsion} in \texttt{Torsion\allowbreak Conjecture.lean}; \texttt{Effective\allowbreak Faltings\allowbreak Cosets.\allowbreak Ackermann\allowbreak Bounds.2} (\texttt{Coset\allowbreak List\allowbreak With}, \texttt{LogForms}, \texttt{Sized\allowbreak Subgroup}) in \texttt{Effective\allowbreak Faltings\allowbreak Cosets.lean} together with \texttt{Effective\allowbreak Faltings.\allowbreak Statement\allowbreak With} (\texttt{Off\allowbreak Cosets\allowbreak With}, \texttt{IsLawOn}, \texttt{Addition\allowbreak Laws\allowbreak Exist}) in \texttt{Effective\allowbreak Faltings.lean}; and \texttt{Projective\allowbreak Heights.\allowbreak Hyperbolic} (\texttt{Brody.IsForm}, \texttt{Exceptional}, \texttt{NoEntireCurve}) in \texttt{Bombieri\allowbreak Lang\allowbreak Heights.lean}.\par}
+\end{remark}
+
+\subsection{Uniform projective embedding and cutout weight of \texorpdfstring{$\Sym^d X$}{Sym\string^d X}}\label{subsec:chow-cutout}
+
+\begin{lemma}[Explicit Uniform Projective Embedding and Cutout Weight of $\Sym^d X$]\label{lem:chow-cutout}
+Let $k$ be an algebraically closed field of characteristic $0$, let $N, d, \sigma \ge 1$ be integers, and set
+\[
+  M(N, d) \;:=\; \binom{N + d}{d} - 1, \qquad L(N, d) \;:=\; dN + 1.
+\]
+\begin{enumerate}
+  \item \emph{(Chow form embedding.)} Let $U = (U_0, \dots, U_N)$ be formal indeterminates, and map each unordered $d$-tuple $E = [x^{(1)}] + \dots + [x^{(d)}] \in \Sym^d(\PP^N)(k)$ to the projective class of the homogeneous degree-$d$ form
+  \[
+    \iota_{N,d}(E) \;:=\; \left[\prod_{r=1}^{d} \left(\sum_{j=0}^{N} x^{(r)}_j U_j\right)\right] \;=\; \bigl[c_\alpha(E)\bigr]_{|\alpha| = d} \;\in\; \PP^{M(N,d)}(k).
+  \]
+  Then $\iota_{N,d} : \Sym^d(\PP^N) \hookrightarrow \PP^{M(N,d)}$ is a $\QQ$-defined closed immersion whose image $\Split_d(\PP^N) \subset \PP^{M(N,d)}$ is the Chow variety of completely reducible degree-$d$ forms, sending $K$-rational effective $0$-cycles to $K$-rational points for every subfield $K \subseteq k$.
+  \item \emph{(Explicit $\QQ$-rational Vandermonde affine cover and uniform cutout weight.)} For $m = 0, 1, \dots, dN$, define the $\QQ$-linear form $\ell_m(X) := \sum_{j=0}^{N} m^j X_j$, let $g_m \in \SL_{N+1}(\QQ)$ be the upper-triangular unipotent matrix with $0$-th row $(1, m, m^2, \dots, m^N)$ and rows $1, \dots, N$ equal to $e_1, \dots, e_N$, and define the open affine chart
+  \[
+    U_m \;:=\; \bigl\{[H] \in \PP^{M(N,d)} : H(1, m, m^2, \dots, m^N) \neq 0\bigr\} \;\cong\; \AAff^{M(N,d)}_k,
+  \]
+  identified with $V_0 := \{c_{(d,0,\dots,0)} \neq 0\} \cong \AAff^{M(N,d)}_k$ via the $\QQ$-linear automorphism $\Sym^d(g_m)$ given by $H'(U') := H(g_m^T U')$. Then:
+  \begin{enumerate}[label=(\alph*)]
+    \item The $L(N, d) = dN + 1$ charts $U_0, \dots, U_{dN}$ cover $\Split_d(\PP^N)$, and each identification $U_m \xrightarrow{\sim} \AAff^{M(N,d)}_k$ is defined over $\QQ$ (preserving $K$-rational points for every subfield $K \subseteq k$).
+    \item If $X \subseteq \PP^N_k$ is any closed subset set-theoretically cut out by homogeneous polynomials $F \in k[X_0, \dots, X_N]$ of degrees $\le \sigma$, then for every $m \in \{0, \dots, dN\}$ the affine intersection $X_m := \iota_{N,d}(\Sym^d X) \cap U_m \subseteq \AAff^{M(N,d)}_k$ satisfies
+    \[
+      \CutOutInWeight\bigl(\delta(N, \sigma, d),\; X_m\bigr), \qquad \text{where } \delta(N, \sigma, d) \;:=\; \max(d + 1,\; d\sigma).
+    \]
+  \end{enumerate}
+  \item \emph{(Uniform specialization to smooth curves of genus $g \ge 2$.)} Let $C$ be a smooth projective geometrically integral curve of genus $g \ge 2$ over a field $K \subseteq k$ of characteristic $0$. The tricanonical linear system $|3K_C|$ defines a $K$-rational closed immersion $\varphi_{3K} : C \hookrightarrow \PP^{5g-6}_K$ whose homogeneous ideal is generated in degree $\le 3$ (in fact, by quadrics). Consequently, for every $e \ge 1$, the composite embedding
+  \[
+    \iota_e \;:=\; \iota_{5g-6, e} \circ \Sym^e(\varphi_{3K}) : \Sym^e C \hookrightarrow \PP^{M(5g-6, e)}_K
+  \]
+  is defined over $K$, is covered by the $L(5g-6, e) = e(5g-6) + 1$ affine charts $U_m$, and on every chart $U_m$ satisfies $\CutOutInWeight(\sigma_C(g, e, D),\, \iota_e(\Sym^e C) \cap U_m)$ with $M(5g-6, e) \le \sigma_C(g, e, D)$ and $D \le \sigma_C(g, e, D)$, where
+  \[
+    \sigma_C(g, e, D) \;:=\; \max\!\left(\binom{5g - 6 + e}{e} - 1,\; D\right).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Part 1.} For $(x^{(1)}, \dots, x^{(d)}) \in (\AAff^{N+1} \setminus \{0\})^d$, the product $H(U) = \prod_{r=1}^d (\sum_{j=0}^N x^{(r)}_j U_j)$ is a nonzero homogeneous degree-$d$ form symmetric in the $d$ factors and homogeneous of degree $1$ in each $x^{(r)}$, defining a $\QQ$-morphism $\iota_{N,d} : \Sym^d(\PP^N) \to \PP^{M(N,d)}$. Unique factorization in $k[U_0, \dots, U_N]$ gives set-theoretic injectivity. On the chart $V_0 = \{c_{(d,0,\dots,0)} \neq 0\}$ (where each $x^{(r)}_0 \neq 0$, normalized to $x^{(r)}_0 = 1$ with affine coordinates $y^{(r)}_j = x^{(r)}_j / x^{(r)}_0$ for $1 \le j \le N$), the affine ratios $\tilde{c}_\alpha = c_\alpha / c_{(d,0,\dots,0)}$ ($|\alpha|=d$, $\alpha_0 < d$) are the polarized elementary multisymmetric polynomials generating the invariant ring $k[y^{(1)}, \dots, y^{(d)}]^{S_d}$ in characteristic $0$ (via the formal-logarithm identity in Step~2(b) below; see~\cite[Theorem~1.2]{Dal99}). Since the $\SL_{N+1}(\QQ)$-translates $U_0, \dots, U_{dN}$ of $V_0$ cover $\Sym^d(\PP^N)$ (Part~2 below), the induced map $\cO_{\PP^{M(N,d)}} \to (\iota_{N,d})_* \cO_{\Sym^d(\PP^N)}$ is surjective on every chart, so $\iota_{N,d}$ is a $\QQ$-defined closed immersion.
+
+\emph{Part 2.} Any $N + 1$ distinct Vandermonde vectors $(1, m, m^2, \dots, m^N)$ ($0 \le m \le dN$) are linearly independent over $\QQ$, so any single nonzero $x^{(r)} \in k^{N+1} \setminus \{0\}$ can satisfy $\ell_m(x^{(r)}) = 0$ for at most $N$ indices $m$. Across $d$ nonzero points $x^{(1)}, \dots, x^{(d)}$, at most $dN$ indices fail; hence by the pigeonhole principle some $m \in \{0, \dots, dN\}$ satisfies $H(1, m, \dots, m^N) = \prod_{r=1}^d \ell_m(x^{(r)}) \neq 0$. Thus $U_0, \dots, U_{dN}$ cover $\Split_d(\PP^N)$.
+
+For fixed $m$, the coordinate change $x' = g_m x$ preserves homogeneous degrees of all defining equations of $X$ and sends $H(U)$ to $H'(U') = H(g_m^T U')$, whose $(U'_0)^d$-coefficient is $H'(1, 0, \dots, 0) = H(1, m, \dots, m^N)$. Thus $\Sym^d(g_m)$ identifies $U_m$ with $V_0$ over $\QQ$, reducing the cutout weight claim to $V_0$:
+\begin{enumerate}[label=\emph{Step 2(\alph*):},leftmargin=4.2em]
+  \item \emph{$\Split_d(\PP^N) \cap V_0$ in degree $d + 1$.} By Brill~\cite{Bri93} and Gordan~\cite{Gor94} (see~\cite[Chapter~4, \S 2.H, Theorem~2.12]{GKZ94} and~\cite[Theorem~1]{Bri10}), $\Split_d(\PP^N) \subset \PP^{M(N,d)}$ is cut out set-theoretically by Brill's equations, which are homogeneous forms over $\QQ$ of exact degree $d + 1$ in $(c_\alpha)_{|\alpha|=d}$. Dehomogenizing at $c_{(d,0,\dots,0)} = 1$ cuts out $\Split_d(\PP^N) \cap V_0$ in total degree $\le d + 1$.
+  \item \emph{$\iota_{N,d}(\Sym^d X) \cap V_0$ inside $\Split_d(\PP^N) \cap V_0$ in degree $\le d\sigma$.} At $\tilde{c} \in \Split_d(\PP^N) \cap V_0$ representing $\{y^{(1)}, \dots, y^{(d)}\} \in \Sym^d(\AAff^N)(k)$,
+  \[
+    1 + \sum_{1 \le |\gamma| \le d} \tilde{c}_{(d-|\gamma|,\gamma)}\, u^\gamma \;=\; \prod_{r=1}^{d} \left(1 + \sum_{j=1}^{N} y^{(r)}_j u_j\right) \;\in\; k[[u_1, \dots, u_N]].
+  \]
+  Taking formal logarithms in characteristic $0$ yields
+  \[
+    \sum_{t=1}^{\infty} \frac{(-1)^{t-1}}{t} \left(\sum_{1 \le |\gamma| \le d} \tilde{c}_{(d-|\gamma|,\gamma)}\, u^\gamma\right)^t \;=\; \sum_{s=1}^{\infty} \frac{(-1)^{s-1}}{s} \sum_{|\beta| = s} \binom{s}{\beta_1, \dots, \beta_N} p_\beta\bigl(y^{(1)}, \dots, y^{(d)}\bigr)\, u^\beta,
+  \]
+  where $p_\beta(y^{(1)}, \dots, y^{(d)}) := \sum_{r=1}^d (y^{(r)})^\beta$. Comparing coefficients of $u^\beta$ ($|\beta| = s \ge 1$) expresses $p_\beta(y^{(1)}, \dots, y^{(d)}) = Q_\beta(\tilde{c})$ for an explicit universal polynomial $Q_\beta \in \QQ[\tilde{c}_\alpha]$; since every $\tilde{c}_{(d-|\gamma|,\gamma)}$ multiplies a monomial $u^\gamma$ of degree $|\gamma| \ge 1$, every product of $t$ variables contributing to $u^\beta$ has $t \le |\beta|$, so $\deg Q_\beta \le |\beta|$ (and $Q_0(\tilde{c}) := d$ has degree $0$).
+
+  Now for every homogeneous defining equation $F$ of $X$ of degree $\le \sigma$, let $f(y) = F(1, y_1, \dots, y_N) = \sum_{|\beta| \le \sigma} a_\beta y^\beta$, expand $f(y)^j = \sum_{|\beta| \le j\sigma} a_{F,j,\beta}\, y^\beta$ ($1 \le j \le d$), and define $R_{F,j}(\tilde{c}) := \sum_{|\beta| \le j\sigma} a_{F,j,\beta}\, Q_\beta(\tilde{c}) \in k[\tilde{c}_\alpha]$. Then $\deg R_{F,j} \le j\sigma \le d\sigma$, and $R_{F,j}(\tilde{c}) = \sum_{r=1}^d f(y^{(r)})^j$. By Newton's identities in characteristic $0$, $R_{F,1}(\tilde{c}) = \dots = R_{F,d}(\tilde{c}) = 0$ if and only if $f(y^{(r)}) = 0$ for all $1 \le r \le d$. Together with Step~2(a), these polynomials cut out $\iota_{N,d}(\Sym^d X) \cap V_0$ in degree $\le \max(d + 1, d\sigma)$.
+\end{enumerate}
+
+\emph{Part 3.} For any smooth projective geometrically integral curve $C/K$ of genus $g \ge 2$, the bundle $L := \omega_{C/K}^{\otimes 3}$ is $K$-rational with $\deg L = 6g - 6 \ge 2g + 2$, so $h^0(C, L) = 5g - 5$, $L$ is very ample~\cite[Chapter~IV, Corollary~3.2]{Har77}, and $L$ is normally generated~\cite[Theorem~6]{Mum70}. Hence $H^1(\PP^{5g-6}, \cI_C(m)) = 0$ for all $m \ge 1$, $H^2(\PP^{5g-6}, \cI_C(1)) \cong H^1(C, L) = 0$, and $H^i(\PP^{5g-6}, \cI_C(3-i)) = 0$ for $i \ge 3$, so $\cI_C$ is $3$-regular~\cite[Lecture~14]{Mum66} and $I(C)$ is generated in degree $\le 3$ (in fact by quadrics~\cite{SD72}). Taking $N = 5g-6$, $\sigma = 3$, $d = e$ gives $\delta(5g-6, 3, e) = 3e$, while $5g - 6 \ge 4$ implies $M(5g-6, e) \ge \binom{4+e}{e} - 1 > 3e$ for all $e \ge 1$ ($4 > 3$ for $e = 1$, $14 > 6$ for $e = 2$, and $\frac{(e+4)(e+3)(e+2)(e+1)}{24} - 1 > 3e$ for $e \ge 3$). Hence $\sigma_C(g, e, D) = \max(M(5g-6, e), D)$ dominates $M(5g-6, e)$, $D$, and $\delta(5g-6, 3, e)$ simultaneously.
+\end{proof}
+
+\subsection{Valuation-theoretic versus classical general type}\label{subsec:general-type-equiv}
+
+\begin{lemma}[Valuation-Theoretic vs.\ Classical General Type in Characteristic $0$]\label{lem:general-type-equiv}
+Let $k$ be a field of characteristic $0$, and let $Y$ be a smooth projective geometrically integral variety over $k$ of dimension $n \ge 0$ with function field $K_0 = k(Y)$. Then:
+\begin{enumerate}
+  \item $\GeneralType(k, K_0)$ holds (Section~\ref{subsec:inputs}) if and only if either $n = 0$, or $n \ge 1$ and $Y$ is of general type in the classical sense ($\kappa(Y) = n$, equivalently there exist $r > 0$ and nonzero $\eta_0, \dots, \eta_n \in H^0(Y, \omega_{Y/k}^{\otimes r})$ whose ratios $z_i = \eta_i / \eta_0$ form a transcendence basis of $K_0/k$).
+  \item When $k$ is algebraically closed and $Z \subseteq k^M$ satisfies $\Irred(X, Z)$, there exists $e \in \NN$ with $\Dominates(e, Z)$ if and only if $Z$ admits a dominant rational map over $k$ to an irreducible projective variety $V/k$ of dimension $\ge 1$ and classical general type.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Part 1, Case $n = 0$.} Here $K_0 = k$. Taking $n = 0$, empty tuples $z, D$, $m = 1 > 0$, and $g = 1 \in k^\times$, the $0 \times 0$ matrix identity and $\Regular(D, 1, 1)$ hold vacuously (since the empty determinant equals $1$), so both sides hold.
+
+\emph{Part 1, Case $n \ge 1$.} For any transcendence basis $z = (z_1, \dots, z_n)$ of $K_0/k$, since $\operatorname{char}(k) = 0$, $K_0 / k(z_1, \dots, z_n)$ is finite separable, so $dz_1, \dots, dz_n$ form a $K_0$-basis of $\Omega^1_{K_0/k}$ with unique dual $k$-derivations $D_1, \dots, D_n$ satisfying $D_i(z_j) = \delta_{ij}$. Putting $\eta_z := (dz_1 \wedge \dots \wedge dz_n)^{\otimes m}$, for any $u_1, \dots, u_n \in K_0$ we have $du_j = \sum_{i=1}^n D_i(u_j)\, dz_i$, so $(du_1 \wedge \dots \wedge du_n)^{\otimes m} = \det(D_i(u_j))^m \eta_z$.
+\begin{itemize}
+  \item \emph{($\Leftarrow$):} Given $m > 0$ and nonzero $\eta_0, \dots, \eta_n \in H^0(Y, \omega_{Y/k}^{\otimes m})$ with $z_i := \eta_i / \eta_0$ a transcendence basis of $K_0/k$, write $\eta_0 = g \cdot \eta_z$ ($g \in K_0^\times$) and $\eta_i = (g z_i) \cdot \eta_z$. Let $O \subset K_0$ be \emph{any} discrete valuation subring (with $\operatorname{Frac}(O) = K_0$) containing $k$ (not necessarily divisorial). By the valuative criterion of properness for $Y \to \Spec k$, $\Spec K_0 \to Y$ extends uniquely to $\Spec O \to Y$, mapping the closed point of $\Spec O$ to a (not necessarily closed) scheme point $y \in Y$, giving $\cO_{Y,y} \subseteq O$. Choosing any closed point $y_0 \in \overline{\{y\}}$, since $Y/k$ is smooth of dimension $n$, an affine open neighborhood $U \ni y_0$ (which automatically contains $y$) admits an \'etale $k$-morphism $u = (u_1, \dots, u_n) : U \to \AAff^n_k$. Then $u_1, \dots, u_n \in \cO_Y(U) \subseteq \cO_{Y,y} \subseteq O$, and $(du_1 \wedge \dots \wedge du_n)^{\otimes m}$ generates $\omega_{Y/k, y}^{\otimes m}$ freely over $\cO_{Y,y}$. Regularity of $\eta \in \{\eta_0, \dots, \eta_n\}$ at $y$ yields $a \in \cO_{Y,y} \subseteq O$ with $\eta = a (du_1 \wedge \dots \wedge du_n)^{\otimes m}$, i.e., $h = a \det(D_i(u_j))^m$ for $h \in \{g, g z_1, \dots, g z_n\}$, proving $\GeneralType(k, K_0)$.
+  \item \emph{($\Rightarrow$):} Given witnesses $(n, z, D, m, g)$ for $\GeneralType(k, K_0)$, set $\eta_0 := g \eta_z$ and $\eta_i := (g z_i) \eta_z$. For every prime divisor $E \subset Y$ with generic point $\xi_E$, $O_E := \cO_{Y, \xi_E}$ is a DVR containing $k$, so $\Regular(D, m, h)$ yields $a, u_1, \dots, u_n \in O_E$ with $h \eta_z = a (du_1 \wedge \dots \wedge du_n)^{\otimes m} \in \omega_{Y/k, \xi_E}^{\otimes m}$. By normality of $Y$ (algebraic Hartogs's lemma), $\eta_0, \dots, \eta_n \in H^0(Y, \omega_{Y/k}^{\otimes m})$, so for every $r \ge 1$ the $\binom{r+n}{n}$ monomials $\eta_0^{r-|\alpha|} \eta_1^{\alpha_1} \cdots \eta_n^{\alpha_n}$ ($|\alpha| \le r$) are $k$-linearly independent in $H^0(Y, \omega_{Y/k}^{\otimes rm})$, giving $\kappa(Y) = n$.
+\end{itemize}
+
+\emph{Part 2.} For $Z \subseteq k^M$ satisfying $\Irred(X, Z)$ over algebraically closed $k$, $L = k(Z)$ has coordinate generic point $\xi \in L^M$; for any other generic point $\xi' \in (L')^M$ of $Z$ over an extension $L'/k$, the vanishing equivalence forces $k(\xi') \cong_k k(Z)$ (so any intermediate subfield $W \subseteq k(\xi')$ embeds into $k(Z)$), and a finitely generated intermediate subfield $W \subseteq k(Z)$ satisfies $W \neq k \iff \trdeg_k(W) \ge 1$. Taking a Hironaka smooth projective model $V$ of $W/k$~\cite{Hir64} and applying Part~1 yields both implications: if $\Dominates(e, Z)$ holds, $W = k(a_1(\xi')/b(\xi'), \dots, a_e(\xi')/b(\xi')) \hookrightarrow k(Z)$ defines a dominant rational map $Z \dashrightarrow V$ to a positive-dimensional variety of general type; conversely, any such map embeds $W = k(V) \hookrightarrow k(Z)$ generated by finitely many ratios $a_1(\xi)/b(\xi), \dots, a_r(\xi)/b(\xi)$ with common denominator $b \notin I(Z)$, satisfying $\Dominates(e, Z)$ for $e := \max(r, \deg b, \max_i \deg a_i)$ (padding $a_1, \dots, a_r$ with zeros if $r < e$, which leaves $W$ unchanged since $0 \in k$).
+\end{proof}
+
+\section{Uniform Quantitative Boundedness for Isolated Degree-\texorpdfstring{$\le d$}{<= d} Points on Curves}\label{sec:curves-uniform}
+
+Let $C$ be a smooth projective geometrically integral curve of genus $g \ge 2$ over a number field $K$, with Jacobian $J := \Jac(C)$ and Abel--Jacobi morphism $\alpha_e^{\Pic} : \Sym^e C \to \Pic^e(C)$ having image $W_e^{\Pic^e}(C) \subseteq \Pic^e(C)$. Each closed point $x \in C$ of exact residue degree $e = [K(x) : K]$ corresponds injectively to its $K$-irreducible Galois-orbit effective divisor $E_x \in \Sym^e C(K)$. Following Bourdon--Ejder--Liu--Odumodu--Viray~\cite{BELOV19} and Viray--Vogt~\cite{VV26}:
+\begin{enumerate}
+  \item $E \in \Sym^e C(K)$ (or $x \in C$ of degree $e$, via $E = E_x$) is \emph{$K$-$\PP^1$-parametrized} if $h^0(C, \cO_C(E)) \ge 2$ (equivalently $|E| \cong \PP^{h^0(E)-1}_K$ has positive dimension); otherwise it is \emph{$\PP^1$-isolated} ($h^0(C, \cO_C(E)) = 1$).
+  \item $E \in \Sym^e C(K)$ (or $x$) is \emph{$K$-AV-parametrized} if there exists a positive-dimensional $K$-abelian subvariety $A \subseteq \Jac(C)$ with $\rk A(K) \ge 1$ such that $[E] + A \subseteq W_e^{\Pic^e}(C) \subseteq \Pic^e(C)$; otherwise it is \emph{AV-isolated}.
+  \item $E \in \Sym^e C(K)$ (or $x$) is \emph{isolated} if it is both $\PP^1$-isolated and AV-isolated.
+  \item A closed point $x \in C$ of degree $e$ is \emph{sporadic} if $C$ has only finitely many closed points of degree $\le e$ over $K$.
+  \item A positive-rank $K$-translate $[E] + A \subseteq W_e^{\Pic^e}(C)$ ($E \in \Sym^e C(K)$, $\dim A \ge 1$) is \emph{$K$-dense} if $A(K)$ is Zariski-dense in $A$ (i.e., $A = (\overline{A(K)})^0$).
+\end{enumerate}
+
+\begin{theorem}[Uniform Quantitative Boundedness and Structural Decomposition for Isolated Degree-$\le d$ Points on Curves]\label{thm:curves-uniform}
+For all integers $g \ge 2$, $e \ge 1$, $d \ge 1$, and $D \ge 1$, define the explicit computable constants
+\begin{align*}
+  B_{\mathrm{Lang}}(g, e, D) &\;:=\; \ack\!\left(23,\; \max\!\left(\binom{5g - 6 + e}{e} - 1,\; D\right) + 1\right), \\
+  T(g, D) &\;:=\; \bigl(\ack(6, g + 9) \cdot D\bigr)^{\ack(6, g + 9)}, \\
+  N_{\mathrm{AV}}(g, e, D) &\;:=\; \bigl(e(5g - 6) + 1\bigr)\, B_{\mathrm{Lang}}(g, e, D)\, T(g, D), \\
+  B_{\mathrm{iso}}(g, e, D) &\;:=\; \bigl(e(5g - 6) + 1\bigr)\, B_{\mathrm{Lang}}(g, e, D)\, T(g, D)^2,
+\end{align*}
+and $B_{\mathrm{iso}}^{\le d}(g, d, D) := \sum_{e=1}^{d} B_{\mathrm{iso}}(g, e, D)$. Then for \emph{every} number field $K$ with $[K : \QQ] \le D$ and \emph{every} smooth projective geometrically integral curve $C$ of genus $g$ over $K$:
+\begin{enumerate}
+  \item \emph{(Uniform Structural Decomposition of $\Sym^e C(K)$.)} For every $e \ge 1$, there exist:
+  \begin{itemize}
+    \item a collection $\cA_e$ of at most $N_{\mathrm{AV}}(g, e, D)$ translates $[E_j] + A_j \subseteq W_e^{\Pic^e}(C)$ of positive-rank $K$-abelian subvarieties $A_j \subseteq \Jac(C)$ ($\dim A_j \ge 1$, $\rk A_j(K) \ge 1$, $E_j \in \Sym^e C(K)$),
+    \item a collection $\cL_e$ of at most $B_{\mathrm{iso}}(g, e, D)$ positive-dimensional $K$-rational complete linear systems $|D_\ell| \cong \PP^{r_\ell}_K \subseteq \Sym^e C$ ($r_\ell = h^0(D_\ell) - 1 \ge 1$), and
+    \item a finite subset $\cI_e \subseteq \Sym^e C(K)$ of cardinality at most $B_{\mathrm{iso}}(g, e, D)$ consisting of $\PP^1$-isolated divisors,
+  \end{itemize}
+  such that
+  \[
+    \Sym^e C(K) \;=\; \left(\bigcup_{[E_j]+A_j \in \cA_e} \bigl((\alpha_e^{\Pic})^{-1}\bigl(([E_j] + A_j)(K)\bigr) \cap \Sym^e C(K)\bigr)\right) \;\cup\; \left(\bigcup_{|D_\ell| \in \cL_e} |D_\ell|(K)\right) \;\cup\; \cI_e.
+  \]
+  Moreover, the number of \emph{maximal $K$-dense positive-rank $K$-abelian-subvariety translates} $[E] + A \subseteq W_e^{\Pic^e}(C)$ ($E \in \Sym^e C(K)$) is at most $B_{\mathrm{iso}}(g, e, D)$.
+  \item \emph{(Uniform Bound on Isolated Effective Divisors and Isolated Closed Points.)} Every isolated effective divisor $E \in \Sym^e C(K)$ belongs to $\cI_e$. Even in the presence of arbitrary $\PP^1$-parametrized and positive-rank AV-parametrized loci,
+  \[
+    \#\bigl\{E \in \Sym^e C(K) : E \text{ is isolated}\bigr\} \;\le\; B_{\mathrm{iso}}(g, e, D),
+  \]
+  \[
+    \#\bigl\{x \in C \text{ closed} : [K(x) : K] \le d \text{ and } x \text{ is isolated}\bigr\} \;\le\; B_{\mathrm{iso}}^{\le d}(g, d, D).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix $g \ge 2$, $e \ge 1$, $D \ge 1$, a number field $K \subset \overline{\QQ}$ with $[K : \QQ] \le D$, and a smooth projective geometrically integral curve $C/K$ of genus $g$. Set $k := \overline{\QQ}$, $N := 5g - 6$, and $M := M(N, e) = \binom{5g-6+e}{e} - 1$.
+
+\emph{Step 1 (Uniform Lang on the Vandermonde charts of $\Sym^e C$).} By Lemma~\ref{lem:chow-cutout}(3), $\iota_e : \Sym^e C \hookrightarrow \PP^M_K$ is covered by the $L(N, e) = e(5g - 6) + 1$ $\QQ$-rational affine charts $U_0, \dots, U_{eN}$, and on each chart $X_m := \iota_e(\Sym^e C) \cap U_m \subseteq k^M$ satisfies $\CutOutInWeight(\sigma_C(g, e, D), X_m)$ with $M, D \le \sigma_C(g, e, D)$. Applying Input~A(a) with $t = \emptyset$ and $\sigma = \sigma_C(g, e, D)$ to each $X_m$ produces a collection $\cZ_m$ of at most $B_{\mathrm{Lang}}(g, e, D)$ irreducible closed $k$-subvarieties $Z \subseteq X_m$ covering $X_m(K)$ such that $\forall e',\ \neg\,\Dominates(e', Z)$. Let $\cZ := \bigcup_{m=0}^{eN} \cZ_m$, so $|\cZ| \le (e(5g-6) + 1)\, B_{\mathrm{Lang}}(g, e, D)$ and $\Sym^e C(K) = \bigcup_{Z \in \cZ} Z(K)$ (identifying $Z(K) := \iota_e^{-1}(Z \cap X_m(K))$).
+
+\emph{Step 2 (Ueno--Abel--Jacobi classification of each $Z \in \cZ$ with $Z(K) \neq \emptyset$).} Fix $Z \in \cZ$ with $Z(K) \neq \emptyset$, pick $E_0 \in Z(K) \subseteq \Sym^e C(K)$, and define the $K$-rational translated Abel--Jacobi morphism $\alpha_{e, E_0} : \Sym^e C \to \Jac(C)$, $E \mapsto [E - E_0]$. Let $\overline{Z} \subseteq \Sym^e C_{\overline{\QQ}}$ be the Zariski closure of $Z$, and set $Y_Z := \alpha_{e, E_0}(\overline{Z}) \subseteq W_e^{\Pic^e}(C) - [E_0] \subseteq \Jac(C)_{\overline{\QQ}}$. Since $\overline{Z}$ is proper and irreducible and $0 = \alpha_{e, E_0}(E_0) \in Y_Z$, $Y_Z$ is a closed irreducible subvariety of $\Jac(C)_{\overline{\QQ}}$ containing $0$. Let $A_Z := \Stab_{\Jac(C)}^0(Y_Z)$. By Ueno's theorem~\cite[Theorem~10.9]{Uen75} (see also~\cite[Theorem~13]{Kaw81}), $V_Z := Y_Z / A_Z \subseteq \Jac(C)_{\overline{\QQ}} / A_Z$ is an irreducible projective variety of classical general type. If $\dim V_Z \ge 1$, the dominant rational map $Z \hookrightarrow \overline{Z} \to Y_Z \to V_Z$ yields $\Dominates(e', Z)$ for some $e'$ by Lemma~\ref{lem:general-type-equiv}(2), contradicting $\forall e',\ \neg\,\Dominates(e', Z)$. Thus $\dim V_Z = 0$, and since $0 \in Y_Z$,
+\[
+  Y_Z \;=\; A_Z \;\subseteq\; W_e^{\Pic^e}(C) - [E_0]
+\]
+is an abelian subvariety of $\Jac(C)_{\overline{\QQ}}$.
+
+\emph{Step 3 (Galois-intersection-torsion descent).} Because $\alpha_{e, E_0}$ is defined over $K$, every $E \in Z(K)$ and $\sigma \in G_K := \Gal(\overline{\QQ}/K)$ satisfy $\alpha_{e, E_0}(E) = \sigma(\alpha_{e, E_0}(E)) \in \sigma(A_Z)$. Thus $\alpha_{e, E_0}(Z(K)) \subseteq H_Z(K)$, where $H_Z := \bigcap_{\sigma \in G_K} \sigma(A_Z)$ is a finite intersection of closed algebraic subgroups (by Noetherianity), stable under $G_K$, and hence a smooth closed $K$-subgroup scheme of $\Jac(C)$. Its identity component $A_{Z,0} := H_Z^0 \subseteq \Jac(C)$ is a $K$-defined abelian subvariety of dimension $\le g$ with $A_{Z,0} \subseteq H_Z \subseteq A_Z$. Under the $K$-quotient $\pi_Z : \Jac(C) \to B_Z := \Jac(C) / A_{Z,0}$ ($\dim B_Z \le g$), the finite subgroup $\pi_Z(H_Z) = H_Z / A_{Z,0}$ consists entirely of torsion points, so $\pi_Z(\alpha_{e, E_0}(Z(K))) \subseteq B_Z(K)_{\mathrm{tors}}$. By Input~B, $|\pi_Z(\alpha_{e, E_0}(Z(K)))| \le |B_Z(K)_{\mathrm{tors}}| \le T(g, D)$. Choosing one representative $E_j \in Z(K)$ per occupied fiber yields $r_Z \le T(g, D)$ points $q_j := \alpha_{e, E_0}(E_j) \in A_Z(K)$ such that
+\[
+  \alpha_{e, E_0}(Z(K)) \;\subseteq\; \bigcup_{j=1}^{r_Z} (q_j + A_{Z,0})(K), \qquad [E_j] + A_{Z,0} \;\subseteq\; [E_0] + A_Z \;=\; [E_0] + Y_Z \;\subseteq\; W_e^{\Pic^e}(C).
+\]
+
+\emph{Step 4 (Rank dichotomy and fiber trichotomy).}\par\nopagebreak
+\begin{itemize}[beginpenalty=10000]
+  \item \emph{Case 1 ($\rk A_{Z,0}(K) \ge 1$, hence $\dim A_{Z,0} \ge 1$):} Place the $r_Z \le T(g, D)$ translates $[E_j] + A_{Z,0} \subseteq W_e^{\Pic^e}(C)$ into $\cA_e$. Every $E \in Z(K)$ has $[E] \in ([E_j] + A_{Z,0})(K)$ for some $j$, hence $[E] + A_{Z,0} = [E_j] + A_{Z,0} \subseteq W_e^{\Pic^e}(C)$, so $E$ is $K$-AV-parametrized (not isolated).
+  \item \emph{Case 2 ($\rk A_{Z,0}(K) = 0$, including $\dim A_{Z,0} = 0$):} For each $1 \le j \le r_Z$, $|(q_j + A_{Z,0})(K)| = |A_{Z,0}(K)_{\mathrm{tors}}| \le T(g, D)$ by Input~B (trivially $1 \le T(g,D)$ if $\dim A_{Z,0} = 0$), so $|\alpha_{e, E_0}(Z(K))| \le T(g, D)^2$. For each $y \in \alpha_{e, E_0}(Z(K))$, pick $D_y \in Z(K)$ with $\alpha_{e, E_0}(D_y) = y$. Its fiber $\alpha_{e, E_0}^{-1}(y) = |D_y| \cong \PP^{h^0(D_y) - 1}_K$ is either positive-dimensional ($h^0(D_y) \ge 2$, placed in $\cL_e$; every $E \in |D_y|(K)$ is $K$-$\PP^1$-parametrized) or a singleton ($h^0(D_y) = 1$, so $D_y$ is placed in $\cI_e$).
+\end{itemize}
+Summing over $|\cZ| \le (e(5g-6) + 1)\, B_{\mathrm{Lang}}(g, e, D)$ yields $|\cA_e| \le N_{\mathrm{AV}}(g, e, D)$, $|\cL_e| \le B_{\mathrm{iso}}(g, e, D)$, $|\cI_e| \le B_{\mathrm{iso}}(g, e, D)$, and Part~2 immediately.
+
+\emph{Step 5 (Uniform bound on maximal $K$-dense positive-rank translates).} Let $[E] + A \subseteq W_e^{\Pic^e}(C)$ be any maximal $K$-dense positive-rank translate with $E \in \Sym^e C(K)$. Since $E \in \Sym^e C(K)$ is a $K$-rational divisor of degree $e$, the index of $C/K$ divides $e$; by restriction and corestriction at the closed points supporting $E$, in the exact sequence $0 \to \Pic^0(C) \to \Pic^0_{C/K}(K) \xrightarrow{\delta} \Br(K)$ the Brauer-obstruction map $\delta$ is annihilated by $e$~\cite[Remark~1.6]{Mil86}. Hence for every $a \in e \cdot A(K)$, $[E] + a \in W_e^{\Pic^e}(C)(K)$ lifts to a $K$-rational effective divisor $E_a \in \Sym^e C(K)$. Since $A(K)$ is Zariski-dense in the connected group $A$ and $[e] : A \to A$ is surjective, $e \cdot A(K)$ is Zariski-dense in $A$, so $\bigcup_{Z \in \cZ} \alpha_e^{\Pic}(Z(K))$ covers a Zariski-dense subset of $[E] + A$. As $\cZ$ is finite and $[E] + A$ is irreducible, there exists $Z \in \cZ$ such that $\alpha_e^{\Pic}(Z(K)) \cap ([E] + A)$ is Zariski-dense in $[E] + A$ (in particular nonempty) and $[E] + A \subseteq [E_0] + A_Z$. Pick $E' \in Z(K)$ with $[E'] \in [E] + A$; then $[E] + A = [E'] + A \subseteq [E'] + A_Z$, whence $A \subseteq \bigcap_{\sigma \in G_K} \sigma(A_Z) = H_Z$. Connectedness of $A$ gives $A \subseteq A_{Z,0}$, and since $E' \in Z(K)$, Step~3 gives $[E'] \in ([E_j] + A_{Z,0})(K)$ for one of the $r_Z \le T(g, D)$ occupied cosets; thus $[E] + A_{Z,0} = [E'] + A_{Z,0} = [E_j] + A_{Z,0} \subseteq W_e^{\Pic^e}(C)$ and $[E] \in ([E_j] + A_{Z,0})(K)$. Now $K$-density gives $A \subseteq A_{Z,0}^{\mathrm{dense}} := (\overline{A_{Z,0}(K)})^0 \subseteq A_{Z,0}$ (where $A_{Z,0}^{\mathrm{dense}}(K)$ is Zariski-dense in $A_{Z,0}^{\mathrm{dense}}$ since $A_{Z,0}(K)$ meets every connected component of $\overline{A_{Z,0}(K)}$), so $[E] + A \subseteq [E] + A_{Z,0}^{\mathrm{dense}} \subseteq [E] + A_{Z,0} \subseteq W_e^{\Pic^e}(C)$ and maximality of $[E] + A$ forces $A = A_{Z,0}^{\mathrm{dense}}$. Under the $K$-quotient $A_{Z,0} \to A_{Z,0} / A_{Z,0}^{\mathrm{dense}}$ (dimension $\le g$), the image of $A_{Z,0}(K)$ lies in the finite algebraic subgroup $\overline{A_{Z,0}(K)} / A_{Z,0}^{\mathrm{dense}}$ and hence consists of torsion points; applying Input~B shows that each translate $[E_j] + A_{Z,0}$ contains at most $T(g, D)$ distinct translates of $A_{Z,0}^{\mathrm{dense}}$ meeting $W_e^{\Pic^e}(C)(K)$. Summing over $Z \in \cZ$ gives at most $|\cZ|\, T(g, D)^2 \le B_{\mathrm{iso}}(g, e, D)$ maximal $K$-dense positive-rank translates.
+\end{proof}
+
+\begin{corollary}[Uniform Total Degree-$\le d$ Count for Curves with Finitely Many Degree-$\le d$ Points]\label{cor:finite-curves}
+For every $g \ge 2$, $d \ge 1$, $D \ge 1$, every number field $K$ with $[K : \QQ] \le D$, and every smooth projective geometrically integral curve $C/K$ of genus $g$ having only finitely many closed points of degree $\le d$ over $K$ (in particular, any curve satisfying the geometric degree-$d$ finiteness criteria of~\cite{AH91,Fre94,KV25}, or having $\gon_{\overline{\QQ}}(C) > 2d$, which geometrically precludes positive-dimensional translates inside $W_e^{\Pic^e}(C)$ for $1 \le e \le d$~\cite{AH91,Fre94,AV96}),
+\[
+  \#\bigl\{x \in C \text{ closed} : [K(x) : K] \le d\bigr\} \;\le\; \sum_{e=1}^{d} \bigl|\Sym^e C(K)\bigr| \;\le\; B_{\mathrm{iso}}^{\le d}(g, d, D).
+\]
+\end{corollary}
+
+\begin{proof}
+Fix $1 \le e \le d$. Finiteness of closed points of degree $\le e$ implies $|\Sym^e C(K)| < \infty$. In Theorem~\ref{thm:curves-uniform}(1), any $|D_\ell| \in \cL_e$ has $|D_\ell|(K) \cong \PP^{r_\ell}(K)$ infinite, contradiction. Likewise, any $[E_j] + A_j \in \cA_e$ has $E_j \in \Sym^e C(K)$, so $\indexop(C/K) \mid e$; hence for every $a \in e \cdot A_j(K)$, the Brauer obstruction $\delta(a) \in \Br(K)$ vanishes~\cite[Remark~1.6]{Mil86}, so $[E_j] + a$ is represented by a $K$-rational divisor $D_a$ with $h^0(C, \cO_C(D_a)) = h^0(C_{\overline{\QQ}}, \cO(D_a)) \ge 1$ (by flat base change), yielding infinitely many distinct elements of $\Sym^e C(K)$ as $a$ ranges over the infinite group $e \cdot A_j(K)$, contradiction. Thus $\cA_e = \cL_e = \emptyset$ and $|\Sym^e C(K)| = |\cI_e| \le B_{\mathrm{iso}}(g, e, D)$. Summing over $1 \le e \le d$ completes the proof.
+\end{proof}
+
+\begin{corollary}[Uniform Fixed-Genus Bounds on Isolated and Sporadic Points on Modular Curves]\label{cor:modular-curves}
+For every smooth projective geometrically integral modular curve $X_H/K$ of genus $g(X_H) \ge 2$ over a number field $K$ with $[K : \QQ] \le D$ and every $d \ge 1$, the number of isolated and sporadic closed points of degree $\le d$ on $X_H$ satisfies
+\begin{align*}
+  \#\bigl\{x \in X_H \text{ sporadic} : [K(x) : K] \le d\bigr\}
+  &\;\le\; \#\bigl\{x \in X_H \text{ isolated} : [K(x) : K] \le d\bigr\} \\
+  &\;\le\; B_{\mathrm{iso}}^{\le d}\bigl(g(X_H),\, d,\, D\bigr),
+\end{align*}
+uniformly in $K$, in $\rk J_H(K)$, and across all modular curves $X_H$ of fixed genus $g$ (upgrading the fixed-curve finiteness results of~\cite{BELOV19,Ter26}).
+\end{corollary}
+
+\begin{proof}
+Every sporadic point $x \in X_H$ of degree $e \le d$ is isolated (otherwise the Brauer-obstruction argument of Corollary~\ref{cor:finite-curves} gives infinitely many points in $\Sym^e X_H(K)$ and hence infinitely many closed points of degree $\le e$). Theorem~\ref{thm:curves-uniform}(2) then applies directly.
+\end{proof}
+
+\begin{remark}[All isolated closed points of arbitrary degree]\label{rem:all-degrees}
+By Riemann--Roch, every effective divisor $E \in \Sym^e C(K)$ of degree $e \ge g + 1$ satisfies $h^0(C, \cO_C(E)) \ge e + 1 - g \ge 2$ and is therefore $\PP^1$-parametrized; consequently, every isolated closed point on $C$ has degree at most $g$~\cite[Corollary~4.1.2]{VV26}. Setting $d = g$ in Theorem~\ref{thm:curves-uniform}(2) immediately bounds the total number of \emph{all} isolated closed points of \emph{every} degree on $C/K$ by $B_{\mathrm{iso}}^{\le g}(g, g, D)$, depending only on $g$ and $D$ and resolving the open uniformity question of~\cite[\S 7.3.1, p.~38]{VV26} across both non-Ueno and Ueno isolated points.
+\end{remark}
+
+\section{Effective Explicit Height Bounds for All Isolated Degree-\texorpdfstring{$\le d$}{<= d} Points on Curves}\label{sec:effective-heights}
+
+\subsection{Setup, arithmetic complexity, and effective Faltings cosets}\label{subsec:eff-setup}
+
+Let $K$ be a number field of degree $D := [K : \QQ]$ and discriminant $\Delta_K$, let $C/K$ be a smooth projective geometrically integral curve of genus $g \ge 2$ with projective embedding $C \hookrightarrow \PP^m_K$ (e.g., $|3K_C| : C \hookrightarrow \PP^{5g-6}_K$), and let $d \ge 1$. For $1 \le e \le d$, set $N_e := \binom{m + e}{e} - 1$ and embed $\Sym^e C \hookrightarrow \PP^{N_e}_K$ via the Chow form $\iota_{m, e}$ of Lemma~\ref{lem:chow-cutout}(1); denote its absolute projective Weil height by $h_{\mathrm{Ch}}(E) := h_{\PP^{N_e}}(\iota_{m, e}(E))$.
+
+Choose an explicit finite extension $K_1 / K$ of degree $n_1 := [K_1 : K] \le 6g - 6$ containing a closed point $P_0 \in C(K_1)$ (such a point always exists via a $K$-hyperplane section of $|3K_C|$, and also with $n_1 \le \deg(C)$ for any embedding $C \hookrightarrow \PP^m_K$; take $K_1 = K, n_1 = 1$ if $C(K) \neq \emptyset$). Let $D_1 := [K_1 : \QQ] = n_1 D$, and define the translated Abel--Jacobi morphism over $K_1$ by
+\[
+  \alpha_e \;:=\; \alpha_{e, eP_0} : \Sym^e C_{K_1} \longrightarrow A_{K_1} \;:=\; \Jac(C)_{K_1}, \qquad E \longmapsto [E - e P_0],
+\]
+with image $W_e := W_e(C; P_0) := \alpha_e(\Sym^e C_{K_1}) \subseteq A_{K_1}$. Thus $\alpha_e$ factors through the isomorphism $\Pic^e(C)_{K_1} \xrightarrow{\sim} A_{K_1}$ ($[D] \mapsto [D - e P_0]$) identifying $W_e^{\Pic^e}(C)_{K_1}$ with $W_e$, while $K$-isolation of a closed point $x$ is enforced strictly over the original field $K$.
+
+\begin{definition}[Arithmetic Complexity Parameter $\Gamma$]\label{def:complexity}
+Let $A := \Jac(C)$ carry its canonical $K$-rational principal polarization $\lambda_\Theta : A \xrightarrow{\sim} A^\vee$, and let $\cL$ be a $K$-defined symmetric very ample line bundle on $A$ algebraically equivalent to $m_0 \Theta$ with $m_0 \ge 3$ (e.g., $\cL \equiv 4\Theta$ with $m_0 = 4$ and $r = 4^g - 1$, canonically defined over $K$ even when $C(K) = \emptyset$). We say that the presented curve-and-Jacobian model $(C \subset \PP^m_K,\; A \subset \PP^r_K,\; P_0 \in C(K_1))$ has \emph{arithmetic complexity at most $\Gamma \in \ZZ_{\ge 3}$} if there exists a primitive element $\theta \in K_1$ with $\QQ(\theta) = K_1$ whose minimal polynomial $\mu \in \ZZ[T]$ satisfies $\deg \mu \le \Gamma$ and $\|\mu\|_{\ell^1} \le 2^\Gamma$, such that:
+\begin{enumerate}
+  \item $m + 1 \le \Gamma$, $r + 1 \le \Gamma$, $m_0 \le \Gamma$, and $h_{\PP^m}(P_0) \le \Gamma$;
+  \item $A \subset \PP^r_{K_1}$ is cut out by homogeneous polynomials $\rho = (\rho_i)_{i \in \iota}$ ($|\iota| \le \Gamma$) of size $\le \Gamma$ in $\theta$; carries a global basis $\omega = (\omega_1, \dots, \omega_g)$ of translation-invariant regular $1$-forms represented on each standard affine chart $\{X_b \neq 0\}$ ($0 \le b \le r$) with no boundary poles as $\omega_a = X_b^{-(M_\omega+1)} \sum_{l=0}^r c_{a,b,l}(X)\, dX_l$, where each $c_{a,b,l} \in K_1[X_0, \dots, X_r]$ is homogeneous of degree $M_\omega \le \Gamma$ and of size $\le \Gamma$ in $\theta$ (satisfying the Euler radial relation $\sum_l c_{a,b,l}(x) x_l = 0$ on $A$, chart gluing on the tangent bundle $TA$, spanning of $\Omega^1_A$, closedness $d\omega_a = 0$, and translation invariance under subtraction); and carries a complete system of bihomogeneous subtraction laws $\mathrm{law}_{j,l}(X, Y)$ over $K_1$ of size $\le \Gamma$ in $\theta$;
+  \item The duplication morphism $[2] : A \to A \subset \PP^r$ is represented by a single base-point-free tuple $F = (F_0, \dots, F_r)$ of homogeneous degree-$4$ polynomials over $K_1$ with $h_{\mathrm{aff}}(F_l) \le \Gamma$ (guaranteed by projective normality of $\cL \equiv m_0 \Theta$, $m_0 \ge 3$~\cite{Mum70,Koi76,Kem89});
+  \item For every $1 \le e \le d$, $W_e \subseteq A \subset \PP^r_{K_1}$ is cut out by homogeneous polynomials $\sigma^{(e)}_i$ of size $\le \Gamma$ in $\theta$; the graph $\Gamma_{\alpha_e} \subset \Sym^e C_{K_1} \times W_e \subset \PP^{N_e}_{K_1} \times \PP^r_{K_1}$ is \emph{set-theoretically cut out in $\PP^{N_e}_{K_1} \times \PP^r_{K_1}$} (including the defining equations of $\Sym^e C_{K_1}$) by $M_e \le \Gamma$ bihomogeneous polynomials $G_1(X, Y), \dots, G_{M_e}(X, Y) \in K_1[X, Y]$ of total degree $\le \Gamma$ and affine height $\le \Gamma$; and $h_{\PP^r}([P_0 - \sigma(P_0)]) \le \Gamma$ for all $\sigma \in G_K$.
+\end{enumerate}
+\end{definition}
+
+Under Definition~\ref{def:complexity}, set $A_{\mathrm{EF}}(\Gamma) := \ack(18, \Gamma + 5)$ and $B_{\mathrm{EF}}(\Gamma, D_1) := \ack(18, \Gamma + D_1 + 5)$. Because the global translation-invariant $1$-forms $\omega = (\omega_1, \dots, \omega_g)$ on the projective abelian variety $A$ are regular on every standard affine chart $\{X_b \neq 0\}$ with empty boundary-pole divisor, at every finite place $v \in M_{K_1}^{\mathrm{fin}}$ choosing a coordinate maximizing $|z_o|_v$ places every $P \in A(K_1)$ in the chart interior, so the boundary-intersection term in Input~C (Section~\ref{subsec:inputs} and Remark~\ref{rem:archive-map}) vanishes identically. Moreover, geometric integrality of $A$ supplies a generic point $\zeta$. Consequently, for any $P \in W_e(K_1)$, Input~C outputs a finite extension $F'/K_1$ of degree $\le A_{\mathrm{EF}}(\Gamma)$, a point $Q \in A(F')$ with coordinates $y \in (F')^{r+1}$, and an additive subgroup $H \subseteq A(\overline{K})$ of complexity at most $M := A_{\mathrm{EF}}(\Gamma)$---meaning that $H$ is the $\overline{K}$-specialization locus of a point $\delta \in A(L)$ over a field extension $L/\overline{K}$ with coordinates $b = (b_0, \dots, b_r) \in L^{r+1}$ normalized by $b_o = 1$ for some index $o \in \{0, \dots, r\}$ and a subset $T \subseteq \{0, \dots, r\}$ such that $(b_j)_{j \in T}$ is algebraically independent over $\overline{K}$ and every $b_l$ ($0 \le l \le r$) is algebraic of size $\le M$ over $(b_j)_{j \in T}$---satisfying $P - Q \in H$, $Q + H \subseteq W_e$, and
+\begin{equation}\label{eq:coset-height}
+  h_{\PP^r}(Q) \;=\; \frac{\logHeight_{F'}(y)}{[F':\QQ]} \;\le\; \logHeight_{F'}(y) \;\le\; B_{\mathrm{EF}}(\Gamma, D_1) \cdot \bigl(1 + \log|\Delta_{K_1}|\bigr).
+\end{equation}
+
+\subsection{Five core technical lemmas}\label{subsec:five-lemmas}
+
+To keep the narrative arc of Section~\ref{sec:effective-heights} focused on the spectral Poincar\'e--Rosati Eigenvalue Descent (Lemma~\ref{lem:poincare-rosati}), the self-contained Koll\'ar Nullstellensatz and Cramer height-transfer proofs of Lemmas~\ref{lem:naive-nt} and~\ref{lem:fiber-inversion} are deferred to Appendix~\ref{app:height-transfers}.
+
+\begin{lemma}[Effective Naive-vs.-N\'eron--Tate Height Comparison; proved in Appendix~\ref{app:height-transfers}]\label{lem:naive-nt}
+Under Definition~\ref{def:complexity}, let $\hat{h}_{\cL} : A(\overline{K}) \to \RR_{\ge 0}$ be the canonical N\'eron--Tate height of $\cL \equiv m_0 \Theta$ ($\hat{h}_{\cL}([n]P) = n^2 \hat{h}_{\cL}(P)$). Set $S_{\mathrm{dup}} := \max(4, \Gamma)^{r+1}$, $L_{\mathrm{dup}} := (|\iota| + r + 1)\binom{r + S_{\mathrm{dup}}}{r}$, $H_{\rho, F} := \Gamma^2(\Gamma + 1)\log 2 + \Gamma^2$,
+\begin{align*}
+  c_+(\Gamma) &\;:=\; (r + 1)\Gamma + \log\binom{r + 4}{4}, \\
+  c_-(\Gamma) &\;:=\; (r + 1)\, L_{\mathrm{dup}}\!\left(H_{\rho, F} + \frac{1}{2}\log L_{\mathrm{dup}}\right) + \log\!\left((r + 1)\binom{r + S_{\mathrm{dup}}}{r}\right).
+\end{align*}
+Then for every $P \in A(\overline{K})$,
+\[
+  -\frac{c_-(\Gamma)}{3} \;\le\; \hat{h}_{\cL}(P) - h_{\PP^r}(P) \;\le\; \frac{c_+(\Gamma)}{3}.
+\]
+\end{lemma}
+
+\begin{lemma}[Connectedness, Projective Degree, and Polarization Exponent of Bounded-Complexity Subgroups]\label{lem:sized-subgroup}
+Let $H \subseteq A(\overline{K})$ be an additive subgroup of complexity at most $M \ge 1$ as in Section~\ref{subsec:eff-setup}. Then:
+\begin{enumerate}
+  \item $H$ is an irreducible, Zariski-closed, connected subgroup---i.e., an \emph{abelian subvariety} of $A_{\overline{K}}$.
+  \item Its projective degree in $\PP^r_{\overline{K}}$ satisfies $\deg_{\cO(1)}(H) \le M^r$.
+  \item Let $\iota_H : H \hookrightarrow A$ be the inclusion and $\lambda_H := \iota_H^\vee \circ \lambda_\Theta \circ \iota_H : H \to H^\vee$. Then $e_H := \exp(\ker \lambda_H)$ satisfies
+  \[
+    e_H \;\le\; \chi(H, \Theta|_H) \;=\; \frac{\deg_\Theta(H)}{(\dim H)!} \;\le\; M^r,
+  \]
+  and the integral endomorphism $f_H := \iota_H \circ \psi_H \circ \iota_H^\vee \circ \lambda_\Theta \in \End_{\overline{K}}(A)$ (where $\psi_H \circ \lambda_H = [e_H]_H$) is Rosati-symmetric ($f_H^\dagger = f_H$), satisfies $f_H^2 = e_H f_H$, acts as $[e_H]$ on $H$, has $\im(f_H) = H$, and has $\ker(f_H)^0 = H^\perp$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Part 1.} By hypothesis, there exist a field extension $L/\overline{K}$, a point $\delta \in A(L)$ with projective coordinates $b = (b_0, \dots, b_r) \in L^{r+1}$ normalized by $b_o = 1$ for some coordinate index $o \in \{0, \dots, r\}$, and a subset $T \subseteq \{0, \dots, r\}$ such that $(b_j)_{j \in T}$ is algebraically independent over $\overline{K}$, every $b_l$ ($0 \le l \le r$) is algebraic of size $\le M$ over $(b_j)_{j \in T}$, and $p \in H \iff \delta$ specializes to $p$ over $\overline{K}$. The homogeneous vanishing ideal $\fp_\delta := (\{q \in \overline{K}[X_0, \dots, X_r]_{\mathrm{hom}} : q(b) = 0\})$ generated by the homogeneous relations vanishing at $b$ is prime, so $H = V(\fp_\delta)$ is an irreducible closed subgroup of $A_{\overline{K}}$, hence an abelian subvariety of dimension $t := |T|$.
+
+\emph{Part 2.} Since $b_o = 1 \in \overline{K}$, $o \notin T$, so $J := \{0, \dots, r\} \setminus (T \cup \{o\})$ has $|J| = r - t$. Because each $b_l$ ($l \in J$) is algebraic of size $\le M$ over $b_T$, there exists a nonzero polynomial $F_l(X_l, X_T) \in \ZZ[X_l, X_T]$ of total degree $\le M$ (and $\|F_l\|_{\ell^1} \le 2^M$) vanishing at $(b_l, b_T)$. Since $(b_j)_{j \in T}$ is algebraically independent over $\overline{K}$, $F_l$ must have positive degree in $X_l$, so $F_l(X_l, \eta)$ is a nonzero univariate polynomial over the generic point $\eta \in \AAff^t$. Homogenizing with respect to $X_o$, any irreducible component $W$ of $Z := \bigcap_{l \in J} V(F_l^{\mathrm{hom}})$ containing $H$ dominates $\AAff^t$ with $0$-dimensional generic fiber, forcing $\dim W = t = \dim H$ and hence $W = H$. By Fulton's refined B\'ezout theorem~\cite[Example~8.4.6]{Ful98}, $\deg_{\cO(1)}(H) \le \prod_{l \in J} \deg(F_l^{\mathrm{hom}}) \le M^{r - t} \le M^r$.
+
+\emph{Part 3.} Since $\cO(1)|_A = \cL \equiv m_0 \Theta$ ($m_0 \ge 1$), $\deg_\Theta(H) = m_0^{-t} \deg_{\cO(1)}(H) \le M^r$. By Riemann--Roch on abelian varieties~\cite[Theorem~3.6.3]{BL04}, $\sqrt{\deg(\lambda_H)} = \chi(H, \Theta|_H) = \deg_\Theta(H) / t!$, and symplectic elementary divisors of $\ker(\lambda_H)$ give $e_H \mid \chi(H, \Theta|_H)$, so $e_H \le M^r$. Since $[e_H]_H$ kills $\ker(\lambda_H)$, there is a unique isogeny $\psi_H : H^\vee \to H$ with $\psi_H \circ \lambda_H = [e_H]_H$. Then $f_H = \iota_H \circ \psi_H \circ \iota_H^\vee \circ \lambda_\Theta$ satisfies $f_H^2 = e_H f_H$, $f_H^\dagger = f_H$, $f_H|_H = [e_H]_H$, $\im(f_H) = H$ (as $[e_H]_H$ is surjective on $H$), and $\ker(f_H)^0 = \ker(\iota_H^\vee \circ \lambda_\Theta)^0 = H^\perp$.
+\end{proof}
+
+\begin{lemma}[Poincar\'e--Rosati Eigenvalue Descent for Rank-$0$ Translates]\label{lem:poincare-rosati}
+Let $x \in C$ be a $K$-isolated closed point of degree $e \le d$, with $E_x \in \Sym^e C(K)$ and $P_1 := \alpha_e(E_x) = [E_x - e P_0] \in W_e(K_1) \subseteq A(K_1)$. Suppose $H \subseteq A_{\overline{K}}$ is an abelian subvariety of complexity at most $M \ge 1$ as in Section~\ref{subsec:eff-setup} and $Q \in A(\overline{K})$ satisfies $P_1 - Q \in H$ and $P_1 + H \subseteq W_e$. Define
+\begin{align*}
+  P_{\mathrm{inv}} &\;:=\; \bigl[n_1 E_x - e \cdot \Tr_{K_1/K}(P_0)\bigr] \;=\; n_1 P_1 + R_0 \;\in\; A(K), \\
+  R_0 &\;:=\; e\bigl[n_1 P_0 - \Tr_{K_1/K}(P_0)\bigr] \;\in\; A(K_1),
+\end{align*}
+and $H_{\mathrm{base}} := \max_{\sigma \in G_K} \hat{h}_{\cL}([P_0 - \sigma(P_0)])$, with $s_{\max}(g) := 3^{4g^2}$. Then:
+\begin{enumerate}
+  \item If $\dim H = 0$, then $P_1 = Q$ and $\hat{h}_{\cL}(P_1) = \hat{h}_{\cL}(Q)$.
+  \item If $\dim H \ge 1$, then
+  \[
+    \hat{h}_{\cL}(P_{\mathrm{inv}}) \;\le\; \bigl(s_{\max}(g) \cdot M^r\bigr)^{2g} \cdot \left(n_1 \sqrt{\hat{h}_{\cL}(Q)} + n_1 e \sqrt{H_{\mathrm{base}}} + \sqrt{\hat{h}_{\cL}(R_0)}\right)^2,
+  \]
+  and hence $\sqrt{\hat{h}_{\cL}(P_1)} \le \frac{1}{n_1}(\sqrt{\hat{h}_{\cL}(P_{\mathrm{inv}})} + \sqrt{\hat{h}_{\cL}(R_0)})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_poincare_rosati.pdf}
+  \caption{Poincar\'e--Rosati Eigenvalue Descent (Lemma~\ref{lem:poincare-rosati}): the Galois-invariant point $P_{\mathrm{inv}}$ projects to $B^\perp$, while the integral Rosati-symmetric average $\Psi = d_1 \sum_{i=1}^s \pi_i$ enforces the spectral floor $\lambda_{\min}(\Psi|_{B^\perp}) \ge (sd_1)^{-(2g-1)}$.}
+  \label{fig:poincare-rosati}
+\end{figure}
+
+\begin{proof}
+Case~(1) is immediate ($H = \{0\} \implies P_1 = Q$). Assume $\dim H \ge 1$ (see Figure~\ref{fig:poincare-rosati}). Under the isomorphism $\Pic^e(C)_{\overline{K}} \xrightarrow{\sim} A_{\overline{K}}$ ($[D] \mapsto [D - e P_0]$), $P_1 + H \subseteq W_e$ pulls back to $[E_x] + H \subseteq W_e^{\Pic^e}(C)$. Since $[E_x] \in \Pic^e(C)(K)$ and $W_e^{\Pic^e}(C)$ are defined over $K$, every $\sigma \in G_K$ satisfies $[E_x] + \sigma(H) \subseteq W_e^{\Pic^e}(C)$.
+
+Let $\{H_1, \dots, H_s\} := \{\sigma(H) : \sigma \in G_K\}$ be the distinct $G_K$-conjugates of $H$. By Lemma~\ref{lem:sized-subgroup}(3), $H = \im(f_H)$ for $f_H \in \End_{\overline{K}}(A)$; by Silverberg~\cite[Theorem~2.4]{Sil92}, every endomorphism of $A_{\overline{K}}$---and hence its image $H$---is defined over $K(A[3])$, so $s \le [K(A[3]):K] \le |\GL_{2g}(\FF_3)| < 3^{4g^2} = s_{\max}(g)$.
+
+Define the $K$-abelian subvariety $B := (\bigcap_{i=1}^s H_i)^0 \subseteq A$. Then $[E_x] + B \subseteq W_e^{\Pic^e}(C)$, so $K$-isolation of $x$ forces $\rk B(K) = 0$ (including when $B = \{0\}$). Let $B^\perp \subseteq A$ be the $K$-defined Rosati-orthogonal complement of $B$ with respect to $\lambda_\Theta$, and write $P_{\mathrm{inv}} = b + b^\perp$ ($b \in B(\overline{K})$, $b^\perp \in B^\perp(\overline{K})$). Since $P_{\mathrm{inv}} \in A(K)$, every $\sigma \in G_K$ satisfies $\sigma(b) - b = b^\perp - \sigma(b^\perp) \in B \cap B^\perp$, so $|B \cap B^\perp| \cdot b \in B(K) = B(K)_{\mathrm{tors}}$, forcing $b \in B(\overline{K})_{\mathrm{tors}}$.
+
+Work in $V := A(\overline{K}) \otimes_{\ZZ} \RR$ with the positive-definite $G_K$-invariant N\'eron--Tate inner product $\langle u, v \rangle := \frac{1}{2}(\hat{h}_{\cL}(u+v) - \hat{h}_{\cL}(u) - \hat{h}_{\cL}(v))$ and norm $\|v\| = \sqrt{\hat{h}_{\cL}(v)}$. Since $\cL \equiv m_0 \Theta$ is symmetric, $\phi_{\cL} = m_0 \lambda_\Theta$, so $\langle \alpha(u), v \rangle = \langle u, \alpha^\dagger(v) \rangle$ for all $\alpha \in \End_{\overline{K}}(A) \otimes \RR$. Since $b$ is torsion, $P_{\mathrm{inv}} = b^\perp \in V_{B^\perp} := B^\perp(\overline{K}) \otimes_{\ZZ} \RR$.
+
+For each $1 \le i \le s$, pick $\sigma_i \in G_K$ with $H_i = \sigma_i(H)$ and set $\widetilde{Q}_i := n_1(\sigma_i(Q) - e[P_0 - \sigma_i(P_0)]) + R_0 \in A(\overline{K})$. Since $\sigma_i(E_x) = E_x$, we have $P_1 + e[P_0 - \sigma_i(P_0)] = [E_x - e\sigma_i(P_0)] = \sigma_i(P_1)$, whence
+\[
+  P_{\mathrm{inv}} - \widetilde{Q}_i \;=\; n_1 \sigma_i(P_1 - Q) \;\in\; \sigma_i(H) \;=\; H_i, \qquad \|\widetilde{Q}_i\| \;\le\; n_1 \|Q\| + n_1 e \sqrt{H_{\mathrm{base}}} + \|R_0\| \;=:\; U.
+\]
+By Lemma~\ref{lem:sized-subgroup}(3), every $H_i = \sigma_i(H)$ shares the same exponent $d_1 := e_{H_i} = e_H \le M^r$ (since $\lambda_\Theta$ is $K$-rational), and $\pi_i := \id_A - \frac{1}{d_1} f_{H_i}$ is the orthogonal projection onto $H_i^\perp(\overline{K}) \otimes \RR$, satisfying $\pi_i(P_{\mathrm{inv}}) = \pi_i(\widetilde{Q}_i)$ and hence $\|\pi_i(P_{\mathrm{inv}})\|^2 \le U^2$.
+
+Define the $G_K$-invariant integral Rosati-symmetric endomorphism
+\[
+  \Psi \;:=\; \sum_{i=1}^s \bigl(d_1 \cdot \id_A - f_{H_i}\bigr) \;=\; d_1 \sum_{i=1}^s \pi_i \;\in\; \End_K(A).
+\]
+On $H_1(A(\CC), \RR)$, each $\pi_i$ is positive-semidefinite with kernel $H_1(H_i(\CC), \RR)$, so $\ker(\Psi)^0 = (\bigcap_{i=1}^s H_i)^0 = B$. If $B^\perp = \{0\}$ (i.e., $B = A$), then $P_{\mathrm{inv}} = b \in A(\overline{K})_{\mathrm{tors}}$, so $\hat{h}_{\cL}(P_{\mathrm{inv}}) = 0$ and the claimed inequality holds trivially; assume henceforth $\dim B^\perp \ge 1$. Hence $\Psi$ preserves $B^\perp$, and $\Psi_0 := \Psi|_{B^\perp} \in \End_K(B^\perp)$ is an integral Rosati-symmetric isogeny. On $H_1(B^\perp(\CC), \ZZ) \cong \ZZ^{2 \dim B^\perp}$, $\Psi_0$ is represented by an integer matrix whose characteristic polynomial has strictly positive real roots $\lambda_j \le \sum_{i=1}^s d_1 \|\pi_i\| \le s d_1$ and integer product $\prod_j \lambda_j \ge 1$. Thus the smallest eigenvalue $\lambda_{\min}$ satisfies
+\[
+  \lambda_{\min} \;\ge\; \frac{1}{(s d_1)^{2 \dim B^\perp - 1}} \;\ge\; \frac{1}{(s d_1)^{2g - 1}}.
+\]
+Because $\End(B^\perp) \hookrightarrow \End_{\ZZ}(H_1(B^\perp, \ZZ))$ is faithful, every root of the minimal polynomial of $\Psi_0$ is real and $\ge \lambda_{\min}$, so $\Psi_0 - \lambda_{\min}\cdot\id_{B^\perp} = R^2$ for a Rosati-symmetric $R \in \RR[\Psi_0] \subset \End(B^\perp) \otimes \RR$. Evaluating on $P_{\mathrm{inv}} \in V_{B^\perp}$ yields
+\[
+  \frac{1}{(s d_1)^{2g - 1}} \hat{h}_{\cL}(P_{\mathrm{inv}}) \;\le\; \langle P_{\mathrm{inv}},\, \Psi(P_{\mathrm{inv}}) \rangle \;=\; d_1 \sum_{i=1}^s \|\pi_i(P_{\mathrm{inv}})\|^2 \;\le\; s d_1\, U^2,
+\]
+whence $\hat{h}_{\cL}(P_{\mathrm{inv}}) \le (s d_1)^{2g} U^2 \le (s_{\max}(g) M^r)^{2g} U^2$, and $n_1 P_1 = P_{\mathrm{inv}} - R_0$ completes the proof.
+\end{proof}
+
+\begin{lemma}[Zero-Dimensional Fiber-Inversion Height Transfer; proved in Appendix~\ref{app:height-transfers}]\label{lem:fiber-inversion}
+Let $1 \le e \le d$, let $E \in \Sym^e C(K_1) \subset \PP^{N_e}(K_1)$ satisfy $h^0(C, \cO_C(E)) = 1$, and let $P_1 = \alpha_e(E) \in W_e(K_1) \subset \PP^r(K_1)$ have $h_{\PP^r}(P_1) \le B_1$. Set $S_{\mathrm{fib}} := \max(3, \Gamma)^{N_e + 1}$, $D_{\mathrm{fib}} := 2 S_{\mathrm{fib}}$, $Q_{\mathrm{fib}} := (S_{\mathrm{fib}} + 1) + \Gamma\binom{N_e + D_{\mathrm{fib}}}{N_e}$, and $H_{\mathrm{fib}}(B_1) := \Gamma B_1 + \Gamma^2 + \log\binom{r + \Gamma}{\Gamma}$. Then
+\[
+  h_{\mathrm{Ch}}(E) \;\le\; N_e \cdot \left(Q_{\mathrm{fib}}\, H_{\mathrm{fib}}(B_1) + \frac{Q_{\mathrm{fib}}}{2}\log Q_{\mathrm{fib}} + \log(S_{\mathrm{fib}} + 1)\right).
+\]
+\end{lemma}
+
+\begin{lemma}[Univariate Chow Specialization Transfer $h_{\mathrm{Ch}}(E_x) \mapsto h(x)$]\label{lem:chow-spec}
+For every closed point $x \in C(\overline{K}) \subset \PP^m(\overline{K})$ of degree $e = [K(x):K]$ with $E_x \in \Sym^e C(K)$,
+\[
+  h_{\PP^m}(x) \;\le\; m \cdot \bigl(h_{\mathrm{Ch}}(E_x) + \log(e + 1)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Pick $a \in \{0, \dots, m\}$ with $x_a \neq 0$; then $\tau_j(x_a) \neq 0$ for all $e$ conjugates $\tau_j(x)$. For each $b \neq a$, setting $U_a = T$, $U_b = -1$, and $U_c = 0$ ($c \notin \{a,b\}$) in $\Ch_{E_x}(U_0, \dots, U_m)$ yields the nonzero polynomial $q_{a,b}(T) = \prod_{j=1}^e (\tau_j(x_a) T - \tau_j(x_b)) \in K[T]$ vanishing at $x_b / x_a$, whose coefficients are (up to signs $\pm 1$) a sub-tuple of $\{c_\alpha(E_x)\}_{|\alpha|=e}$. Hence $h_{\mathrm{proj}}(q_{a,b}) \le h_{\mathrm{Ch}}(E_x)$, Cauchy's root bound gives $h(x_b / x_a) \le h_{\mathrm{Ch}}(E_x) + \log(e + 1)$, and summing over $b \neq a$ gives $h_{\PP^m}(x) \le m(h_{\mathrm{Ch}}(E_x) + \log(e + 1))$.
+\end{proof}
+
+\subsection{Effective height theorem and certified bounding algorithm}\label{subsec:eff-theorem}
+
+\begin{theorem}[Effective Explicit Height Bounds for All Isolated Degree-$\le d$ Points on Curves]\label{thm:effective-heights}
+Let $K$ be a number field of degree $D = [K:\QQ]$ and discriminant $\Delta_K$, let $g \ge 2$ and $d \ge 1$, and let $(C \subset \PP^m_K,\; A = \Jac(C) \subset \PP^r_K,\; P_0 \in C(K_1))$ be a presented curve-and-Jacobian model of arithmetic complexity at most $\Gamma \ge 3$ (Definition~\ref{def:complexity}), with $n_1 = [K_1 : K] \le 6g - 6$ and $D_1 = n_1 D$. Set
+\[
+  M \;:=\; \ack(18, \Gamma + 5), \qquad B_{\mathrm{coset}} \;:=\; \ack(18, \Gamma + D_1 + 5) \cdot \bigl(1 + \log|\Delta_{K_1}|\bigr),
+\]
+\[
+  \widehat{B}_Q \;:=\; B_{\mathrm{coset}} + \frac{c_+(\Gamma)}{3}, \qquad \widehat{B}_{\mathrm{base}} \;:=\; \Gamma + \frac{c_+(\Gamma)}{3},
+\]
+\[
+  \widehat{B}_1 \;:=\; \left(\bigl(3^{4g^2} M^r\bigr)^g \Bigl(\sqrt{\widehat{B}_Q} + 2d \sqrt{\widehat{B}_{\mathrm{base}}}\Bigr) + d \sqrt{\widehat{B}_{\mathrm{base}}}\right)^2, \qquad B_1 \;:=\; \widehat{B}_1 + \frac{c_-(\Gamma)}{3}.
+\]
+Then for \emph{every} $K$-isolated closed point $x \in C(\overline{K})$ of degree $e = [K(x):K] \le d$---without any restriction on $\rk \Jac(C)(K)$ and including points lying in positive-dimensional rank-$0$ translates inside $W_e^{\Pic^e}(C)$---
+\begin{align*}
+  h_{\PP^m}(x) &\;\le\; H_{\mathrm{eff}}(g, d, D, \Gamma, |\Delta_{K_1}|) \\
+  &\;:=\; m\left[N_d\left(Q_{\mathrm{fib}, d}\, H_{\mathrm{fib}}(B_1) + \frac{Q_{\mathrm{fib}, d}}{2}\log Q_{\mathrm{fib}, d} + \log(S_{\mathrm{fib}, d} + 1)\right) + \log(d + 1)\right],
+\end{align*}
+where $N_d = \binom{m+d}{d} - 1$, $S_{\mathrm{fib}, d} = \max(3, \Gamma)^{N_d + 1}$, $Q_{\mathrm{fib}, d} = (S_{\mathrm{fib}, d} + 1) + \Gamma\binom{N_d + 2S_{\mathrm{fib}, d}}{N_d}$, and $H_{\mathrm{fib}}(B_1) = \Gamma B_1 + \Gamma^2 + \log\binom{r + \Gamma}{\Gamma}$.
+\end{theorem}
+
+\begin{proof}
+Let $x \in C(\overline{K})$ be $K$-isolated of degree $e \le d$, with $E_x \in \Sym^e C(K)$ ($h^0(E_x) = 1$) and $P_1 := \alpha_e(E_x) \in W_e(K_1)$.
+\begin{enumerate}
+  \item Applying Input~C over $K_1$ to $P_1 \in W_e(K_1)$ (as in~\eqref{eq:coset-height}, using vanishing boundary-intersection count) yields an abelian subvariety $H \subseteq A_{\overline{K}}$ of complexity at most $M$ (Lemma~\ref{lem:sized-subgroup}(1)) and $Q \in A(F')$ with $P_1 - Q \in H$, $P_1 + H = Q + H \subseteq W_e$, and $h_{\PP^r}(Q) \le B_{\mathrm{coset}}$.
+  \item By Lemma~\ref{lem:naive-nt} ($\hat{h}_{\cL}(P) \le h_{\PP^r}(P) + \frac{c_+(\Gamma)}{3}$), we have $\hat{h}_{\cL}(Q) \le \widehat{B}_Q$, $H_{\mathrm{base}} \le \widehat{B}_{\mathrm{base}}$, and
+  \[
+    \sqrt{\hat{h}_{\cL}(R_0)} \;=\; \sqrt{\hat{h}_{\cL}\!\left(e \sum_{\tau : K_1 \hookrightarrow_K \overline{K}} [P_0 - \tau(P_0)]\right)} \;\le\; e n_1 \sqrt{\widehat{B}_{\mathrm{base}}}.
+  \]
+  \item By Lemma~\ref{lem:poincare-rosati} (in both cases $\dim H = 0$ and $\dim H \ge 1$), $\sqrt{\hat{h}_{\cL}(P_1)} \le (3^{4g^2} M^r)^g (\sqrt{\widehat{B}_Q} + 2e \sqrt{\widehat{B}_{\mathrm{base}}}) + e\sqrt{\widehat{B}_{\mathrm{base}}} \le \sqrt{\widehat{B}_1}$, so $\hat{h}_{\cL}(P_1) \le \widehat{B}_1$.
+  \item By Lemma~\ref{lem:naive-nt} ($h_{\PP^r}(P) \le \hat{h}_{\cL}(P) + \frac{c_-(\Gamma)}{3}$), $h_{\PP^r}(P_1) \le \widehat{B}_1 + \frac{c_-(\Gamma)}{3} = B_1$. Lemma~\ref{lem:fiber-inversion} (using $h^0(E_x) = 1$ and monotonicity in $e \le d$) bounds $h_{\mathrm{Ch}}(E_x)$, and Lemma~\ref{lem:chow-spec} yields $h_{\PP^m}(x) \le H_{\mathrm{eff}}(g, d, D, \Gamma, |\Delta_{K_1}|)$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{corollary}[Effective Computation of a Certified Finite Superset of All Isolated Degree-$\le d$ Points]\label{cor:algorithm}
+Given defining equations over $K$ of a smooth projective curve $C \subset \PP^m_K$ of genus $g \ge 2$ and an integer $d \ge 1$, an effective algorithm outputs a certified complexity bound $\Gamma(C, d)$, an explicit height bound $H_{\mathrm{eff}}(C, d)$ (in the given input embedding $C \subset \PP^m_K$), and a finite explicit list $\cS(C, d) \subset C(\overline{K})$ containing every $K$-isolated closed point of degree $\le d$ on $C$. Whenever $W_e^{\Pic^e}(C)$ contains no positive-dimensional $K$-abelian translates for $1 \le e \le d$ (e.g., $\Jac(C)$ is $K$-simple and $d < g$), the algorithm outputs the \emph{exact} set of $K$-isolated closed points of degree $\le d$ on $C$.
+\end{corollary}
+
+\begin{proof}
+Keep the given input embedding $C \hookrightarrow \PP^m_K$ (so heights are measured directly in the input coordinates; if an abstract model is supplied, embed via $|3K_C|$ first and transfer heights explicitly via the linear-system polynomials). By Lefschetz's theorem ($\cL \equiv 4\Theta$ canonically defined over $K$) and Lange--Ruppert~\cite{LR85} (cf.~\cite{Alp26}), a presentation satisfying Definition~\ref{def:complexity} with some $\Gamma \ge 3$ exists over $K_1$. Every axiom of Definition~\ref{def:complexity} is verified by finite Gr\"obner-basis ideal-membership and Nullstellensatz checks together with finite interval arithmetic:
+\begin{enumerate}
+  \item \emph{$K$-rationality, smoothness, and group-law structure of $A$:} $K$-rationality and smoothness of $A = V(\rho) \subset \PP^r_K$ of dimension $g$; the differential-form identities for $\omega$ (Euler radial vanishing, chart-overlap gluing on $TA$, spanning of $\Omega^1_A$, and closedness $d\omega_a = 0$); the $K$-rational projective subtraction-law identities (completeness, soundness, associativity, identity $0_A$, inverse, and translation invariance of $\omega$); base-point-freeness of $F$ and its compatibility with $[2](x) = x - (0_A - x)$ via $2 \times 2$ minor ideal membership on $A$.
+  \item \emph{Abel--Jacobi compatibility and $K$-isomorphism $\phi : \Jac(C) \xrightarrow{\sim}_K A$ (ruling out both $[2] \circ \alpha_1$ and $K_1/K$-twists of $\Jac(C)$):} certify simultaneously:
+  \begin{itemize}
+    \item \emph{Basepoint normalization:} $\alpha_1(P_0) = 0_A$;
+    \item \emph{$K$-descent of the difference morphism:} the difference morphism $\delta_C : C \times C \to A$, $(P, Q) \mapsto \alpha_1(P) - \alpha_1(Q)$ (formed via the subtraction laws), has its graph $\Gamma_{\delta_C} \subset C \times C \times A$ cut out by polynomials defined over the \emph{original field $K$}---since $\{[P - Q]\}$ generates $\Jac(C)_{\overline{K}}$, the induced Albanese homomorphism $\phi : \Jac(C)_{\overline{K}} \to A_{\overline{K}}$ satisfies $\phi([P - Q]) = \delta_C(P, Q)$ and is therefore $G_K$-equivariant ($\sigma(\phi) = \phi$ for all $\sigma \in G_K$), descending to a \emph{$K$-morphism} $\phi : \Jac(C) \to A$;
+    \item \emph{Abel--Jacobi additivity and Albanese isomorphism:} on $C^e_{K_1}$, using the projective morphism charts for $\alpha_e$ supplied by the candidate tuple, certify $\alpha_e(\pi_e(x_1, \dots, x_e)) = \sum_{j=1}^e \alpha_1(x_j)$ (via the iterated group laws and $\Gamma_{\alpha_e}$) for every $e \in \{1, \dots, d\} \cup \{g - 1, g\}$, together with set-theoretic equality $A = \im(\alpha_g)$ (eliminating extraneous components of $V(\rho)$ and certifying geometric connectedness), $\det(\alpha_1^* : H^0(A, \Omega^1_A) \to H^0(C, \Omega^1_C)) \neq 0$, and $\deg(\alpha_g : \Sym^g C \to A) = 1$ (checked effectively by exhibiting a single point $a \in A(K_1)$ whose scheme-theoretic fiber $\alpha_g^{-1}(a)$ is a reduced $K_1$-rational point with nonvanishing Jacobian determinant). Since $\alpha_g$ factors as $\Sym^g C \xrightarrow{\mathrm{birat}} \Jac(C) \xrightarrow{\phi} A$, these conditions force $\deg(\phi) = 1$, certifying that $\phi : \Jac(C) \xrightarrow{\sim}_K A$ is a \emph{$K$-isomorphism} and that $\alpha_e(E) = \phi([E - eP_0])$ for every $e \in \{1, \dots, d\} \cup \{g - 1, g\}$.
+  \end{itemize}
+  \item \emph{Polarization and height certification:} certify $\cL \equiv 4\Theta$ via an explicit rational function $h \in K_1(A)^\times$ with $\divop(h) = 2(W_{g-1} + [-1]^* W_{g-1}) - H_0$ for a hyperplane section $H_0$ of $A \subset \PP^r$ (verified effectively on $A$ via primary decomposition and intersection multiplicities of the codimension-$1$ ideals of numerator, denominator, $W_{g-1}$, $[-1]^* W_{g-1}$, and $H_0$, since $W_{g-1} + [-1]^* W_{g-1} \sim 2\Theta$ is a basepoint-independent symmetric divisor class by the theorem of the square); certify the defining equations of $W_e$ and $\Gamma_{\alpha_e}$ in $\PP^{N_e}_{K_1} \times \PP^r_{K_1}$; and verify the strict height bounds $h_{\PP^m}(P_0) < \Gamma$, $h_{\mathrm{aff}}(F_l) < \Gamma$, $h_{\mathrm{aff}}(G_j) < \Gamma$, and $h_{\PP^r}(\delta_C(P_0, \sigma(P_0))) < \Gamma$ (for $\sigma \in G_K$, computed over the Galois closure of $K_1/K$), which are verified in finite time via exact finite-place valuations and archimedean interval arithmetic (incrementing $\Gamma$ by $+1$ whenever a height lies near an integer boundary).
+\end{enumerate}
+Enumerating candidate tuples by increasing $\Gamma = 3, 4, \dots$ terminates with a certified model, Theorem~\ref{thm:effective-heights} gives $H_{\mathrm{eff}}(C, d)$, and Northcott enumeration produces $\cS(C, d)$. When $W_e^{\Pic^e}(C)$ has no positive-dimensional $K$-abelian translates, checking $h^0(C, \cO_C(E_x)) = 1$ by Riemann--Roch linear algebra yields the exact isolated set.
+\end{proof}
+
+\section{Uniform Symmetric-Power Mordell--Lang and Effective Heights}\label{sec:sym-ml}
+
+\subsection{Setup, summation morphism, and isolated degree-\texorpdfstring{$d$}{d} zero-cycles}\label{subsec:sym-ml-setup}
+
+Let $K \subset \overline{\QQ}$ be a number field with $[K : \QQ] \le D$, and let $A/K$ be an abelian variety of dimension $g \ge 1$ equipped with a $K$-rational projective embedding $\iota : A \hookrightarrow \PP^N_K$ such that:
+\begin{enumerate}
+  \item $A \subseteq \PP^N_K$ is set-theoretically cut out by homogeneous polynomials of degree $\le \sigma_0$;
+  \item the group law $+ : A \times A \to A$ admits a complete system of $K$-rational addition laws $\Phi^{(\alpha)} = (\Phi^{(\alpha)}_0, \dots, \Phi^{(\alpha)}_N)$ ($\alpha = 1, \dots, m_A$) of bidegree $(\delta_A, \delta_A)$ with $\delta_A \ge 1$ (for every $(P, Q) \in A(\overline{\QQ})^2$, some $\Phi^{(\alpha)}(P, Q) \neq 0$, and whenever $\Phi^{(\alpha)}(P, Q) \neq 0$, $[\Phi^{(\alpha)}(P, Q)] = P + Q$).
+\end{enumerate}
+
+By Mumford~\cite{Mum70} and Lange--Ruppert~\cite{LR85}, for any symmetric ample line bundle $\cM$ on $A$, the linear system $|\cM^{\otimes 4}|$ yields $\sigma_0 = 2$ and $\delta_A = 2$ uniformly in $A$ and $K$. Crucially, our bounds depend on $(N, \sigma, \delta_A, d, g, D)$ and are completely independent of $m_A$.
+
+Let $X \subseteq A \subseteq \PP^N_K$ be a nonempty closed $K$-subvariety cut out in $\PP^N_K$ by homogeneous polynomials of degree $\le \sigma$ (with $\sigma \ge \sigma_0$). For each $d \ge 1$, let
+\[
+  \sigma_d : \Sym^d X \longrightarrow A, \qquad [x_1 + \dots + x_d] \longmapsto x_1 + \dots + x_d,
+\]
+be the proper $K$-rational summation morphism, with closed $K$-image $X^{(d)} := \sigma_d(\Sym^d X) \subseteq A$.
+
+\begin{definition}[AV-parametrized, fiber-parametrized, and isolated degree-$d$ zero-cycles]\label{def:sym-ml-iso}
+Let $E \in \Sym^d X(K)$ with sum $y := \sigma_d(E) \in X^{(d)}(K)$.
+\begin{enumerate}
+  \item $E$ is \emph{AV-parametrized} (over $K$) if $y$ lies in a translate $y + B \subseteq X^{(d)}$ of a positive-dimensional $K$-abelian subvariety $B \subseteq A$ with $\rk B(K) \ge 1$.
+  \item $E$ is \emph{fiber-parametrized} if $E$ lies in a positive-dimensional irreducible component of the geometric fiber $\sigma_d^{-1}(y) \subseteq \Sym^d X_{\overline{\QQ}}$ (equivalently $\dim_E \sigma_d^{-1}(y) \ge 1$).
+  \item $E$ is \emph{(summation-)isolated} if it is neither AV-parametrized nor fiber-parametrized; write $\Sym^d X(K)_{\mathrm{iso}}$ for the set of all isolated $K$-rational degree-$d$ zero-cycles on $X$. A closed point $P \in X$ of residue degree $e = [K(P):K] \le d$ is \emph{isolated} if its Galois-orbit cycle $E_P \in \Sym^e X(K)$ lies in $\Sym^e X(K)_{\mathrm{iso}}$.
+\end{enumerate}
+\end{definition}
+
+When $X = C \hookrightarrow \Jac(C)$ (after choosing a basepoint $P_0 \in C(K_1)$), the summation map $\sigma_d = \alpha_d$ has irreducible projective-space fibers $|E| \cong \PP^{h^0(E)-1}$, so Definition~\ref{def:sym-ml-iso} specializes verbatim to Section~\ref{sec:curves-uniform}. For general $X \subseteq A$, a fiber $\sigma_d^{-1}(y)$ can possess multiple $0$-dimensional irreducible components alongside positive-dimensional ones, controlled uniformly by Lemma~\ref{lem:fiber-cutout} below.
+
+\subsection{Weighted-degree B\'ezout bound, uniform fiber bound, and cutout weight of \texorpdfstring{$X^{(d)}$}{X\string^(d)}}\label{subsec:bezout}
+
+\begin{lemma}[Projective Weighted-Degree B\'ezout Bound]\label{lem:weighted-bezout}
+Let $k$ be an algebraically closed field, $M, \Delta \ge 1$, and $W \subseteq \PP^M_k$ a nonempty closed subset cut out set-theoretically by homogeneous polynomials of degree $\le \Delta$. Then
+\[
+  \sum_{Z \in \Irr(W)} \deg_{\PP^M}(Z) \;\le\; \Delta^M, \qquad \text{and in particular } |\Irr(W)| \;\le\; \Delta^M.
+\]
+\end{lemma}
+
+\begin{proof}
+Multiplying forms of degree $e < \Delta$ by all $X_0^{\Delta-e}, \dots, X_M^{\Delta-e}$ preserves $W$ and allows us to take a finite-dimensional space $V \subseteq H^0(\PP^M_k, \cO(\Delta))$ cutting out $W$. Set $Y_0 := \PP^M_k$. Inductively, partition $\Irr(Y_t)$ into finished components ($C \subseteq W$) and active components ($C \not\subseteq W$). If active components exist, since $k$ is infinite there exists $f_t \in V$ vanishing identically on no active component; setting $H_t := \{f_t = 0\}$ and $Y_{t+1} := (\bigcup_{C \subseteq W} C) \cup (\bigcup_{C \not\subseteq W} (C \cap H_t))$ drops the maximal active dimension by at least $1$, while projective B\'ezout's theorem~\cite[Proposition~8.4 and Example~8.4.6]{Ful98} gives $\sum_{C' \in \Irr(C \cap H_t)} \deg(C') \le \Delta \deg(C)$. Thus $\Phi(Y_t) := \sum_{C \in \Irr(Y_t)} \deg(C)\, \Delta^{\dim C}$ is nonincreasing, and termination in $r \le M + 1$ steps at $Y_r = W$ yields $\sum_{Z \in \Irr(W)} \deg(Z) \le \Phi(Y_r) \le \Phi(Y_0) = \Delta^M$.
+\end{proof}
+
+\begin{lemma}[Uniform Fiber Component Bound and Uniform Cutout Weight of $X^{(d)}$]\label{lem:fiber-cutout}
+Under the setup of Section~\ref{subsec:sym-ml-setup}, set $\Delta_0 := \max(\sigma, \delta_A, 2)$, $M'(N, d) := (N+1)^{2d-1} - 1$, and $M''(N, d) := (N+1)^{2d-2} - 1$ ($d \ge 2$). Then:
+\begin{enumerate}
+  \item \emph{(Uniform fiber component bound.)} For every $y \in A(\overline{\QQ})$, the fiber $\sigma_d^{-1}(y) \subseteq \Sym^d X_{\overline{\QQ}}$ has at most $F(N, \sigma, \delta_A, d)$ irreducible components (and hence at most $F$ isolated $0$-dimensional components), where $F := 1$ for $d = 1$ and $F := \Delta_0^{M''(N, d)}$ for $d \ge 2$.
+  \item \emph{(Uniform cutout weight of $X^{(d)}$.)} The sumset variety $X^{(d)} \subseteq \PP^N_K$ is set-theoretically cut out over $\overline{\QQ}$ by homogeneous polynomials of degree at most $\sigma^{(d)}(N, \sigma, \delta_A, d)$, where $\sigma^{(1)} := \sigma$ and $\sigma^{(d)} := \Delta_0^{M'(N, d)}$ for $d \ge 2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The case $d = 1$ is immediate. Assume $d \ge 2$, and form the iterated addition graph in $(\PP^N)^{2d-1}$ with coordinates $(x_1, \dots, x_d, z_2, \dots, z_{d-1}, y)$ (setting $z_1 := x_1$, $z_d := y$):
+\[
+  \Gamma_d \;:=\; \bigl\{(x_1, \dots, x_d, z_2, \dots, z_{d-1}, y) \in X^d \times A^{d-1} : z_{s-1} + x_s = z_s \text{ for } 2 \le s \le d\bigr\}.
+\]
+For $(P, Q, R) \in A(\overline{\QQ})^3$, $P + Q = R$ holds if and only if all trihomogeneous $2 \times 2$ minors $M^{(\alpha)}_{i,j}(P, Q, R) := \Phi^{(\alpha)}_i(P, Q) R_j - \Phi^{(\alpha)}_j(P, Q) R_i$ (multidegree $(\delta_A, \delta_A, 1)$) vanish, by completeness of $\{\Phi^{(\alpha)}\}$. Under the Segre embedding $s : (\PP^N)^{2d-1} \hookrightarrow \PP^{M'}$ (cut out by quadrics of degree $2 \le \Delta_0$), padding each multihomogeneous equation of $\Gamma_d$ (maximum partial degree $\le \Delta_0$) to pure multidegree $(\Delta_0, \dots, \Delta_0)$ cuts out $s(\Gamma_d) \subseteq \PP^{M'}$ in degree $\le \Delta_0$. By Lemma~\ref{lem:weighted-bezout},
+\begin{equation}\label{eq:segre-deg}
+  \sum_{W \in \Irr(\Gamma_d)} \deg_{\PP^{M'}}(s(W)) \;\le\; \Delta_0^{M'}.
+\end{equation}
+
+\emph{Proof of (1).} Fixing $y \in A(\overline{\QQ})$, the fiber $\Gamma_d(y) \subseteq (\PP^N)^{2d-2}$ has its Segre image $s''(\Gamma_d(y)) \subseteq \PP^{M''}$ cut out in degree $\le \Delta_0$, so Lemma~\ref{lem:weighted-bezout} gives $|\Irr(\Gamma_d(y))| \le \Delta_0^{M''}$. Since $\Gamma_d(y) \xrightarrow{\sim} \widetilde{F}_y := \{(x_1, \dots, x_d) \in X^d : \sum x_r = y\}$ and $\pi_d : \widetilde{F}_y \twoheadrightarrow \sigma_d^{-1}(y)$ is finite surjective, $|\Irr(\sigma_d^{-1}(y))| \le \Delta_0^{M''}$.
+
+\emph{Proof of (2).} Under $\pr_y : (\PP^N)^{2d-1} \to \PP^N$, we have $X^{(d)} = \bigcup_{W \in \Irr(\Gamma_d)} Y_W$ with $Y_W := \pr_y(W)$ irreducible. Letting $w = \dim W$, $u = \dim Y_W$, $h_\nu = \pr_\nu^* c_1(\cO_{\PP^N}(1))$ (all nef), and $H = \sum_{\nu=1}^{2d-1} h_\nu = s^* c_1(\cO_{\PP^{M'}}(1))$, if $u = 0$ then $\deg_{\PP^N}(Y_W) = 1 \le \deg_{\PP^{M'}}(s(W))$ trivially; for $u \ge 1$, since $H$ is very ample on the generic fiber $W_\eta$ of dimension $w - u$, intersecting $W$ with $w - u$ general Segre hyperplanes cuts $W_\eta$ in $e := \deg_{\PP^{M'}}(s(W_\eta)) \ge 1$ points (with $e = \deg(\pr_y|_W) \ge 1$ when $w = u$), yielding a $u$-dimensional cycle mapping onto $Y_W$ with degree $e \ge 1$, whence
+\begin{equation}\label{eq:proj-deg}
+  \deg_{\PP^N}(Y_W) \;\le\; e \deg_{\PP^N}(Y_W) \;=\; \int_W h_{2d-1}^u \cdot H^{w-u} \;\le\; \int_W H^w \;=\; \deg_{\PP^{M'}}(s(W)).
+\end{equation}
+To cut out $X^{(d)}$, if $X^{(d)} = \PP^N$ there is nothing to prove (cut out by $\{0\}$); otherwise every component $Y_W$ has $u = \dim Y_W \le N - 1$. Fix any $p \in \PP^N(\overline{\QQ}) \setminus X^{(d)}$ and any $W \in \Irr(\Gamma_d)$:
+\begin{itemize}
+  \item if $u = N - 1$, then $Y_W \subset \PP^N$ is an irreducible hypersurface, so its defining irreducible form $P_W$ has degree $\deg_{\PP^N}(Y_W)$ and satisfies $P_W(p) \neq 0$;
+  \item if $0 \le u \le N - 2$, consider the projective cone $C_p(Y_W) := \overline{\bigcup_{y \in Y_W} \overline{py}} \subset \PP^N$, which has dimension $u + 1 \le N - 1$. Choose a general linear subspace $\Lambda \subset \PP^N$ of dimension $N - u - 2$ disjoint from the cone $C_p(Y_W)$ (possible since $(N - u - 2) + (u + 1) = N - 1 < N$). Then the linear projection $\pi_\Lambda : \PP^N \dashrightarrow \PP^{u+1}$ maps $Y_W$ onto an irreducible hypersurface $\overline{\pi_\Lambda(Y_W)}$ of degree $\le \deg_{\PP^N}(Y_W)$ not containing $\pi_\Lambda(p)$~\cite[Proposition~3]{Mum70} (see also~\cite[Proposition~3]{Hei83}), and pulling back its defining form yields $P_W$ of degree $\le \deg_{\PP^N}(Y_W)$ vanishing on $Y_W$ with $P_W(p) \neq 0$.
+\end{itemize}
+The product $P := \prod_W P_W$ vanishes on $X^{(d)}$, is nonzero at $p$, and by~\eqref{eq:segre-deg}--\eqref{eq:proj-deg} has degree at most $\sum_W \deg_{\PP^N}(Y_W) \le \Delta_0^{M'} = \sigma^{(d)}$.
+\end{proof}
+
+\subsection{Uniform symmetric-power Mordell--Lang and maximal translates}\label{subsec:sym-ml-main}
+
+\begin{theorem}[Uniform Symmetric-Power Mordell--Lang]\label{thm:sym-ml}
+Let $g, N, \sigma, \delta_A, d, D \ge 1$, set $\Delta_0 := \max(\sigma, \delta_A, 2)$, let $\sigma^{(d)}$ and $F(N, \sigma, \delta_A, d)$ be as in Lemma~\ref{lem:fiber-cutout}, and put $\sigma_* := \max(N, \sigma^{(d)}, D)$ and $T(g, D) := (\ack(6, g+9) \cdot D)^{\ack(6, g+9)}$. Then for every number field $K$ with $[K : \QQ] \le D$, every $g$-dimensional abelian variety $A/K \subseteq \PP^N_K$ with cutout weight $\le \sigma$ and complete addition laws of bidegree $\le (\delta_A, \delta_A)$, and every closed $K$-subvariety $X \subseteq A$ cut out in degree $\le \sigma$:
+\begin{enumerate}
+  \item $\bigl|\Sym^d X(K)_{\mathrm{iso}}\bigr| \;\le\; B_{\mathrm{AV}}(g, N, \sigma, \delta_A, d, D) \;:=\; (N + 1) \cdot \ack(23, \sigma_* + 1) \cdot T(g, D)^2 \cdot F(N, \sigma, \delta_A, d)$.
+  \item The number of isolated closed points $P \in X$ of residue degree $[K(P):K] \le d$ is at most $\sum_{e=1}^d B_{\mathrm{AV}}(g, N, \sigma, \delta_A, e, D) \le d \cdot B_{\mathrm{AV}}(g, N, \sigma, \delta_A, d, D)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Maximal $K$-Dense Positive-Rank $K$-AV Translates and Corollaries]\label{thm:sym-ml-translates}
+Under the hypotheses of Theorem~\ref{thm:sym-ml}:
+\begin{enumerate}
+  \item Let $\cM_{\mathrm{AV}}^{\mathrm{dense}}(X^{(d)}, K)$ be the set of all maximal $K$-dense positive-rank $K$-abelian-subvariety translates $q + B \subseteq X^{(d)}$ ($q \in A(K)$, $B = (\overline{B(K)})^0$ of dimension $\ge 1$). Then
+  \[
+    \bigl|\cM_{\mathrm{AV}}^{\mathrm{dense}}(X^{(d)}, K)\bigr| \;\le\; (N + 1) \cdot \ack(23, \sigma_* + 1) \cdot T(g, D)^2,
+  \]
+  the union $\bigcup_{q+B \in \cM_{\mathrm{AV}}^{\mathrm{dense}}(X^{(d)}, K)} (q+B)(K)$ equals the set of all $K$-points of $X^{(d)}$ lying in any positive-rank $K$-AV translate inside $X^{(d)}$, and its complement in $X^{(d)}(K)$ has cardinality at most $(N+1)\, \ack(23, \sigma_* + 1)\, T(g, D)^2$.
+  \item If $\sigma_d$ is finite and $X^{(d)}$ contains no positive-rank $K$-AV translate, then $|\Sym^d X(K)| \le B_{\mathrm{AV}}(g, N, \sigma, \delta_A, d, D)$.
+  \item \emph{(Specialization $d = 1$: Uniform Quantitative Mordell--Lang.)} For every closed $X \subseteq A \subseteq \PP^N_K$ of cutout weight $\le \sigma$, both the complement in $X(K)$ of all positive-rank $K$-AV translates and $|\cM_{\mathrm{AV}}^{\mathrm{dense}}(X, K)|$ are at most $(N+1)\, \ack(23, \max(N, \sigma, D) + 1)\, T(g, D)^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of Theorems~\ref{thm:sym-ml} and \ref{thm:sym-ml-translates}]
+\emph{Step 1 (Uniform Lang decomposition on $X^{(d)}$).} By Lemma~\ref{lem:fiber-cutout}(2), on each of the $N + 1$ standard affine charts $U_\ell = \{Y_\ell \neq 0\} \cong \AAff^N$ of $\PP^N$, the intersection $X^{(d)}_\ell := X^{(d)} \cap U_\ell$ satisfies $\CutOutInWeight(\sigma_*, X^{(d)}_\ell)$ with $N, D \le \sigma_*$. Applying Input~A(a) ($t = \emptyset$, $B_* := \ack(23, \sigma_* + 1)$) on each chart and taking projective closures yields a family $\cW$ of at most $(N+1)B_*$ irreducible closed $\overline{\QQ}$-subvarieties $W \subseteq X^{(d)}_{\overline{\QQ}}$ covering $X^{(d)}(K)$ such that every $W_{\mathrm{aff}} = W \cap U_\ell$ satisfies $\forall e,\ \neg\,\Dominates(e, W_{\mathrm{aff}})$.
+
+\emph{Step 2 (Ueno classification).} For any $W \in \cW$ with $q_W \in W(K)$, put $Y_W := W - q_W$ and $A_W := \Stab_A(Y_W)^0$. By Ueno's theorem~\cite[Theorem~10.9]{Uen75} (see also~\cite[Theorem~4]{Kaw80}), $V_W := Y_W / A_W$ is of general type. If $\dim V_W \ge 1$, Lemma~\ref{lem:general-type-equiv}(2) contradicts $\neg\,\Dominates(e, W_{\mathrm{aff}})$; hence $V_W = \{0\}$ and $W = q_W + A_W \subseteq X^{(d)}_{\overline{\QQ}}$.
+
+\emph{Step 3 (Galois-intersection-torsion descent).} Define $H_W := \bigcap_{\tau \in G_K} \tau(A_W)$ and $A_{W,0} := H_W^0$ (a $K$-abelian subvariety of dimension $\le g$). Every $y \in W(K)$ satisfies $y - q_W \in H_W(K)$, so under $\pi_{W,0} : A \to B_W := A / A_{W,0}$, $\pi_{W,0}(W(K) - q_W) \subseteq B_W(K)_{\mathrm{tors}}$ has cardinality $\le T(g, D)$ by Input~B. Thus $W(K) \subseteq \bigcup_{j=1}^{r_W} (q_{W,j} + A_{W,0})(K)$ with $r_W \le T(g, D)$ and $q_{W,j} + A_{W,0} \subseteq W \subseteq X^{(d)}$.
+
+\emph{Step 4 (Rank dichotomy and Theorem~\ref{thm:sym-ml}).} If $\rk A_{W,0}(K) \ge 1$, every $E \in \Sym^d X(K)$ with $\sigma_d(E) \in W(K)$ is AV-parametrized. If $\rk A_{W,0}(K) = 0$, Input~B on $A_{W,0}$ gives $|W(K)| \le r_W T(g, D) \le T(g, D)^2$. Letting $\cY_0$ be the union of $W(K)$ over rank-$0$ members $W \in \cW$, we have $|\cY_0| \le (N+1)B_* T(g, D)^2$. Every $E \in \Sym^d X(K)_{\mathrm{iso}}$ has $\sigma_d(E) \in \cY_0$ and is a $0$-dimensional component of $\sigma_d^{-1}(\sigma_d(E))$; Lemma~\ref{lem:fiber-cutout}(1) gives at most $F(N, \sigma, \delta_A, d)$ such components per $y \in \cY_0$, proving Theorem~\ref{thm:sym-ml}(1)--(2).
+
+\emph{Step 5 (Theorem~\ref{thm:sym-ml-translates}).} For any positive-rank translate $q + B \subseteq X^{(d)}$ and $y \in (q+B)(K)$, $B_1 := (\overline{B(K)})^0$ yields a $K$-dense positive-rank translate $y + B_1 \subseteq q + B \subseteq X^{(d)}$, extending to a maximal member of $\cM_{\mathrm{AV}}^{\mathrm{dense}}(X^{(d)}, K)$, while the complement in $X^{(d)}(K)$ lies in $\cY_0$. For any $q + B \in \cM_{\mathrm{AV}}^{\mathrm{dense}}(X^{(d)}, K)$, Zariski-density of $(q+B)(K)$ forces $q + B \subseteq W = q_W + A_W$ for some $W \in \cW$. Galois invariance and connectedness give $B \subseteq A_{W,0}$, and $K$-density gives $B \subseteq A_{W,0}^{\mathrm{dense}} := (\overline{A_{W,0}(K)})^0 \subseteq A_{W,0}$ (note that $A_{W,0}^{\mathrm{dense}}(K)$ is Zariski-dense in $A_{W,0}^{\mathrm{dense}}$ since $A_{W,0}(K)$ meets every connected component of $\overline{A_{W,0}(K)}$), so maximality forces $B = A_{W,0}^{\mathrm{dense}}$. Under the $K$-quotient $\psi_W : A_{W,0} \to A_{W,0} / A_{W,0}^{\mathrm{dense}}$, the image $\psi_W(A_{W,0}(K))$ lies in the finite algebraic subgroup $\overline{A_{W,0}(K)} / A_{W,0}^{\mathrm{dense}}$ and hence in $(A_{W,0} / A_{W,0}^{\mathrm{dense}})(K)_{\mathrm{tors}}$; applying Input~B shows that each of the $r_W \le T(g, D)$ translates $q_{W,j} + A_{W,0}$ contains at most $T(g, D)$ translates of $A_{W,0}^{\mathrm{dense}}$ meeting $A(K)$, yielding $|\cM_{\mathrm{AV}}^{\mathrm{dense}}(X^{(d)}, K)| \le |\cW|\, T(g, D)^2 \le (N+1)B_* T(g, D)^2$. Parts~(2)--(3) follow immediately.
+\end{proof}
+
+\subsection{Effective heights for isolated zero-cycles on \texorpdfstring{$X \subseteq A$}{X subset A}}\label{subsec:sym-ml-heights}
+
+\begin{theorem}[Effective Heights for Isolated Degree-$d$ Zero-Cycles on $X \subseteq A$]\label{thm:sym-ml-heights}
+Let $A/K$ be a $g$-dimensional abelian variety over $K$ ($[K:\QQ] \le D$) embedded in $\PP^N_K$ with a complete system of bihomogeneous $K$-rational subtraction laws $\mathrm{law} = (\mathrm{law}_{j,l})_{1 \le j \le n_{\mathrm{law}},\, 0 \le l \le N}$ on $A$ (so that for every $P, Q \in A(\overline{\QQ})$ with projective coordinates $x, y$, some $\mathrm{law}_{j,l}(x, y) \neq 0$, and whenever $\mathrm{law}_{j,l}(x, y) \neq 0$ for some $l$, $(\mathrm{law}_{j,0}(x,y), \dots, \mathrm{law}_{j,N}(x,y))$ gives projective coordinates for $P - Q$; in particular, $\mathrm{law}$ restricts to $X^{(d)}$) of \emph{total} degree $\le g_0$ and relative coefficient height sum $H_{\mathrm{law}}^{\mathrm{rel}} := \sum_{j,l} \coeffHeight_K(\mathrm{law}_{j,l})$. Let $A$ and $X \subseteq A$ be cut out in $\PP^N_{\overline{\QQ}}$ by homogeneous polynomials over $K$ of degree $\le g_0$ with total relative coefficient height $\le H_X^{\mathrm{rel}}$, and let $X^{(d)} \subseteq A$ be cut out in exact affine-cone form by homogeneous polynomials $\tau_1, \dots, \tau_m \in K[Z_0, \dots, Z_N]$ of degree $\le g_0$ (meaning that a nonzero vector $y \in \overline{\QQ}^{N+1} \setminus \{0\}$ satisfies $\tau_i(y) = 0$ for all $i$ if and only if $[y] \in X^{(d)}(\overline{\QQ})$), with $m + n_{\mathrm{law}} + N \le g_0$ and total relative coefficient height $H_{X^{(d)}}^{\mathrm{rel}}$.
+\begin{enumerate}
+  \item For every $E \in \Sym^d X(K)$ whose sum $y = \sigma_d(E) \in X^{(d)}(K)$ does not lie in any positive-dimensional geometric abelian-subvariety translate $y + B \subseteq X^{(d)}_{\overline{\QQ}}$ (points lying on rank-$0$ positive-dimensional translates are handled in Part~(3) below), its relative and absolute projective Weil heights satisfy
+  \begin{equation}\label{eq:off-cosets}
+    \logHeight_K(y) \;=\; [K:\QQ]\, h_{\PP^N}(y) \;\le\; \ack(17, g_0 + 5)\,\bigl(H_{X^{(d)}}^{\mathrm{rel}} + H_{\mathrm{law}}^{\mathrm{rel}}\bigr) + \ack(17, g_0 + D + 5)\,\bigl(1 + \log|\Delta_K|\bigr).
+  \end{equation}
+  \item For every $E \in \Sym^d X(K)$ that is not fiber-parametrized ($\{E\}$ is a $0$-dimensional irreducible component of $\sigma_d^{-1}(y)$), once $h_{\PP^N}(y)$ is bounded (in particular for every $E$ as in Part~(1)), the absolute Weil height $h_{\PP^N}(x_r)$ of every point $x_r \in \supp(E)$ (and hence the Chow height of $E$) is explicitly bounded in terms of $(N, g_0, d, D, h_{\PP^N}(y), H_X^{\mathrm{rel}}, H_{\mathrm{law}}^{\mathrm{rel}})$ (and hence in Part~(1) in terms of $(N, g_0, d, D, H_X^{\mathrm{rel}}, H_{X^{(d)}}^{\mathrm{rel}}, H_{\mathrm{law}}^{\mathrm{rel}}, |\Delta_K|)$).
+  \item More generally, when $(A \subset \PP^N_K, X^{(d)})$ is equipped with a symmetric ample $K$-defined line bundle $\cL \equiv m_0 \Theta_A$ (inducing the $K$-polarization $m_0 \lambda_{\Theta_A}$) and presentation data of complexity $\Gamma$ satisfying Definition~\ref{def:complexity}(1)--(3) (over $K_1 = K$, $r = N$) together with homogeneous equations of size $\le \Gamma$ in $\theta$ cutting out $X^{(d)} \subseteq A$, the Poincar\'e--Rosati Eigenvalue Descent of Lemma~\ref{lem:poincare-rosati} (applied over $K$ with $n_1 = 1$, $R_0 = 0$) and the Lemma~\ref{lem:naive-nt} constants ($c_+(\Gamma)/3$ and $c_-(\Gamma)/3$) extend the explicit height bound to every summation-isolated $E \in \Sym^d X(K)_{\mathrm{iso}}$, including when $y = \sigma_d(E)$ lies in a positive-dimensional geometric translate $y + H \subseteq X^{(d)}_{\overline{\QQ}}$ whose $K$-Galois core $B = (\bigcap_{\sigma \in G_K} \sigma(H))^0$ has $\rk B(K) = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part 1.} This follows directly from Input~C (Section~\ref{subsec:inputs}) applied to $X^{(d)} \subseteq A$: if~\eqref{eq:off-cosets} failed, Input~C would produce an infinite subgroup $H \subseteq A(\overline{\QQ})$ with $y + H \subseteq X^{(d)}_{\overline{\QQ}}$, whence its geometric identity component $B := (\overline{H})^0$ is a positive-dimensional abelian subvariety of $A_{\overline{\QQ}}$ with $y + B \subseteq X^{(d)}_{\overline{\QQ}}$, contradiction.
+
+\emph{Part 2.} Assume $d \ge 2$ ($d = 1$ is immediate). Writing $z_s - x_s = z_{s-1}$ ($2 \le s \le d$, $z_1 = x_1$, $z_d = y$) directly via $\mathrm{law}$ and choosing a single normalized projective coordinate tuple $y \in K^{N+1}$ with $y_{b_0} = 1$, the Segre-padded fiber $s''(\Gamma_d(y)) \subset \PP^{M''}$ ($M'' = (N+1)^{2d-2}-1$) is cut out over $K$ by homogeneous forms of exact degree $\Delta'_0 := \max(g_0, 2)$. Every coefficient of every padded defining equation of $s''(\Gamma_d(y))$ is either $0$, $\pm 1$ (Segre quadrics), a coefficient of the defining equations of $X$ or $A$, a coefficient of $\mathrm{law}_{j,l}$, or a specialized coefficient $\pm \sum_{|\alpha| \le g_0} \mathrm{law}_{j,l,\alpha,\beta}\, y^\alpha$ (from the final fiber condition $M^{(j)}_{l,i}(y, x_d, z_{d-1}) = \mathrm{law}_{j,l}(y, x_d)(z_{d-1})_i - \mathrm{law}_{j,i}(y, x_d)(z_{d-1})_l$, with at most $\binom{N+g_0}{g_0}$ terms and no collision between the distinct variables $(z_{d-1})_i$ and $(z_{d-1})_l$). For each place $v \in M_K$, let $\|\mathrm{law}\|_v$ (resp.\ $\|X\|_v$) denote the maximum $v$-adic absolute value of all coefficients of $\mathrm{law}$ (resp.\ of the defining equations of $X$ and $A$). Choosing a $K$-linearly independent subset $\{g_1, \dots, g_q\}$ spanning the $K$-vector space of padded defining forms (so $q \le \binom{M'' + \Delta'_0}{\Delta'_0}$), at every place $v \in M_K$ the \emph{joint} maximum over all coefficients of $(g_1, \dots, g_q)$ satisfies
+\[
+  \max\bigl(1,\; \max_{\nu, \alpha} |g_{\nu, \alpha}|_v\bigr) \;\le\; \binom{N + g_0}{g_0}_v \cdot \max(1, \|y\|_v)^{g_0} \cdot \max(1, \|\mathrm{law}\|_v) \cdot \max(1, \|X\|_v)
+\]
+(with $\binom{N+g_0}{g_0}_v = \binom{N+g_0}{g_0}$ for $v \in M_K^{\infty}$ and $1$ for $v \in M_K^{\mathrm{fin}}$). Averaging $\log$ over $v \in M_K$ yields an explicit bound on the \emph{joint} affine height of the concatenated tuple $(g_1, \dots, g_q)$:
+\[
+  h_{\mathrm{aff}}(g_1, \dots, g_q) \;\le\; g_0\, h_{\PP^N}(y) + H_{\mathrm{law}}^{\mathrm{rel}} + H_X^{\mathrm{rel}} + \log\binom{N + g_0}{g_0} \;=:\; H_1.
+\]
+Every ordered lift $\widetilde{E} = (x_1, \dots, x_d)$ of $E$ is a $0$-dimensional irreducible component of $\Gamma_d(y)$. Repeat the inductive slicing of Lemma~\ref{lem:weighted-bezout} in $\PP^{M''}$, starting at $C_0 := Y_0 = \PP^{M''}_K$ (which has $\deg(C_0) = 1$ and $h_{\mathrm{FS}}(\PP^{M''}) = \frac{1}{2}\sum_{k=1}^{M''}\sum_{j=1}^k \frac{1}{j}$ by Bost--Gillet--Soul\'e~\cite[\S 3.3.1]{BGS94}): because $s''(\Gamma_d(y))$ is $K$-defined, finished and active components of $Y_t$ are $G_K$-stable, so $\Irr(Y_t)$ partitions into pure-dimensional $K$-defined $G_K$-orbits (at most $s_t \le (\Delta'_0)^{M''}$ geometric active components). For each active component, the linear condition that $f = \sum_{\nu=1}^q c_\nu g_\nu$ vanishes identically on that component defines a proper linear subspace of $\overline{K}^q$ (whose intersection with $K^q$ is contained in a proper hyperplane of $K^q$), containing at most $(s_t + 1)^{q-1}$ tuples $(c_1, \dots, c_q) \in \{0, 1, \dots, s_t\}^q$; since $(s_t + 1)^q > s_t (s_t + 1)^{q-1}$, there exist integers $c_\nu \in \{0, 1, \dots, s_t\}$ such that $f_t = \sum_{\nu=1}^q c_\nu g_\nu$ avoids all active components. At every place $v \in M_K$, $\max(1, \|f_t\|_v) \le (q s_t)_v \max(1, \max_{\nu,\alpha} |g_{\nu,\alpha}|_v)$ (where $(q s_t)_v = q s_t$ for $v \in M_K^{\infty}$ and $1$ for $v \in M_K^{\mathrm{fin}}$), whence
+\[
+  h_{\mathrm{aff}}(f_t) \;\le\; h_{\mathrm{aff}}(g_1, \dots, g_q) + \log q + \log(s_t + 1) \;\le\; H_1 + \log q + \log\bigl((\Delta'_0)^{M''} + 1\bigr) \;=:\; B_{\mathrm{form}}.
+\]
+Let $H_t := \divop(f_t) \subset \PP^{M''}_K$ be the resulting degree-$\Delta'_0$ hypersurface. Since $s''(\widetilde{E})$ is a $0$-dimensional irreducible component of $s''(\Gamma_d(y))$, every surviving pure-dimensional $K$-orbit $C_t \subseteq Y_t$ containing $s''(\widetilde{E})$ with $p_t := \dim C_t \ge 1$ is automatically active ($C_t \not\subseteq s''(\Gamma_d(y))$, so $C_t \not\subseteq H_t$); thus $\dim C_t = M'' - t$ drops strictly by $1$ at every step $0 \le t \le M'' - 1$, ending at $C_{M''} = G_K\text{-orbit of } s''(\widetilde{E})$. At each step $0 \le t \le M'' - 1$, because $\|f_t\|_{v,\infty}^{-1} f_t$ has $v$-integral coefficients at every finite place $v \in M_K^{\mathrm{fin}}$ (contributing an effective vertical divisor), Bost--Gillet--Soul\'e~\cite[Proposition~3.2.1(iv)]{BGS94} gives directly for the intersection cycle $C_t \cdot H_t$:
+\begin{align*}
+  h_{\mathrm{FS}}(C_t \cdot H_t) &\;\le\; \Delta'_0\, h_{\mathrm{FS}}(C_t) + \frac{1}{[K:\QQ]}\sum_{v \in M_K^{\mathrm{fin}}} n_v \deg(C_t)\log\|f_t\|_{v,\infty} \\
+  &\qquad + \frac{1}{[K:\QQ]}\sum_{v \in M_K^{\infty}} n_v \int_{C_t(\CC_v)} \log\frac{|f_t(z)|_v}{\|z\|_2^{\Delta'_0}}\, \omega_{\mathrm{FS}}^{p_t}.
+\end{align*}
+By Wirtinger's theorem $\int_{C_t(\CC_v)} \omega_{\mathrm{FS}}^{p_t} = \deg(C_t)$ and $|f_t(z)|_v / \|z\|_2^{\Delta'_0} \le \binom{M'' + \Delta'_0}{\Delta'_0} \|f_t\|_{v,\infty}$ at every archimedean place, this simplifies to the explicit recursion
+\begin{align*}
+  h_{\mathrm{FS}}(C_t \cdot H_t) &\;\le\; \Delta'_0\, h_{\mathrm{FS}}(C_t) + \deg(C_t)\,\left(B_{\mathrm{form}} + \log\binom{M'' + \Delta'_0}{\Delta'_0}\right), \\
+  \deg(C_{t+1}) &\;\le\; \Delta'_0 \deg(C_t) \;\le\; (\Delta'_0)^{t+1}.
+\end{align*}
+Since $h_{\mathrm{FS}} \ge 0$ on every effective $K$-cycle by Bost--Gillet--Soul\'e~\cite[Proposition~3.2.4 and the immediately following Remark~(i), pp.~953--954]{BGS94}, the surviving irreducible $K$-orbit $C_{t+1}$ of $C_t \cdot H_t$ containing $s''(\widetilde{E})$ (with intersection multiplicity $m_{t+1} \ge 1$) satisfies $h_{\mathrm{FS}}(C_{t+1}) \le m_{t+1}\, h_{\mathrm{FS}}(C_{t+1}) \le h_{\mathrm{FS}}(C_t \cdot H_t)$. Unrolling $M''$ steps from $C_0 = \PP^{M''}_K$ bounds $h_{\mathrm{FS}}(C_{M''}) = h_{\mathrm{FS}}(G_K\text{-orbit of } s''(\widetilde{E}))$ explicitly in terms of $(M'', \Delta'_0, B_{\mathrm{form}})$. Since $h_{\mathrm{FS}} \ge 0$ and $\deg(C_{M''}) \ge 1$, Galois invariance gives $h_{\mathrm{FS}}(C_{M''}) = \deg(C_{M''})\, h_{\mathrm{FS}}(s''(\widetilde{E})) \ge h_{\mathrm{FS}}(s''(\widetilde{E}))$, while $\|P\|_2 \ge \|P\|_\infty$ at archimedean places gives $h_{\PP^{M''}}(s''(\widetilde{E})) \le h_{\mathrm{FS}}(s''(\widetilde{E})) \le h_{\mathrm{FS}}(C_{M''})$. Exact Segre additivity $h_{\PP^{M''}}(s''(\widetilde{E})) = \sum_{r=1}^d h_{\PP^N}(x_r) + \sum_{s=2}^{d-1} h_{\PP^N}(z_s)$ bounds every $h_{\PP^N}(x_r)$, and $\Ch_E(U) = \prod_{r=1}^d \langle x_r, U \rangle$ immediately yields $h_{\mathrm{Ch}}(E) \le \sum_{r=1}^d h_{\PP^N}(x_r) + d\log(N + 1)$.
+
+\emph{Part 3.} Notice that Lemma~\ref{lem:sized-subgroup}(3) and Lemma~\ref{lem:poincare-rosati} hold verbatim for \emph{any} symmetric ample $K$-polarization $\lambda_{\Theta_A} : A \to A^\vee$ (principal or non-principal), since $\lambda_{\Theta_A}^\vee = \lambda_{\Theta_A}$ and $\psi_H^\vee = \psi_H$ still yield $f_H^\dagger = \lambda_{\Theta_A}^{-1} f_H^\vee \lambda_{\Theta_A} = f_H$, $f_H^2 = e_H f_H$, and $\im(f_H) = H$ without requiring $\deg(\lambda_{\Theta_A}) = 1$. Applying Input~C to $y \in X^{(d)}(K)$ and running Lemmas~\ref{lem:naive-nt}--\ref{lem:poincare-rosati} directly on $y \in A(K)$ (with $K_1 = K$, $n_1 = 1$, $R_0 = 0$, and the Lemma~\ref{lem:naive-nt} comparison constants $\frac{c_+(\Gamma)}{3}$ and $\frac{c_-(\Gamma)}{3}$) bounds $h_{\PP^N}(y)$, and Part~(2) transfers the height bound to every $x_r \in \supp(E)$.
+\end{proof}
+
+\section{Uniform Degree-\texorpdfstring{$\le d$}{<= d} Bombieri--Lang in Higher Dimensions}\label{sec:higher-dim}
+
+Unlike curves ($m = 1$), symmetric powers of higher-dimensional varieties of general type ($m = \dim X \ge 2$) are always of general type for every $d \ge 1$---a theorem of Arapura--Archava~\cite[Proposition~1 and Corollary~1]{AA03}, who established canonical singularities, Cartier index $\le 2$, and $\kappa(\Sym^d X) = d\,\kappa(X)$. For self-containedness and exact compatibility with Input~A, we transfer their even-multiple pluricanonical extension directly to the all-DVR valuation-theoretic predicate $\GeneralType$ (Theorem~\ref{thm:sym-general-type}) and deduce uniform degree-$\le d$ Bombieri--Lang on the Vandermonde Chow charts of Lemma~\ref{lem:chow-cutout} (Theorem~\ref{thm:higher-dim-bl}).
+
+\subsection{Canonical singularities and valuation-theoretic general type for \texorpdfstring{$\Sym^d X$}{Sym\string^d X}}\label{subsec:arapura-archava}
+
+\begin{lemma}[Local Stabilizer Structure, Zero Pseudo-Reflections, Exact Reid--Tai Age, and Cartier Index $\le 2$; cf.\ {\cite[Proposition~1]{AA03}}]\label{lem:reid-tai}
+Let $X$ be a smooth projective geometrically integral variety over a field $k$ of characteristic $0$ of dimension $m \ge 2$, let $d \ge 1$, and let $\pi : X^d \to \Sym^d X = X^d / S_d$ be the quotient morphism.
+\begin{enumerate}
+  \item For every closed point $p = (p_1, \dots, p_d) \in X^d(\overline{k})$, the stabilizer $G_p \subseteq S_d$ contains no pseudo-reflections in $\GL(T_p X^d)$. The big diagonal $\Delta = \bigcup_{a < b} \{p_a = p_b\} \subset X^d$ is empty for $d = 1$ and has exact codimension $m \ge 2$ for $d \ge 2$; $\pi$ is finite \'etale over $U := \Sym^d X \setminus \pi(\Delta)$, whose complement $\pi(\Delta)$ is empty for $d = 1$ and has exact codimension $m \ge 2$ for $d \ge 2$.
+  \item For every $\tau \in G_p \setminus \{1\}$ decomposing on $\{1, \dots, d\}$ into $c$ disjoint cycles of lengths $\ell_1, \dots, \ell_c$ ($c \le d - 1$),
+  \[
+    \age(\tau) \;=\; m \sum_{j=1}^c \frac{\ell_j - 1}{2} \;=\; \frac{m(d - c)}{2} \;\ge\; \frac{m}{2} \;\ge\; 1
+  \]
+  (strictly $> 1$ for all $m \ge 3$).
+  \item For every $\tau \in G_p$, $\det(\tau \mid T_p X^d) = (\sgn \tau)^m \in \{\pm 1\}$. Hence for every even integer $M = 2r_0 > 0$, the reflexive sheaf $\cO_{\Sym^d X}(2r_0 K_{\Sym^d X}) = j_* \omega_U^{\otimes 2r_0}$ ($j : U \hookrightarrow \Sym^d X$) is invertible (Cartier).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Partition $\{1, \dots, d\} = I_1 \sqcup \dots \sqcup I_s$ by equality of coordinates ($|I_\nu| = d_\nu$, common point $q_\nu$), so $G_p = \prod_{\nu=1}^s S_{I_\nu}$ acts on $T_p X^d = \bigoplus_{\nu=1}^s (T_{q_\nu} X)^{d_\nu}$ by permuting the $m$-dimensional summands in each block. Because $G_p$ is finite in characteristic $0$, the action on $\widehat{\cO}_{X^d, p}$ is formally linearizable: $\widehat{\cO}_{\Sym^d X, \pi(p)} \cong \overline{k}[[T_p^* X^d]]^{G_p}$. Any $\tau \in G_p \setminus \{1\}$ with cycle lengths $\ell_1, \dots, \ell_c$ acts on each $\ell_j$-cycle block $(\overline{k}^m)^{\ell_j}$ as $m$ copies of the $\ell_j \times \ell_j$ cyclic permutation matrix, with eigenvalues $e^{2\pi i r / \ell_j}$ ($0 \le r \le \ell_j - 1$) each of multiplicity $m$.
+\begin{enumerate}
+  \item The $1$-eigenspace has dimension $mc$, so $\codim((T_p X^d)^\tau) = m(d - c) \ge m \ge 2$: zero pseudo-reflections. When $d = 1$, $\Delta = \emptyset$ and $\pi = \id_X$; for $d \ge 2$, $\codim(\Delta) = m \ge 2$ and $S_d$ acts freely on $X^d \setminus \Delta$, so $\pi$ is finite \'etale over $U$ and $\codim(\pi(\Delta)) = m \ge 2$.
+  \item Summing normalized angles $r / \ell_j \in [0, 1)$ gives $\age(\tau) = m \sum_{j=1}^c \frac{\ell_j - 1}{2} = \frac{m(d-c)}{2} \ge \frac{m}{2} \ge 1$ ($\ge 3/2$ for $m \ge 3$).
+  \item Multiplying cycle determinants gives $\det(\tau \mid T_p X^d) = \prod_{j=1}^c ((-1)^{\ell_j - 1})^m = (\sgn \tau)^m \in \{\pm 1\}$, so $(\det)^{2r_0} \equiv 1$ on $G_p$. On $R := \widehat{\cO}_{X^d, p} \cong \overline{k}[[x_{a,\nu}]]$, the canonical generator $\Omega = \bigwedge_{a,\nu} dx_{a,\nu}$ satisfies $\tau^*(\Omega^{\otimes 2r_0}) = \Omega^{\otimes 2r_0}$. Every local section of $(j_* \omega_U^{\otimes 2r_0})^\wedge_{\pi(p)}$ pulls back to a $G_p$-invariant section on $\Spec R \setminus \Delta$, extends across $\Delta$ (which is empty for $d = 1$ and has codimension $\ge 2$ for $d \ge 2$) to $f \cdot \Omega^{\otimes 2r_0}$ with $f \in R^{G_p}$, and thus generates $(j_* \omega_U^{\otimes 2r_0})^\wedge_{\pi(p)} = R^{G_p} \cdot \Omega^{\otimes 2r_0}$ freely of rank $1$. By faithfully flat descent from completion $\widehat{\cO}_{\Sym^d X, \pi(p)}$ (and from $\overline{k}$ to $k$), $\cO_{\Sym^d X}(2r_0 K_{\Sym^d X})$ is invertible (Cartier) over $k$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{lemma}[Canonical Singularities and Even-Multiple Pluricanonical Extension]\label{lem:canonical-ext}
+Under the hypotheses of Lemma~\ref{lem:reid-tai}:
+\begin{enumerate}
+  \item $\Sym^d X$ is a normal projective geometrically integral variety over $k$ with \emph{canonical singularities} (and \emph{terminal singularities} for $m \ge 3$).
+  \item For every resolution of singularities $\mu : Y \to \Sym^d X$ over $k$ and every even integer $2r_0 > 0$, there is a canonical pullback injection
+  \[
+    H^0\bigl(X^d,\, \omega_{X^d/k}^{\otimes 2r_0}\bigr)^{S_d} \;\xrightarrow{\;\sim\;}\; H^0\bigl(\Sym^d X,\, \cO_{\Sym^d X}(2r_0 K_{\Sym^d X})\bigr) \;\hookrightarrow\; H^0\bigl(Y,\, \omega_{Y/k}^{\otimes 2r_0}\bigr).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Part 1.} For $d = 1$, $\Sym^1 X = X$ is already smooth. For $d \ge 2$, by Lemma~\ref{lem:reid-tai}(1)--(2) and the Reid--Tai criterion~\cite[Theorem~3.1]{Rei80}, \cite[Proposition~3.2]{Tai82} (see also~\cite[Proposition~1 and Corollary~1]{AA03}), every local quotient singularity $\widehat{\cO}_{\Sym^d X, \pi(p)} \cong \overline{k}[[T_p^* X^d]]^{G_p}$ is canonical (terminal for $m \ge 3$).
+
+\emph{Part 2.} For $d = 1$, $\Delta = \emptyset$, $U = \Sym^1 X = X$, and the first map is the identity; for $d \ge 2$, finite \'etale descent on $X^d \setminus \Delta \to U$ together with algebraic Hartogs's lemma ($\codim \Delta = m \ge 2$) yields the isomorphism $H^0(X^d, \omega_{X^d/k}^{\otimes 2r_0})^{S_d} \xrightarrow{\sim} H^0(U, \omega_{U/k}^{\otimes 2r_0}) = H^0(\Sym^d X, \cO_{\Sym^d X}(2r_0 K_{\Sym^d X}))$. By Lemma~\ref{lem:reid-tai}(3), $2r_0 K_{\Sym^d X}$ is Cartier; since $\Sym^d X$ has canonical singularities, $E := 2r_0 K_Y - \mu^*(2r_0 K_{\Sym^d X})$ is an effective integral Cartier divisor on $Y$, yielding $\mu^* \cO_{\Sym^d X}(2r_0 K_{\Sym^d X}) \hookrightarrow \omega_{Y/k}^{\otimes 2r_0}$ and hence the claimed injection on global sections.
+\end{proof}
+
+\begin{theorem}[Valuation-Theoretic General Type for $\Sym^d X$ in Dimension $m \ge 2$; after {\cite{AA03}}]\label{thm:sym-general-type}
+Let $k$ be a field of characteristic $0$, let $X$ be a projective geometrically integral variety of general type over $k$ of dimension $m \ge 2$, and let $d \ge 1$. Then $\Sym^d X$ is of general type over $k$~\cite[Corollary~1]{AA03}, and its function field satisfies the all-DVR predicate $\GeneralType(k, k(\Sym^d X))$ of Section~\ref{subsec:inputs}.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (Reduction to smooth $X$).} Choose a smooth projective resolution $\widetilde{X} \to X$ over $k$~\cite{Hir64}. The birational morphism $\Sym^d \widetilde{X} \to \Sym^d X$ gives $k(\Sym^d X) \cong_k k(\Sym^d \widetilde{X})$, so we may assume $X$ is smooth. (When $d = 1$, $\Sym^1 X = X$ is already smooth and Lemma~\ref{lem:general-type-equiv}(1) applies immediately; the uniform argument below covers every $d \ge 1$.)
+
+\emph{Step 2 (Even-multiple pluricanonical basis on $X$).} By Lemma~\ref{lem:general-type-equiv}(1), there exist $r_0 > 0$ and nonzero $\eta_0, \dots, \eta_m \in H^0(X, \omega_{X/k}^{\otimes r_0})$ whose ratios $f_i := \eta_i / \eta_0$ form a transcendence basis of $k(X)/k$. Set $s_0 := \eta_0^{\otimes 2}$ and $s_i := \eta_0 \otimes \eta_i \in H^0(X, \omega_{X/k}^{\otimes 2r_0})$ ($1 \le i \le m$), which have the exact same ratios $s_i / s_0 = f_i$.
+
+\emph{Step 3 ($md + 1$ strictly $S_d$-invariant pluricanonical sections on $X^d$).} Via $\omega_{X^d/k}^{\otimes 2r_0} \cong \bigotimes_{a=1}^d \pr_a^*(\omega_{X/k}^{\otimes 2r_0})$, define
+\[
+  S_0 \;:=\; \bigotimes_{a=1}^d \pr_a^*(s_0), \qquad S_{i, r} \;:=\; \sum_{\substack{I \subseteq \{1,\dots,d\} \\ |I| = r}} \bigotimes_{a=1}^d \pr_a^*\!\bigl(t^{(a)}_{i, I}\bigr) \qquad (1 \le i \le m,\; 1 \le r \le d),
+\]
+where $t^{(a)}_{i,I} := s_i$ if $a \in I$ and $s_0$ if $a \notin I$. Each section is globally regular on $X^d$; under any $\tau \in S_d$, the wedge-factor sign on $\omega_{X^d/k}^{\otimes 2r_0}$ is $((\sgn \tau)^m)^{2r_0} = +1$ (eliminating the odd-$m$ sign obstruction), so $S_0, S_{i,r} \in H^0(X^d, \omega_{X^d/k}^{\otimes 2r_0})^{S_d}$. Putting $f_{i,a} := \pr_a^*(f_i)$, the ratios $e_{i, r} := S_{i, r} / S_0 = \sum_{1 \le a_1 < \dots < a_r \le d} f_{i, a_1} \cdots f_{i, a_r} \in k(\Sym^d X)$ are the elementary symmetric polynomials in disjoint tensor blocks of $k[f_{i,a}] \cong \bigotimes_{i=1}^m k[f_{i,1}, \dots, f_{i,d}]$, hence are $md$ algebraically independent elements forming a transcendence basis of $k(\Sym^d X)/k$.
+
+\emph{Step 4 (Resolution and valuation-theoretic general type).} For a smooth projective resolution $\mu : Y \to \Sym^d X$ over $k$, Lemma~\ref{lem:canonical-ext}(2) extends $S_0, S_{i,r}$ to global sections $\tilde{S}_0, \tilde{S}_{i,r} \in H^0(Y, \omega_{Y/k}^{\otimes 2r_0})$ with transcendence-basis ratios $e_{i,r}$. Lemma~\ref{lem:general-type-equiv}(1) immediately yields $\GeneralType(k, k(\Sym^d X))$.
+\end{proof}
+
+\subsection{Uniform degree-\texorpdfstring{$\le d$}{<= d} Bombieri--Lang and rational sharpness examples}\label{subsec:higher-dim-bl}
+
+For integers $N, \sigma, e, D \ge 1$, recall $M(N, e) = \binom{N+e}{e} - 1$, $L(N, e) = eN + 1$, and $\delta(N, \sigma, e) = \max(e + 1, e\sigma)$ from Lemma~\ref{lem:chow-cutout}, and set
+\[
+  \sigma_{\mathrm{eff}}(N, \sigma, e, D) \;:=\; \max\bigl(M(N, e),\; \delta(N, \sigma, e),\; D\bigr), \qquad B_e(N, \sigma, D) \;:=\; \ack\bigl(23,\; \sigma_{\mathrm{eff}}(N, \sigma, e, D) + 1\bigr).
+\]
+
+\begin{theorem}[Uniform Degree-$\le d$ Bombieri--Lang in Dimensions $m \ge 2$]\label{thm:higher-dim-bl}
+Let $N, \sigma, d, D \ge 1$, let $K \subset \overline{K}$ be a number field with $[K : \QQ] \le D$ (more generally, any subfield of a characteristic-$0$ algebraically closed field $\overline{K}$ with $[K : \QQ(t)] \le D$ for an algebraically independent set $t \subset K$), and let $X \subset \PP^N_K$ be any projective geometrically integral variety of general type of dimension $m \ge 2$ cut out in $\PP^N_{\overline{K}}$ by homogeneous polynomials of degree $\le \sigma$. Under the $\QQ$-defined Chow embedding $\iota_{N, e} : \Sym^e X \hookrightarrow \PP^{M(N, e)}_K$ of Lemma~\ref{lem:chow-cutout}, for every exact degree $e \in \{1, \dots, d\}$:
+\begin{enumerate}
+  \item \emph{(Uniform Proper Hypersurface Non-Density of the Cycle Locus.)} There exists a homogeneous polynomial $F_e \in \overline{K}[Z_0, \dots, Z_{M(N,e)}]$ of degree at most $B_e(N, \sigma, D) + 1$ not vanishing identically on $\Sym^e X_{\overline{K}}$ that vanishes on \emph{all} of $\Sym^e X(K)$ (so all $K$-rational degree-$e$ effective cycles---including all Galois-orbit cycles $[P]$ of closed points $P \in X$ with $[K(P):K] = e$---lie in a single proper hypersurface of $\Sym^e X$ of uniformly bounded degree $\le B_e(N, \sigma, D) + 1$).
+  \item \emph{(Uniform Special-Locus Decomposition.)} $\Sym^e X(K)$ is covered by at most $(eN + 1)\, B_e(N, \sigma, D)$ proper irreducible closed $\overline{K}$-subvarieties $Z \subsetneq \Sym^e X_{\overline{K}}$, such that each $Z$ meets a Vandermonde affine chart $U_j$ in an affine variety $Z \cap U_j$ cut out in weight $\le B_e(N, \sigma, D)$ and satisfying $\forall e',\; \neg\,\Dominates(e', Z \cap U_j)$ (equivalently, $Z$ does not dominate any positive-dimensional variety of general type by Lemma~\ref{lem:general-type-equiv}(2)).
+  \item \emph{(Uniform Total Degree-$\le d$ Count for Algebraically General-Type Symmetric Powers.)} If for every $1 \le e \le d$, every positive-dimensional irreducible $\overline{K}$-subvariety of $\Sym^e X_{\overline{K}}$ is of general type ($\Sp(\Sym^e X) = \emptyset$), then
+  \[
+    \bigl|\{P \in X \text{ closed} : [K(P) : K] \le d\}\bigr| \;\le\; \sum_{e=1}^d \bigl|\Sym^e X(K)\bigr| \;\le\; \sum_{e=1}^d (eN + 1)\, B_e(N, \sigma, D).
+  \]
+  \item \emph{(Effective Height Bounds for Brody-Hyperbolic Symmetric Powers.)} Let $K = \QQ(\theta)$ be a number field of degree $[K : \QQ] \le D$ with discriminant $\Delta_K$, let $g_{\mathrm{eff}} \ge M(N, e)$ be an integer such that $\theta$ has integral complexity at most $g_{\mathrm{eff}}$ (Section~\ref{subsec:inputs}), and suppose $\iota_{N, e}(\Sym^e X) \subset \PP^{M(N,e)}_K$ is cut out set-theoretically over $\overline{K}$ by $\{P(\theta, Z) = 0 : P \in E\}$ for a set $E \subset \ZZ[T, Z_0, \dots, Z_{M(N,e)}]$ of integer polynomials that are each homogeneous in $Z = (Z_0, \dots, Z_{M(N,e)})$ and of size at most $g_{\mathrm{eff}}$ ($\deg P \le g_{\mathrm{eff}}$ and $\|P\|_{\ell^1} \le 2^{g_{\mathrm{eff}}}$). If $\Sym^e X_{\CC}$ (for an embedding $\sigma_0 : K \hookrightarrow \CC$) is Brody hyperbolic, then every $y \in \Sym^e X(K)$ satisfies
+  \[
+    h_{\mathrm{Ch}}(y) \;\le\; \logHeight_K(y) \;\le\; \ack\bigl(21,\; g_{\mathrm{eff}} + D + 6\bigr) \cdot \bigl(1 + \log|\Delta_K|\bigr).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix $1 \le e \le d$ and set $M := M(N, e)$, $\sigma_{\mathrm{eff}} := \sigma_{\mathrm{eff}}(N, \sigma, e, D)$, and $B := B_e(N, \sigma, D)$. By Lemma~\ref{lem:chow-cutout}(2), the $L(N, e) = eN + 1$ $\QQ$-rational Vandermonde affine charts $U_j = \{H(1, j, \dots, j^N) \neq 0\} \cong \AAff^M_{\overline{K}}$ ($0 \le j \le eN$) cover $\iota_{N, e}(\Sym^e X_{\overline{K}})$ and preserve $K$-rational points, and each nonempty chart $X_j := \iota_{N, e}(\Sym^e X_{\overline{K}}) \cap U_j \subseteq \AAff^M_{\overline{K}}$ satisfies $\CutOutInWeight(\sigma_{\mathrm{eff}}, X_j)$ with $M, D \le \sigma_{\mathrm{eff}}$.
+
+For every $j \in \{0, \dots, eN\}$ with $X_j \neq \emptyset$, geometric integrality of $\Sym^e X$ implies $X_j$ is dense irreducible in $\Sym^e X_{\overline{K}}$ with function field $\overline{K}(X_j) = \overline{K}(\Sym^e X)$ of dimension $me \ge 2 > 0$. Taking $L = W = \overline{K}(X_j)$, coordinate generic point $\xi \in L^M$, $a_i = X_i$ (degree $1 \le M$), and $b = 1$, Theorem~\ref{thm:sym-general-type} gives $\GeneralType(\overline{K}, W)$, verifying $\Dominates(M, X_j)$.
+\begin{enumerate}
+  \item Choose any $j_0 \in \{0, \dots, eN\}$ with $X_{j_0} \neq \emptyset$. Applying Input~A(b) to $X_{j_0}$ gives $P_{j_0} \in \overline{K}[y_1, \dots, y_M]$ of degree $r \le B$ vanishing on $X_{j_0}(K)$ and not identically on $X_{j_0}$. Pull back via the linear automorphism $\Sym^e(g_{j_0})$ and homogenize against the nonzero linear form $L_{j_0}(Z) := H(1, j_0, \dots, j_0^N)$ defining $U_{j_0}$ to obtain a degree-$r$ form $\widetilde{P}_{j_0}(Z)$. Then $F_e(Z) := L_{j_0}(Z) \cdot \widetilde{P}_{j_0}(Z)$ has degree $r + 1 \le B + 1$, vanishes on all of $\Sym^e X(K)$ (both on $U_{j_0}$ and on $\{L_{j_0} = 0\}$), and does not vanish identically on the irreducible variety $\Sym^e X_{\overline{K}}$.
+  \item Applying Input~A(a) to each nonempty Vandermonde chart $X_j$ ($0 \le j \le eN$) covers $X_j(K)$ by at most $B$ irreducible closed $Z_{j,\alpha} \subseteq X_j$ of weight $\le B$ with $\forall e',\ \neg\,\Dominates(e', Z_{j,\alpha})$. Their projective closures $\overline{Z_{j,\alpha}} \subsetneq \Sym^e X_{\overline{K}}$ (strictly proper since $\Dominates(M, X_j)$ holds) number at most $(eN + 1) B$ and cover $\Sym^e X(K)$.
+  \item On each nonempty chart $X_j$, let $\xi \in L^M$ be any specialization of $X_j$ with closure $V = \overline{\{\xi\}} \subseteq X_j$. If $\dim V = 0$, Lemma~\ref{lem:general-type-equiv}(1) ($n = 0$) gives $\GeneralType(\overline{K}, \overline{K})$. If $\dim V \ge 1$, $\overline{V} \subseteq \Sym^e X_{\overline{K}}$ is of general type by hypothesis, so Lemma~\ref{lem:general-type-equiv}(1) applied to a smooth resolution of $\overline{V}$ gives $\GeneralType(\overline{K}, \overline{K}(V))$. Thus Input~A(c) yields $|X_j(K)| \le B$ on every chart, so $|\Sym^e X(K)| \le (eN + 1) B$, and summing over $1 \le e \le d$ yields~(3).
+  \item Let $S := \{z \in \CC^{M+1} \setminus \{0\} : \forall P \in E,\; P(\sigma_0(\theta), z) = 0\}$ be the punctured complex affine cone of $\Sym^e X_{\CC}$, and let $f : \CC \to S$ be any holomorphic map. Composing with the canonical projection $\pi : \CC^{M+1} \setminus \{0\} \to \PP^M(\CC)$ yields a holomorphic map $\pi \circ f : \CC \to \Sym^e X_{\CC}$, which must be constant by Brody hyperbolicity of $\Sym^e X_{\CC}$; constancy of $\pi \circ f$ is literally the identity $f(z)_i f(w)_j = f(z)_j f(w)_i$ for all $z, w \in \CC$ and $i, j$ (conversely, Stein lifting via $H^2(\CC, \ZZ) = 0$ shows the two notions are equivalent). Applying Input~D directly yields $\logHeight_K(y) \le \ack(21, g_{\mathrm{eff}} + D + 6)(1 + \log|\Delta_K|)$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig4_sharpness.pdf}
+  \caption{Cycle locus versus point support (Remark~\ref{rem:sharpness}): linear projection $\pi_p : X \to \PP^2_\QQ$ from an external rational point $p$ on the Brody-hyperbolic degree-$16$ Fermat hyperplane section produces Zariski-dense degree-$16$ points on $X$, while their degree-$16$ cycles remain confined to the proper rational surface $\iota_p(\PP^2_\QQ) \subsetneq \Sym^{16} X_\QQ$.}
+  \label{fig:sharpness}
+\end{figure}
+
+\begin{remark}[Explicit Rational Examples: Cycle Locus vs.\ Point Support, and Sharpness of Hyperbolicity]\label{rem:sharpness}
+Theorem~\ref{thm:higher-dim-bl}(1) establishes uniform non-density of the degree-$e$ \emph{cycle locus} inside $\Sym^e X$, not non-density of the underlying point support in $X$, nor finiteness of degree-$e$ points when only $X$ is Brody hyperbolic (Figure~\ref{fig:sharpness}):
+\begin{enumerate}
+  \item \emph{Zariski-dense quadratic points on a smooth octic double plane (cf.~\cite{CCPV25}).} Let $\pi : X \to \PP^2_{\QQ}$ be the smooth double plane $w^2 = x^8 + y^8 + z^8$ in weighted projective space $\PP(1, 1, 1, 4)$ over $\QQ$. The branch octic is smooth, so $X$ is a smooth surface of general type with ample canonical bundle $K_X = \pi^*\cO_{\PP^2}(1)$; by Hilbert's irreducibility theorem, the pullback fibers $\pi^*(q)$ ($q \in \PP^2(\QQ)$) yield Zariski-dense quadratic points on $X$, while their degree-$2$ cycles lie in the proper $2$-dimensional rational subvariety $\iota(\PP^2_{\QQ}) \subsetneq \Sym^2 X_{\QQ}$, consistent with Theorem~\ref{thm:higher-dim-bl}(1)--(2).
+  \item \emph{Explicit smooth Brody-hyperbolic surface over $\QQ$ with infinitely many degree-$16$ points.} Define the Fermat hyperplane section
+  \[
+    X \;:=\; \bigl\{[z_1 : z_2 : z_3 : z_4 : z_5] \in \PP^4_{\QQ} \;:\; z_1^{16} + z_2^{16} + z_3^{16} + z_4^{16} + z_5^{16} = 0,\;\; z_1 + z_2 + z_3 + z_4 + 16 z_5 = 0\bigr\},
+  \]
+  viewed inside the hyperplane $H := \{z_1 + z_2 + z_3 + z_4 + 16 z_5 = 0\} \cong \PP^3_{\QQ}$ (see also~\cite{MN96,Bro17} for general constructions).
+  \begin{enumerate}[label=(\alph*)]
+    \item \emph{Smoothness:} At any singular point $z \in \CC^5 \setminus \{0\}$ of $X$, the gradients are proportional: $(z_1^{15}, \dots, z_5^{15}) = \lambda(1, 1, 1, 1, 16)$ for some $\lambda \in \CC^\times$, giving $|z_1| = \dots = |z_4| = |\lambda|^{1/15} =: r > 0$ and $|z_5| = 16^{1/15} r$. The hyperplane relation then yields $16^{16/15} r = |16 z_5| = |z_1 + z_2 + z_3 + z_4| \le 4 r$, impossible. Thus $X$ is a smooth (hence geometrically integral) degree-$16$ surface in $H \cong \PP^3_{\QQ}$.
+    \item \emph{Brody hyperbolicity:} By Green~\cite[Theorem~1]{Gre75} and Shiffman--Zaidenberg~\cite[in the proof of Theorem~1]{SZ02} (note $16 = 4(3-1)^2 > 5(5-2) = 15$), for any nonconstant entire curve $f = [f_1 : \dots : f_5] : \CC \to X_{\CC} \subset \{\sum_{i=1}^5 z_i^{16} = 0\}$, the $|S| \le 5$ nonzero coordinate functions partition into minimal vanishing subsums $I_1 \sqcup \dots \sqcup I_t$ ($|I_k| \ge 2$) of $\sum_{i=1}^5 f_i^{16} = 0$ on each of which all coordinate ratios are constant: $f_i = \mu_i h_k$ ($i \in I_k$, $\mu_i \in \CC^\times$). Since $f$ is nonconstant, $t \ge 2$, and $\sum_{k=1}^t |I_k| = |S| \le 5$ forces $t = 2$ with block sizes $(2, 2)$ or $(2, 3)$---so some block $I_1 = \{a, b\}$ has size $2$, and $h_1 / h_2$ is nonconstant. Writing the hyperplane relation as $(\sum_{i \in I_1} c_i \mu_i) h_1 + (\sum_{j \in I_2} c_j \mu_j) h_2 \equiv 0$ (with $(c_1, \dots, c_5) = (1, 1, 1, 1, 16)$) forces $c_a \mu_a + c_b \mu_b = 0$, whence $\mu_a / \mu_b = -c_b / c_a \in \QQ^\times \subset \RR$, contradicting $(\mu_a / \mu_b)^{16} = -1$. Hence $X_{\CC}$ is Brody hyperbolic.
+    \item \emph{Infinitely many degree-$16$ points:} The rational point $p := [1 : 0 : 0 : 0 : -1/16]$ lies in $H(\QQ) \setminus X(\QQ)$ (since $1 + 16^{-16} \neq 0$). Linear projection $\pi_p : X \to \PP^2_{\QQ}$ from $p$ is a finite flat $\QQ$-morphism of degree $16$ whose pullback embeds $\iota_p : \PP^2_{\QQ} \hookrightarrow \Sym^{16} X_{\QQ}$. Because $X$ is geometrically integral, $\QQ(X)/\QQ(\PP^2)$ is a degree-$16$ field extension, so Hilbert's irreducibility theorem produces infinitely many (Zariski-dense) irreducible closed points of exact degree $16$ on $X$. This shows that Brody hyperbolicity of $X$ alone cannot replace the hypotheses on $\Sym^e X$ in Theorem~\ref{thm:higher-dim-bl}(3)--(4) (without asserting that hyperbolicity of $\Sym^e X$ is necessary for finiteness).
+  \end{enumerate}
+\end{enumerate}
+\end{remark}
+
+\section{Discussion}\label{sec:discussion}
+
+The four theorems of this paper develop uniform quantitative boundedness and effective height theory for bounded-degree algebraic points and zero-cycles across curves, closed subvarieties of abelian varieties, and higher-dimensional varieties of general type through a closely linked geometric construction: the $\QQ$-defined Vandermonde Chow-form affine cover of Lemma~\ref{lem:chow-cutout} (Sections~\ref{sec:curves-uniform} and~\ref{sec:higher-dim}), weighted-degree B\'ezout sumset bounds on iterated addition graphs (Section~\ref{sec:sym-ml}), Galois-Intersection-Torsion Descent, and Poincar\'e--Rosati Eigenvalue Descent (Sections~\ref{sec:effective-heights} and~\ref{subsec:sym-ml-heights}). Three natural open questions stand out immediately from our results.
+
+First, our explicit constants $B_{\mathrm{iso}}^{\le d}(g, d, D)$ in Theorem~\ref{thm:curves-uniform} and $B_{\mathrm{AV}}$ in Theorem~\ref{thm:sym-ml} inherit Ackermann growth directly from the uniform Lang and uniform torsion bounds of Alp\"oge and an anonymous collaborator~\cite{Alp26}. Motivated by the exponential rank-dependent bounds of Dimitrov--Gao--Habegger~\cite{DGH21} and Gao--Ge--K\"uhne~\cite{GGK26} together with the uniformity heuristics of Caporaso--Harris--Mazur~\cite{CHM97} and Viray--Vogt~\cite{VV26}, we expect a dramatic quantitative sharpening.
+
+\begin{conjecture}[Elementary Uniform Bounds for Isolated Degree-$\le d$ Points]\label{conj:elementary}
+There exists an absolute constant $c > 0$ such that for every integer $g \ge 2$, $d \ge 1$, $D \ge 1$, every number field $K$ with $[K : \QQ] \le D$, and every smooth projective geometrically integral curve $C/K$ of genus $g$, the number of isolated closed points of degree $\le d$ on $C$ is bounded by
+\[
+  \#\bigl\{x \in C \text{ closed} : [K(x) : K] \le d \text{ and } x \text{ is isolated}\bigr\} \;\le\; c^{(g + d + D)^c}.
+\]
+\end{conjecture}
+
+Second, Corollary~\ref{cor:algorithm} computes an explicit certified finite superset $\cS(C, d)$ of all $K$-isolated degree-$\le d$ points on \emph{any} curve $C/K$ of genus $g \ge 2$, and returns the exact set whenever $W_e^{\Pic^e}(C)$ contains no positive-dimensional $K$-abelian translates for $1 \le e \le d$. Determining which points of $\cS(C, d)$ are genuinely AV-isolated in general reduces to deciding whether the $K$-abelian subvarieties $B \subseteq \Jac(C)$ translating inside $W_e^{\Pic^e}(C)$ have Mordell--Weil rank zero or positive rank.
+
+\begin{conjecture}[Exact Effective Decidability of the Isolated Locus]\label{conj:exact-decidability}
+There exists an effective algorithm that, given defining equations of any smooth projective curve $C/K$ of genus $g \ge 2$ over a number field $K$ and any integer $d \ge 1$, outputs the exact finite set of all $K$-isolated closed points of degree $\le d$ on $C$, without any hypothesis excluding positive-dimensional $K$-abelian translates in $W_e^{\Pic^e}(C)$.
+\end{conjecture}
+
+Third, Theorem~\ref{thm:higher-dim-bl}(3)--(4) establishes uniform degree-$\le d$ point counts and effective Chow height bounds whenever $\Sp(\Sym^e X) = \emptyset$ and $\Sym^e X_{\CC}$ is Brody hyperbolic, respectively, while Remark~\ref{rem:sharpness} proves that Brody hyperbolicity of $X_{\CC}$ alone does not force finiteness of degree-$e$ points once $e \ge \deg X$ (via linear projection from an external point). Motivated by the Kobayashi conjecture and Brotbek's hyperbolicity theorem for general hypersurfaces~\cite{Bro17}, it is natural to ask for the exact degree threshold governing hyperbolicity of symmetric powers.
+
+\begin{conjecture}[Degree Threshold for Brody Hyperbolicity of Symmetric Powers]\label{conj:sym-hyperbolic}
+For every integer $m \ge 2$ and $e \ge 1$, there exists an explicit degree threshold $d_0(m, e)$ such that for every very general smooth hypersurface $X \subset \PP^{m+1}_{\CC}$ of degree $\deg X \ge d_0(m, e)$, the symmetric power $\Sym^e X_{\CC}$ is Brody hyperbolic and satisfies $\Sp(\Sym^e X) = \emptyset$.
+\end{conjecture}
+
+\appendix
+\section{Effective Nullstellensatz and Cramer Height-Transfer Proofs}\label{app:height-transfers}
+
+In this appendix we give the complete, self-contained proofs of Lemmas~\ref{lem:naive-nt} and~\ref{lem:fiber-inversion} from Section~\ref{sec:effective-heights}, both of which combine Koll\'ar's sharp effective Nullstellensatz~\cite{Kol88} (using cubic-pair replacement for actual degree-$2$ generators) with Cramer's rule and Hadamard's inequality.
+
+\begin{proof}[Proof of Lemma~\ref{lem:naive-nt}]
+\emph{Upper bound.} Since $F_0, \dots, F_r$ are homogeneous of degree $4$ with at most $\binom{r+4}{4}$ monomials and $h_{\mathrm{aff}}(F_l) \le \Gamma$, base-point-freeness of $F$ gives $h([2]P) \le 4 h(P) + \sum_{l=0}^r h_{\mathrm{aff}}(F_l) + \log\binom{r+4}{4} \le 4 h(P) + c_+(\Gamma)$.
+
+\emph{Lower bound.} From $\mu(\theta) = 0$ with $\|\mu\|_{\ell^1} \le 2^\Gamma$, the product formula applied to $c_{\mathrm{lead}}(\mu) \in \ZZ \setminus \{0\}$ gives $h(\theta) \le \Gamma \log 2$. Since each $\rho_i$ has size $\le \Gamma$ in $\theta$ (Section~\ref{subsec:inputs}), we have $\rho_i(X) = q_i(\theta, X)$ for some $q_i \in \ZZ[T, X]$ with $\deg q_i \le \Gamma$ and $\|q_i\|_{\ell^1} \le 2^\Gamma$, so evaluating at $T = \theta$ yields $h_{\mathrm{aff}}(\rho_i) \le \Gamma(\Gamma + 1)\log 2$ and hence $h_{\mathrm{aff}}(\rho, F) \le H_{\rho, F}$. Because $F$ is base-point-free on $A = V(\rho) \subset \PP^r$, for each $0 \le j \le r$, dehomogenizing $(\rho, F)$ at $X_j = 1$ yields a polynomial system $\cS_j$ in $r$ affine variables of degrees $\le D_{\max} := \max(4, \Gamma)$ with empty common zero locus in $\AAff^r(\overline{K})$. Discard any identically zero polynomial from $\cS_j$; if some member is a nonzero constant $c_0 \in K_1^\times$, the identity $1 = c_0^{-1} \cdot c_0$ already holds in degree $0$. Otherwise, to handle the actual degree-$2$ exclusion in Koll\'ar~\cite[Theorem~1.5, Corollary~1.7, and Corollary~1.9]{Kol88}, replace every polynomial $f \in \cS_j$ of actual degree $2$ by the pair of degree-$3$ polynomials $t_1 f$ and $(t_1 - 1) f$ (where $t_1$ is one affine coordinate); both have actual degree $3 \le D_{\max}$ and their difference is $f$, so the generated ideal and empty zero locus are preserved. Every generator of the enlarged system $\cS'_j$ now has actual degree in $\{1, 3, 4, \dots, D_{\max}\}$, so~\cite[Theorem~1.5, Corollaries~1.7 and~1.9]{Kol88} yields a Nullstellensatz identity $1 = \sum B'_k f'_k$ with $\deg(B'_k f'_k) \le D_{\max}^r$; regrouping $B'_{k,1} t_1 f + B'_{k,2} (t_1 - 1) f = (t_1 B'_{k,1} + (t_1 - 1) B'_{k,2}) f$ recovers a certificate $1 = \sum \widetilde{U}_i \tilde{\rho}_i + \sum \widetilde{V}_l \tilde{F}_l$ for the \emph{original} dehomogenized generators with $\deg(\widetilde{U}_i \tilde{\rho}_i), \deg(\widetilde{V}_l \tilde{F}_l) \le D_{\max}^r$. Rehomogenizing with respect to $X_j$ (accounting for the original homogeneous degrees $d_k \le D_{\max}$, which can raise the common homogeneous degree by at most $D_{\max}$) and multiplying by the remaining power of $X_j$ yields $X_j^s = \sum_i U_{j,i} \rho_i + \sum_l V_{j,l} F_l$ with $s := S_{\mathrm{dup}} = D_{\max}^{r+1} \ge D_{\max}^r + D_{\max}$ and $\deg(U_{j,i}\rho_i) = \deg(V_{j,l} F_l) = s$. Solving the resulting $K_1$-linear system (at most $L_{\mathrm{dup}}$ unknowns) via a maximal nonsingular $R_j \times R_j$ submatrix and Cramer's rule gives $d_j X_j^s \equiv \sum_l \widetilde{V}_{j,l} F_l \pmod{(\rho)}$ with $d_j \in K_1^\times$ and $h_{\mathrm{proj}}(d_j, \widetilde{V}_{j,l}) \le L_{\mathrm{dup}}(H_{\rho, F} + \frac{1}{2}\log L_{\mathrm{dup}})$ by Hadamard's inequality. Setting $\Delta_{\mathrm{com}} := \prod_{k=0}^r d_k \in K_1^\times$ and $\widehat{V}_{j,l} := (\prod_{k \neq j} d_k)\widetilde{V}_{j,l}$ yields $\Delta_{\mathrm{com}} X_j^s \equiv \sum_l \widehat{V}_{j,l} F_l \pmod{(\rho)}$ for all $j$. At every place $v \in M_{K_1}$, $\max_j \bigl(|\prod_{k \neq j} d_k|_v \max_l \|\widetilde{V}_{j,l}\|_v\bigr) \le \prod_{k=0}^r \max\bigl(|d_k|_v,\, \max_l \|\widetilde{V}_{k,l}\|_v\bigr)$, whose averaged $\log$ over $v \in M_{K_1}$ is $\sum_{k=0}^r h_{\mathrm{proj}}(d_k, \widetilde{V}_{k,l}) \le (r+1)L_{\mathrm{dup}}(H_{\rho, F} + \frac{1}{2}\log L_{\mathrm{dup}})$. Evaluating at $P \in A(\overline{K})$ for $j_v$ maximizing $|X_j(P)|_v$, dividing by $(\max_k |X_k(P)|_v)^{s-4}$, averaging $\log$ over places, and applying the product formula to $\Delta_{\mathrm{com}}$ gives $4 h(P) \le h([2]P) + c_-(\Gamma)$.
+
+\emph{Tate telescoping.} Writing $h_k := h([2^k]P)$, we have $-c_-(\Gamma) \le h_{k+1} - 4 h_k \le c_+(\Gamma)$ for all $k \ge 0$. Multiplying by $4^{-(k+1)} > 0$ and summing over $k \ge 0$ yields $-\frac{c_-(\Gamma)}{3} \le \hat{h}_{\cL}(P) - h_{\PP^r}(P) \le \frac{c_+(\Gamma)}{3}$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:fiber-inversion}]
+Specializing the $M_e \le \Gamma$ bihomogeneous graph equations $G_j(X, Y)$ of $\Gamma_{\alpha_e}$ (Definition~\ref{def:complexity}(4)) at a normalized projective coordinate tuple $y \in K_1^{r+1}$ for $P_1$ ($y_{b_0} = 1$) gives homogeneous polynomials $\widetilde{g}_j(X) = G_j(X, y)$ whose common zero locus in $\PP^{N_e}(\overline{K})$ is the exact singleton $\{E\}$ (since $h^0(E) = 1$). Dehomogenizing at a nonzero coordinate $X_k(E) \neq 0$ gives affine polynomials $g_1, \dots, g_{M_e} \in K_1[x_1, \dots, x_{N_e}]$ of degree $\le \Gamma$ with unique common zero $\xi = (\xi_1, \dots, \xi_{N_e}) \in K_1^{N_e}$ and combined affine height $h_{\mathrm{aff}}(g_1, \dots, g_{M_e}) \le H_{\mathrm{fib}}(B_1)$.
+
+Fix $i \in \{1, \dots, N_e\}$. The polynomials $g_1, \dots, g_{M_e}$ and $g_{M_e+1} := 1 - x_{N_e+1}(x_i - \xi_i)$ have empty common zero locus in $\AAff^{N_e+1}(\overline{K})$, with degrees $\le \max(3, \Gamma)$. Discard any zero polynomial among $g_1, \dots, g_{M_e}$ (no $g_j$ can be a nonzero constant since $g_j(\xi) = 0$). To handle the actual degree-$2$ exclusion in Koll\'ar~\cite[Theorem~1.5, Corollaries~1.7 and~1.9]{Kol88}---which applies in particular to the quadratic Rabinowitsch polynomial $g_{M_e+1}$---replace every polynomial $f \in \{g_1, \dots, g_{M_e+1}\}$ of actual degree $2$ by the cubic pair $x_1 f$ and $(x_1 - 1) f$ (both of actual degree $3 \le \max(3, \Gamma)$, generating the exact same ideal since $x_1 f - (x_1 - 1) f = f$). Applying~\cite[Theorem~1.5, Corollaries~1.7 and~1.9]{Kol88} to the enlarged system (all actual degrees in $\{1, 3, \dots, \max(3, \Gamma)\}$) and regrouping the cubic pairs back into the original generators yields $B_1, \dots, B_{M_e+1}$ with $\deg(B_j g_j) \le \max(3, \Gamma)^{N_e+1} = S_{\mathrm{fib}}$ such that $1 = \sum_{j=1}^{M_e} B_j g_j + B_{M_e+1}(1 - x_{N_e+1}(x_i - \xi_i))$. Setting $x_{N_e+1} = (x_i - \xi_i)^{-1}$ and clearing $(x_i - \xi_i)^s$ (with $1 \le s \le S_{\mathrm{fib}}$, since $s = 0$ would contradict $g_j(\xi) = 0$) yields $(x_i - \xi_i)^s = \sum_{j=1}^{M_e} A_j^*(x) g_j(x)$ with $\deg(A_j^* g_j) \le D_{\mathrm{fib}}$. Thus the homogeneous $K_1$-linear system $\cM u = 0$ (at most $Q_{\mathrm{fib}}$ unknowns) encoding $p(x_i) - \sum_{j=1}^{M_e} A_j(x) g_j(x) \equiv 0$ ($\deg p \le S_{\mathrm{fib}}$, $\deg(A_j g_j) \le D_{\mathrm{fib}}$) admits a solution $u^*$ with nonzero $p$-block. Since the standard Cramer-rule basis over a maximal nonsingular $R \times R$ submatrix ($R \le Q_{\mathrm{fib}}$) spans $\ker(\cM)$, at least one basis vector inherits a nonzero $p$-block from $u^*$, producing a nonzero univariate polynomial $p_i(x_i) \in (g_1, \dots, g_{M_e}) \cap K_1[x_i]$ of degree $\le S_{\mathrm{fib}}$ (so $p_i(\xi_i) = 0$) whose coefficients are $0$ or $\pm$ $R \times R$ minors of $\cM$. By Hadamard's inequality, $h_{\mathrm{proj}}(p_i) \le Q_{\mathrm{fib}} H_{\mathrm{fib}}(B_1) + \frac{Q_{\mathrm{fib}}}{2}\log Q_{\mathrm{fib}}$. Cauchy's root bound and the product formula applied to the leading coefficient of $p_i$ yield $h(\xi_i) \le h_{\mathrm{proj}}(p_i) + \log(S_{\mathrm{fib}} + 1)$, and $h_{\mathrm{Ch}}(E) \le \sum_{i=1}^{N_e} h(\xi_i)$ finishes the proof.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. Following extensive verification, the author stands unreservedly behind every result and claim in this paper and takes full responsibility for it.
+
+\begin{thebibliography}{99}
+
+\bibitem{AH91}
+D.~Abramovich and J.~Harris,
+\emph{Abelian varieties and curves in $W_d(C)$},
+Compositio Math.\ \textbf{78} (1991), no.~2, 227--238.
+
+\bibitem{AV96}
+D.~Abramovich and J.~F.~Voloch,
+\emph{Lang's conjectures, fibered powers, and uniformity},
+New York J.\ Math.\ \textbf{2} (1996), 20--34.
+
+\bibitem{Alp26}
+{\raggedright L.~Alp\"oge and an anonymous collaborator,
+\emph{Formal Lean~4 theorem statements} (\texttt{Uniform\allowbreak BombieriLang.lean}, \texttt{Torsion\allowbreak Conjecture.lean}, \texttt{BombieriLang\allowbreak Heights.lean}, \texttt{Effective\allowbreak Faltings.lean}, \texttt{Effective\allowbreak FaltingsCosets.lean}),
+December~7, 2026,\\
+\url{https://alpo.ge/statements_only.tar.gz}\par}
+
+\bibitem{AA03}
+D.~Arapura and S.~Archava,
+\emph{Kodaira dimension of symmetric powers},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{131} (2003), no.~5, 1369--1372,
+\href{https://arxiv.org/abs/math/0006107}{arXiv:math/0006107}
+
+\bibitem{BL04}
+Ch.~Birkenhake and H.~Lange,
+\emph{Complex Abelian Varieties},
+2nd ed., Grundlehren der mathematischen Wissenschaften, vol.~\textbf{302},
+Springer-Verlag, Berlin, 2004.
+
+\bibitem{BGS94}
+J.-B.~Bost, H.~Gillet, and C.~Soul\'e,
+\emph{Heights of projective varieties and positive Green forms},
+J.\ Amer.\ Math.\ Soc.\ \textbf{7} (1994), no.~4, 903--1027.
+
+\bibitem{BELOV19}
+A.~Bourdon, \"O.~Ejder, Y.~Liu, F.~Odumodu, and B.~Viray,
+\emph{On the level of modular curves that give rise to isolated $j$-invariants},
+Adv.\ Math.\ \textbf{357} (2019), Paper No.~106824, 33~pp.
+
+\bibitem{Bri10}
+E.~Briand,
+\emph{Covariants vanishing on totally decomposable forms},
+in \emph{Liaison, Schottky Problem and Invariant Theory},
+Progress in Mathematics, vol.~\textbf{280}, Birkh\"auser, Basel, 2010, pp.~237--256.
+
+\bibitem{Bri93}
+A.~Brill,
+\emph{Ueber symmetrische Functionen von Variabelnpaaren},
+Nachr.\ K\"onigl.\ Ges.\ Wiss.\ G\"ottingen (1893), 757--762.
+
+\bibitem{Bro17}
+D.~Brotbek,
+\emph{On the hyperbolicity of general hypersurfaces},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{126} (2017), 1--34.
+
+\bibitem{CHM97}
+L.~Caporaso, J.~Harris, and B.~Mazur,
+\emph{Uniformity of rational points},
+J.\ Amer.\ Math.\ Soc.\ \textbf{10} (1997), no.~1, 1--35.
+
+\bibitem{CCPV25}
+N.~Chen, B.~Church, H.~Pasten, and I.~Vogt,
+\emph{Quadratic points on double planes},
+preprint (2025),
+\href{https://arxiv.org/abs/2511.01669}{arXiv:2511.01669}
+
+\bibitem{Dal99}
+J.~Dalbec,
+\emph{Multisymmetric functions},
+Beitr\"age Algebra Geom.\ \textbf{40} (1999), no.~1, 27--51.
+
+\bibitem{DF93}
+O.~Debarre and R.~Fahlaoui,
+\emph{Abelian varieties in $W^r_d(C)$ and points of bounded degree on algebraic curves},
+Compositio Math.\ \textbf{88} (1993), no.~3, 235--249.
+
+\bibitem{DGH21}
+V.~Dimitrov, Z.~Gao, and P.~Habegger,
+\emph{Uniformity in Mordell--Lang for curves},
+Ann.\ of Math.\ (2) \textbf{194} (2021), no.~1, 237--298,
+\href{https://arxiv.org/abs/2001.10276}{arXiv:2001.10276}
+
+\bibitem{Fal91}
+G.~Faltings,
+\emph{Diophantine approximation on abelian varieties},
+Ann.\ of Math.\ (2) \textbf{133} (1991), no.~3, 549--576.
+
+\bibitem{Fre94}
+G.~Frey,
+\emph{Curves with infinitely many points of fixed degree},
+Israel J.\ Math.\ \textbf{85} (1994), 79--83.
+
+\bibitem{Ful98}
+W.~Fulton,
+\emph{Intersection Theory},
+2nd ed., Ergebnisse der Mathematik und ihrer Grenzgebiete, vol.~\textbf{2},
+Springer-Verlag, Berlin, 1998.
+
+\bibitem{GGK26}
+Z.~Gao, T.~Ge, and L.~K\"uhne,
+\emph{The Uniform Mordell--Lang Conjecture},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{143} (2026), 189--235,
+\href{https://arxiv.org/abs/2105.15085}{arXiv:2105.15085}
+
+\bibitem{GKZ94}
+I.~M.~Gel'fand, M.~M.~Kapranov, and A.~V.~Zelevinsky,
+\emph{Discriminants, Resultants, and Multidimensional Determinants},
+Birkh\"auser, Boston, 1994.
+
+\bibitem{Gor94}
+P.~Gordan,
+\emph{Das Zerfallen der Curven in gerade Linien},
+Math.\ Ann.\ \textbf{45} (1894), 410--427.
+
+\bibitem{Gre75}
+M.~L.~Green,
+\emph{Some Picard theorems for holomorphic maps to algebraic varieties},
+Amer.\ J.\ Math.\ \textbf{97} (1975), no.~1, 43--75.
+
+\bibitem{Har77}
+R.~Hartshorne,
+\emph{Algebraic Geometry},
+Graduate Texts in Mathematics, vol.~\textbf{52},
+Springer-Verlag, New York, 1977.
+
+\bibitem{Hei83}
+J.~Heintz,
+\emph{Definability and fast quantifier elimination in algebraically closed fields},
+Theoret.\ Comput.\ Sci.\ \textbf{24} (1983), no.~3, 239--277.
+
+\bibitem{Hir64}
+H.~Hironaka,
+\emph{Resolution of singularities of an algebraic variety over a field of characteristic zero: I \& II},
+Ann.\ of Math.\ (2) \textbf{79} (1964), 109--203 and 205--326.
+
+\bibitem{KV25}
+B.~Kadets and I.~Vogt,
+\emph{Subspace configurations and low degree points on curves},
+Adv.\ Math.\ \textbf{460} (2025), Paper No.~110021, 36~pp.,
+\href{https://arxiv.org/abs/2208.01067}{arXiv:2208.01067}
+
+\bibitem{Kaw80}
+Y.~Kawamata,
+\emph{On Bloch's conjecture},
+Invent.\ Math.\ \textbf{57} (1980), no.~1, 97--100.
+
+\bibitem{Kaw81}
+Y.~Kawamata,
+\emph{Characterization of abelian varieties},
+Compositio Math.\ \textbf{43} (1981), no.~2, 253--276.
+
+\bibitem{Kem89}
+G.~R.~Kempf,
+\emph{Linear systems on abelian varieties},
+Amer.\ J.\ Math.\ \textbf{111} (1989), no.~1, 65--94.
+
+\bibitem{Koi76}
+S.~Koizumi,
+\emph{Theta relations and projective normality of abelian varieties},
+Amer.\ J.\ Math.\ \textbf{98} (1976), no.~4, 865--889.
+
+\bibitem{Kol88}
+J.~Koll\'ar,
+\emph{Sharp effective Nullstellensatz},
+J.\ Amer.\ Math.\ Soc.\ \textbf{1} (1988), no.~4, 963--975.
+
+\bibitem{LR85}
+H.~Lange and W.~Ruppert,
+\emph{Complete systems of addition laws on abelian varieties},
+Invent.\ Math.\ \textbf{79} (1985), 603--610.
+
+\bibitem{MN96}
+K.~Masuda and J.~Noguchi,
+\emph{A construction of hyperbolic hypersurface of $\PP^n(\CC)$},
+Math.\ Ann.\ \textbf{304} (1996), 339--362.
+
+\bibitem{Mil86}
+J.~S.~Milne,
+\emph{Jacobian varieties},
+in \emph{Arithmetic Geometry} (G.~Cornell and J.~H.~Silverman, eds.),
+Springer-Verlag, New York, 1986, pp.~167--212.
+
+\bibitem{Mum66}
+D.~Mumford,
+\emph{Lectures on Curves on an Algebraic Surface},
+Annals of Mathematics Studies, vol.~\textbf{59},
+Princeton University Press, Princeton, NJ, 1966.
+
+\bibitem{Mum70}
+D.~Mumford,
+\emph{Varieties defined by quadratic equations},
+in \emph{Questions on Algebraic Varieties} (C.I.M.E., Varenna 1969),
+Edizioni Cremonese, Rome, 1970, pp.~29--100.
+
+\bibitem{Pac97}
+P.~L.~Pacelli,
+\emph{Uniform boundedness for rational points},
+Duke Math.\ J.\ \textbf{88} (1997), no.~1, 77--102.
+
+\bibitem{Rei80}
+M.~Reid,
+\emph{Canonical $3$-folds},
+in \emph{Journ\'ees de G\'eom\'etrie Alg\'ebrique d'Angers, Juillet 1979} (A.~Beauville, ed.),
+Sijthoff \& Noordhoff, Alphen aan den Rijn, 1980, pp.~273--310.
+
+\bibitem{SD72}
+B.~Saint-Donat,
+\emph{Sur les \'equations d\'efinissant une courbe alg\'ebrique},
+C.\ R.\ Acad.\ Sci.\ Paris S\'er.\ A-B \textbf{274} (1972), A324--A327;
+and \emph{On Petri's analysis of the linear system of quadrics through a canonical curve},
+Math.\ Ann.\ \textbf{206} (1973), 157--175.
+
+\bibitem{SZ02}
+B.~Shiffman and M.~Zaidenberg,
+\emph{Hyperbolic hypersurfaces in $\PP^n$ of Fermat-Waring type},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{130} (2002), 2031--2035,
+\href{https://arxiv.org/abs/math/0101126}{arXiv:math/0101126}
+
+\bibitem{Sil92}
+A.~Silverberg,
+\emph{Fields of definition for homomorphisms of abelian varieties},
+J.\ Pure Appl.\ Algebra \textbf{77} (1992), no.~3, 253--262.
+
+\bibitem{Tai82}
+Y.-S.~Tai,
+\emph{On the Kodaira dimension of the moduli space of abelian varieties},
+Invent.\ Math.\ \textbf{68} (1982), no.~3, 425--439.
+
+\bibitem{Ter26}
+K.~Terao,
+\emph{Isolated points on modular curves},
+Adv.\ Math.\ \textbf{494} (2026), Paper No.~110930,
+\href{https://arxiv.org/abs/2412.13108}{arXiv:2412.13108}
+
+\bibitem{Uen75}
+K.~Ueno,
+\emph{Classification Theory of Algebraic Varieties and Compact Complex Spaces},
+Lecture Notes in Mathematics, vol.~\textbf{439},
+Springer-Verlag, Berlin--New York, 1975.
+
+\bibitem{VV26}
+B.~Viray and I.~Vogt,
+\emph{Isolated and parameterized points on curves},
+Ess.\ Number Th.\ \textbf{5} (2026), no.~1, 1--47,
+\href{https://arxiv.org/abs/2406.14353}{arXiv:2406.14353}
+
+\end{thebibliography}
+
+\end{document}
