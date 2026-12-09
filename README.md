@@ -1,8 +1,8 @@
-# Isolated Points on Curves Are Uniformly Bounded with Effective Heights in Every Degree
+# Rank-Free Uniform Boundedness and Explicit Effective Heights in Every Degree: Isolated Points on Curves, Symmetric-Power Mordell–Lang, and Bombieri–Lang
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** 1.04 (First version: December 9, 2026)  
-**Zenodo DOI (v1.04):** [10.5281/zenodo.24997088](https://doi.org/10.5281/zenodo.24997088) ([all versions: 10.5281/zenodo.24997087](https://doi.org/10.5281/zenodo.24997087))  
+**Version:** 1.10 (First version: December 9, 2026)  
+**Zenodo DOI (v1.10):** [10.5281/zenodo.25012219](https://doi.org/10.5281/zenodo.25012219) ([all versions: 10.5281/zenodo.24997087](https://doi.org/10.5281/zenodo.24997087))  
 **Hexagon:** [hexagon:2612.00905](https://hexagonmath.org/2612.00905)
 
 ## Abstract
@@ -11,8 +11,8 @@ On a smooth projective curve of genus at least two over a number field, isolated
 
 ## Contents
 
-- `Goel_Isolated_Points_On_Curves_Uniform_Effective_v1.04.pdf` — Complete manuscript (34 pages, 4 figures, 1 table; Sections 1–7 and Appendix A).
-- `Goel_Isolated_Points_On_Curves_Uniform_Effective_v1.04.tex` — Self-contained LaTeX source.
+- `Goel_Isolated_Points_On_Curves_Uniform_Effective_v1.10.pdf` — Complete manuscript (34 pages, 4 figures, 1 table; Sections 1–7 and Appendix A).
+- `Goel_Isolated_Points_On_Curves_Uniform_Effective_v1.10.tex` — Self-contained LaTeX source.
 - `figures/fig1_before_after.pdf`, `figures/fig2_architecture.pdf`, `figures/fig3_poincare_rosati.pdf`, `figures/fig4_sharpness.pdf` — Vector figures included by the LaTeX source.
 
 ## Rights
