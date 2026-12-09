@@ -42,4 +42,23 @@ The proofs build directly on standard Mathlib `v4.35.0` theorems, credited expli
 
 ## 4. Verification Summary
 
-Independent verification receipts will be recorded here once the cold `ozone26` verification suite (clean `scripts/check.sh`, `PrintAxioms.lean`, whole-library `scripts/kernel_replay.sh`, standalone `nanoda 0.4.32`, and sandboxed `lake comparator` standard + external `nanoda` + `--paranoid` + mutated-definition negative control) completes on the frozen candidate commit.
+Independent cold verification was executed from a fresh checkout of commit `948104d0a097bdd5ab95c361605c7b6194778294` (tree `7b6f2b8f4be7120790c2c2c9927cf46413e4769c`, Lean `v4.35.0`, commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`); this documentation-only closure commit updates only `lean/formalization.yaml` (`review.notes`) and this section, leaving every `.lean` source, `comparator.json`, `lakefile.toml`, `lean-toolchain`, `lake-manifest.json`, and verification script byte-identical by SHA-256.
+
+- **Cold build & claim-map audit (`bash scripts/check.sh`):** **PASS** (`3,157` + `3,153` Lake jobs, `50` distinct declarations across `23` mapped rows, `AUDIT.md` match, clean `git status`; only the `3` expected statement-side `sorry` warnings in `RegistryChallenge.lean`).
+- **Axiom audits (`PrintAxioms.lean` + full-library scan):** **PASS** — `3/3` Comparator targets and all `103/103` public theorems across `IsolatedPoints085/` and `RegistrySolution.lean` depend strictly on `[propext, Classical.choice, Quot.sound]` (`0` custom axioms, `0` errors).
+- **Whole-library kernel replay (`scripts/kernel_replay.sh` `6/6`) + standalone `nanoda 0.4.32` (`7/7` kernels):** **PASS**
+  - `leanchecker` olean replay: `26` modules + `1` declaration-free parent (`IsolatedPoints085`) = `27` inventoried (`318 s`, `3.0 GB` peak RSS).
+  - `leanexport`: `130/130` safe names covered (`missing=0`, `0` unsafe/partial), `43,112` declaration records (`288,015,139` bytes, SHA-256 `b775fc1c2b4d601de98bdd3d79d094ad674d964826ebcd206092825d7818f3d6`), declared axioms `{propext, Quot.sound, Classical.choice}`.
+  - Export checkers accepted:
+    - `leanchecker --from-export` (`12c38901...`): **PASS** (`130 s`)
+    - `leanchecker-paranoid --from-export` (`ca74d1e9...`): **PASS** (`178 s`)
+    - `lean4lean --import` (`baaec030...`): **PASS** (`43,109` declarations, `154 s`)
+    - bundled `nanoda_bin` (`cbf13950...`): **PASS** (`44,949` declarations, `58 s`)
+    - `con-leche --verified` (`23a32522...`): **PASS** (`43,112` declarations, `101 s`)
+    - `con-ron --verified` (`60f4ca9f...`): **PASS** (`43,112` declarations, `59 s`)
+    - standalone `nanoda 0.4.32` (`9b5b5be4...`): **PASS** (`44,949` declarations, `0` errors)
+- **Sandboxed `lake comparator` (`bwrap`):** **4/4 PASS**
+  - Standard (`lake comparator --config=comparator.json`): **PASS** (`Lean default` accepted).
+  - External `nanoda 0.4.32` (`external_kernels.nanoda`): **PASS** (`nanoda` + `Lean default` accepted).
+  - Paranoid (`lake comparator --paranoid --config=comparator.json`): **PASS** (all 6 kernels accepted: `Lean paranoid`, `lean4lean` `36,469` decls, `nanoda`, `con-leche --verified` `36,472` decls, `con-ron --verified` `36,472` decls, `Lean default`).
+  - Mutated-definition control (`ChartIndex` degree lower bound `1 ≤ γ.degree` changed to `2 ≤ γ.degree` in `RegistryChallenge.lean`): rejected with exit code `1` (`Const does not match between challenge and target 'IsolatedPoints085Registry.chowCoord'`).
