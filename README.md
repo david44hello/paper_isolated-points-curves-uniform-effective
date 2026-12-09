@@ -1,7 +1,9 @@
 # Isolated Points on Curves Are Uniformly Bounded with Effective Heights in Every Degree
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** 1.04 (First version: December 9, 2026)
+**Version:** 1.04 (First version: December 9, 2026)  
+**Zenodo DOI (v1.04):** [10.5281/zenodo.24997088](https://doi.org/10.5281/zenodo.24997088) ([all versions: 10.5281/zenodo.24997087](https://doi.org/10.5281/zenodo.24997087))  
+**Hexagon:** [hexagon:2612.00905](https://hexagonmath.org/2612.00905)
 
 ## Abstract
 
