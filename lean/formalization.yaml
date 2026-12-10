@@ -1,46 +1,39 @@
 version: v0.4
 project:
   name: >-
-    Chow-Form Cutout Weight, Poincare-Rosati Spectral Descent, and Reid-Tai Stabilizer Spectrum
-    Engines for Isolated Points on Curves
+    Uniform Chow-Chart Cutout Degree Bound for Symmetric Powers of Projective Varieties
   description: >-
-    A Lean 4.35.0 formalization of three core algebraic, spectral, and singularity engines from
-    "Rank-Free Uniform Boundedness and Explicit Effective Heights in Every Degree: Isolated Points
-    on Curves, Symmetric-Power Mordell-Lang, and Bombieri-Lang" (Dave Goel, v1.10, 34 pp.). All 26
-    library modules (lean/IsolatedPoints085/) and lean/RegistrySolution.lean compile with zero
-    sorry, zero custom Lean axioms, and zero native_decide on Lean's three standard axioms
-    (propext, Classical.choice, Quot.sound). The standalone Mathlib-only Palomar challenge
-    (lean/RegistryChallenge.lean, pure term-mode, three deliberate statement-side sorry
-    placeholders) compares three standalone research engines:
-    (1) lem_2_2_chart_cutout_weight (Lemma 2.2, Part 2(b), conditional on Brill's equations hBrill):
-    over an algebraically closed field K of characteristic 0, for any projective subset X of P^N cut
-    out by homogeneous polynomials of degree at most sigma and any Vandermonde affine chart U_m
-    (identified with V_0 via Sym^d(g_m)), the image of Sym^d X in U_m is cut out in total degree at
-    most max(d + 1, d * sigma), taking Brill's equations for Split_d(P^N) cap V_0 (total degree at
-    most d + 1; Brill 1893, Gordan 1894, Gelfand-Kapranov-Zelevinsky 1994 Ch. 4 Sec. 2.H Thm 2.12,
-    Briand 2010 Thm 1) as the explicit named Prop hypothesis hBrill;
-    (2) lem_4_4_spectral_descent (Lemma 4.4(2), unconditional): on a finite-dimensional real inner
-    product space V, for orthogonal projections pi_1, ..., pi_s, d_1 >= 0, and Psi = d_1 sum pi_i
-    whose eigenvalues are roots of a monic integer polynomial q in Z[X] splitting into deg q real
-    roots in (0, s * d_1], the bounds ||pi_i x|| <= U for all i imply ||x||^2 <= (s * d_1)^(deg q)
-    * U^2; and
-    (3) lem_6_1_reid_tai_stabilizer (Lemma 6.1(1)-(3), unconditional): for any permutation tau in
-    S_d acting on (C^m)^d by permuting the d summands, the fixed space has dimension m * c (and
-    codimension >= 2 for m >= 2, tau != 1, giving zero pseudo-reflections), the characteristic
-    polynomial is (prod_l (X^l - 1))^m over all cycle lengths l (fixed points included), the
-    eigenvalues are exp(2 pi i theta) with normalized angles theta in [0, 1), the exact Reid-Tai
-    age is m * (d - c) / 2 (>= m / 2 for tau != 1, hence >= 1 for m >= 2 and > 1 for m >= 3), and
-    the determinant is (sgn tau)^m with every even power equal to 1.
-    Additional algebraic and combinatorial supporting engines (Vandermonde cover, Chow coordinate
-    injectivity, Galois rationality, coordinate count M(N,d) = C(N+d,d) - 1, power-sum degree
-    bound, Newton cutout, Tate telescoping, |GL_{2g}(F_3)| < 3^{4g^2}, univariate Chow
-    specialization, Lemma 6.1(1) tangent-level diagonal codimension m, Remark 6.5
+    A Lean 4.35.0 formalization of the uniform Chow-chart cutout degree bound (Lemma 2.2, Part
+    2(b)) and supporting algebraic, spectral, and combinatorial companion engines from "Rank-Free
+    Uniform Boundedness and Explicit Effective Heights in Every Degree: Isolated Points on Curves,
+    Symmetric-Power Mordell-Lang, and Bombieri-Lang" (Dave Goel, v1.10, 34 pp.). All 26 library
+    modules (lean/IsolatedPoints085/) and lean/RegistrySolution.lean compile with zero sorry, zero
+    custom Lean axioms, and zero native_decide on Lean's three standard axioms (propext,
+    Classical.choice, Quot.sound). The standalone Mathlib-only Palomar challenge
+    (lean/RegistryChallenge.lean, pure term-mode, single deliberate statement-side sorry
+    placeholder) compares the headline effective algebraic-geometry target
+    lem_2_2_chart_cutout_weight (Lemma 2.2, Part 2(b), conditional on Brill's equations hBrill):
+    over an algebraically closed field K of characteristic 0, for any N, d, sigma, m in N and any
+    family G of homogeneous polynomials in K[X_0, ..., X_N] of degrees at most sigma cutting out
+    X subset P^N, transporting the Vandermonde affine chart U_m = {l_m(x) = sum_{j=0}^N m^j x_j
+    != 0} onto V_0 via the projective linear map g_m : [x_0 : x_1 : ... : x_N] |-> [l_m(x) : x_1 :
+    ... : x_N] sends d-tuples x^(1), ..., x^(d) on X cap U_m to affine Chow coordinates
+    chowCoord y' (y'^(r)_i = x^(r)_{i+1} / l_m(x^(r))); assuming Split_d(P^N) cap V_0
+    (Set.range chowCoord) is cut out set-theoretically in total degree at most d + 1 (Brill's
+    equations, hBrill: Brill 1893, Gordan 1894, Gelfand-Kapranov-Zelevinsky 1994 Ch. 4 Sec. 2.H
+    Thm 2.12, Briand 2010 Thm 1), the resulting affine Chow-coordinate image of Sym^d X in U_m is
+    cut out set-theoretically in total degree at most max(d + 1, d * sigma).
+    Additional algebraic, spectral, and combinatorial supporting engines (Vandermonde cover, Chow
+    coordinate injectivity, Galois rationality, coordinate count M(N,d) = C(N+d,d) - 1, power-sum
+    degree bound, Newton cutout, Tate telescoping, |GL_{2g}(F_3)| < 3^{4g^2}, spectral floor and
+    Poincare-Rosati spectral descent, univariate Chow specialization, Lemma 6.1(1)-(3) stabilizer
+    spectrum/Reid-Tai age/determinant and tangent-level diagonal codimension m, Remark 6.5
     Jacobian/combinatorial checks, and Theorem 3.1 Step 1 conditional on hBrill, hC, and unrefereed
-    Input A(a)) are proved in lean/IsolatedPoints085/. The paper's arithmetic-geometric theorems on
-    curves, Jacobians, symmetric-power Mordell-Lang, heights, and higher-dimensional Bombieri-Lang
-    (Theorems 1.1-1.4, 3.1 Steps 2-5, 4.7, 5.4-5.6, 6.3-6.4; Corollaries 3.2-3.3, 4.8) rest on the
-    paper's deductions via external results (Inputs A-D) and geometric infrastructure not yet in
-    Mathlib, and are NOT formalized in Lean.
+    Input A(a)) are proved in the companion library lean/IsolatedPoints085/. The paper's
+    arithmetic-geometric theorems on curves, Jacobians, symmetric-power Mordell-Lang, heights, and
+    higher-dimensional Bombieri-Lang (Theorems 1.1-1.4, 3.1 Steps 2-5, 4.7, 5.4-5.6, 6.3-6.4;
+    Corollaries 3.2-3.3, 4.8) rest on external literature results (Inputs A-D) and geometric
+    infrastructure not yet in Mathlib, and are NOT formalized in Lean.
   authors:
   - Dave Goel
   license: Apache-2.0
@@ -48,12 +41,12 @@ project:
   - Dave Goel
 classification:
   arxiv:
-  - math.NT
   - math.AG
+  - math.NT
   msc2020:
-  - 11G30
-  - 14G05
   - 14C05
+  - 14G05
+  - 11G30
 sources:
 - title: >-
     Rank-Free Uniform Boundedness and Explicit Effective Heights in Every Degree: Isolated Points
@@ -125,17 +118,18 @@ sources:
 status:
   completeness: partial
   scope: >-
-    Formalizes three core standalone algebraic, spectral, and singularity engines in
-    lean/RegistryChallenge.lean and lean/RegistrySolution.lean (lem_2_2_chart_cutout_weight
-    conditional on hBrill; lem_4_4_spectral_descent unconditional;
-    lem_6_1_reid_tai_stabilizer unconditional) plus 26 supporting library modules in
-    lean/IsolatedPoints085/ (zero sorry, zero custom Lean axioms, zero native_decide in
+    Formalizes the uniform Chow-chart cutout degree bound lem_2_2_chart_cutout_weight (Lemma 2.2,
+    Part 2(b), conditional on Brill's equations hBrill) as the single compared target in
+    lean/RegistryChallenge.lean and lean/RegistrySolution.lean, backed by 26 supporting library
+    modules in lean/IsolatedPoints085/ (zero sorry, zero custom Lean axioms, zero native_decide in
     lean/IsolatedPoints085/ and lean/RegistrySolution.lean; lean/RegistryChallenge.lean carries the
-    3 deliberate statement-side sorry placeholders). Does NOT formalize the paper's curve,
-    Jacobian, Abel-Jacobi, height, symmetric-power Mordell-Lang, or higher-dimensional
-    Bombieri-Lang main theorems (Theorems 1.1-1.4, 3.1 Steps 2-5, 4.7, 5.4-5.6, 6.3-6.4;
-    Corollaries 3.2-3.3, 4.8), which depend on external results (Inputs A-D) and algebraic-geometry
-    infrastructure not yet in Mathlib.
+    single deliberate statement-side sorry placeholder). Supporting spectral descent and Reid-Tai
+    stabilizer modules remain proved in lean/IsolatedPoints085/ as companion library results and
+    are not listed in lean/comparator.json. Does NOT formalize the paper's curve, Jacobian,
+    Abel-Jacobi, height, symmetric-power Mordell-Lang, or higher-dimensional Bombieri-Lang main
+    theorems (Theorems 1.1-1.4, 3.1 Steps 2-5, 4.7, 5.4-5.6, 6.3-6.4; Corollaries 3.2-3.3, 4.8),
+    which depend on external results (Inputs A-D) and algebraic-geometry infrastructure not yet in
+    Mathlib.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -147,59 +141,60 @@ automation:
   - method: agent
     tool_setup: >-
       Under the author's direction, Anthropic Claude sessions authored the initial 26-module Lean
-      4.35.0 proof library (lean/IsolatedPoints085/); a Google Gemini integration session refined
+      4.35.0 proof library (lean/IsolatedPoints085/); Google Gemini integration sessions refined
       statements, packaged the standalone Palomar challenge/solution pair
       (lean/RegistryChallenge.lean, lean/RegistrySolution.lean), and assembled verification
-      scripts and metadata; and an independent Google Gemini verifier session (separate run, zero
+      scripts and metadata; and independent Google Gemini verifier sessions (separate runs, zero
       code authored) audited statements against the frozen v1.10 manuscript and independently
       verified the cold build, kernel axiom reports, kernel replay, and comparator checks.
 fidelity:
   divergences: >-
-    (1) Partial paper scope: only the algebraic, spectral, and stabilizer-representation engines of
-    Lemmas 2.2, 4.2, 4.4, 4.6, 6.1, Remark 6.5, and Theorem 3.1 Step 1 are formalized; full curve,
-    Jacobian, height, and Bombieri-Lang conclusions remain in the paper prose.
-    (2) Cited input hBrill: lem_2_2_chart_cutout_weight takes Brill-Gordan's degree-(d+1) cutout of
-    Split_d(P^N) cap V_0 over an algebraically closed field of characteristic 0 as the explicit
-    named Prop hypothesis hBrill (refereed; listed in sources).
-    (3) Finite-dimensional subspace in Lemma 4.4: the paper works in the infinite-dimensional real
-    space B^perp(Kbar) tensor R, whereas lem_4_4_spectral_descent takes an arbitrary
-    finite-dimensional real inner product space V. This matches the paper's application because
-    End(B^perp) tensor R has finite dimension at most 4g^2, so the cyclic subspace generated by
-    P_inv under End(B^perp) tensor R is finite-dimensional, contains P_inv, and is stable under Psi
-    and every projection pi_i.
-    (4) Permutation action in Lemma 6.1: tau acts on (C^m)^d by permuting summands via permMatrix
-    of Equiv.prodCongrLeft, with cycle count c = tau.partition.parts.card including fixed points.
+    (1) Partial paper scope: the compared target is Lemma 2.2, Part 2(b) on every Vandermonde
+    affine chart U_m; supporting algebraic, spectral, and stabilizer-representation engines of
+    Lemmas 2.2, 4.2, 4.4, 4.6, 6.1, Remark 6.5, and Theorem 3.1 Step 1 remain in the companion
+    library lean/IsolatedPoints085/, while full curve, Jacobian, height, and Bombieri-Lang
+    conclusions remain in the paper prose.
+    (2) Cited input hBrill: lem_2_2_chart_cutout_weight takes Brill-Gordan's degree-(d+1)
+    set-theoretic cutout of Split_d(P^N) cap V_0 (Set.range chowCoord) over an algebraically closed
+    field of characteristic 0 as the explicit named Prop hypothesis hBrill (refereed; listed in
+    sources).
+    (3) Pointwise chart transport: on U_m = {l_m(x) = sum_{j=0}^N m^j x_j != 0}, the projective
+    linear change of coordinates g_m : [x_0 : x_1 : ... : x_N] |-> [l_m(x) : x_1 : ... : x_N]
+    maps U_m onto V_0 with affine coordinates y'^(r)_i = x^(r)_{i+1} / l_m(x^(r)), and the theorem
+    states set-theoretic cutout in total degree at most max(d + 1, d * sigma) on the resulting
+    K-points of Sym^d X in affine Chow coordinates.
 review:
   status: agent-reviewed
   reviewers:
   - Google Gemini
   notes: >-
-    Independent statement audit against the frozen v1.10 manuscript passed. Independent cold
-    verification on Lean 4.35.0 (commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc) passed on commit
-    948104d0a097bdd5ab95c361605c7b6194778294 (tree 7b6f2b8f4be7120790c2c2c9927cf46413e4769c; all
-    Lean sources, comparator files, and build inputs carry over byte-identically): clean
-    scripts/check.sh (50 mapped declarations across 23 rows, AUDIT.md match, clean tree);
-    PrintAxioms.lean (3/3 Comparator targets) and full-library axiom scan (103/103 public theorems
-    in IsolatedPoints085/ and RegistrySolution.lean) strictly on [propext, Classical.choice,
-    Quot.sound]; whole-library scripts/kernel_replay.sh (26 olean modules plus declaration-free
-    parent replayed by leanchecker; leanexport 130/130 safe declarations, 43,112 records, SHA-256
-    b775fc1c2b4d601de98bdd3d79d094ad674d964826ebcd206092825d7818f3d6) accepted by all 6 export
-    checkers (leanchecker, leanchecker-paranoid, lean4lean, bundled nanoda_bin, con-leche
-    --verified, con-ron --verified) plus standalone nanoda 0.4.32 (44,949 declarations, 0 errors);
-    and sandboxed lake comparator passed in standard, external nanoda 0.4.32, and --paranoid modes
-    (Lean paranoid, lean4lean, nanoda, con-leche --verified, con-ron --verified, Lean default)
-    while rejecting a mutated-definition control (exit code 1).
+    Independent statement audit against the frozen v1.10 manuscript passed. All 26 library modules
+    in lean/IsolatedPoints085/ (and lean/IsolatedPoints085.lean) carry over byte-identically from
+    the independently cold-verified commit 948104d0a097bdd5ab95c361605c7b6194778294 (Lean 4.35.0,
+    100/100 library theorems strictly on [propext, Classical.choice, Quot.sound]; whole-library
+    kernel_replay across 6 checker invocations — leanchecker, leanchecker-paranoid sharing Lean's
+    default kernel, lean4lean, bundled nanoda_bin, con-leche --verified, con-ron --verified — plus
+    standalone nanoda 0.4.32, 43,112 records, SHA-256 b775fc1c..., 0 errors). For this focused
+    single-target Comparator revision (RegistryChallenge.lean, RegistrySolution.lean,
+    comparator.json), scripts/check.sh (48 distinct mapped declarations across 23 rows, AUDIT.md
+    match, FROZEN_STATEMENTS_SHA256SUMS match), PrintAxioms.lean ([propext, Classical.choice,
+    Quot.sound]), and sandboxed lake comparator passed in standard, external nanoda 0.4.32, and
+    --paranoid modes (6 checker invocations: Lean paranoid, lean4lean 10,850 decls, nanoda,
+    con-leche --verified 10,853 decls, con-ron --verified 10,853 decls, Lean default) while
+    rejecting a mutated-definition control on ChartIndex (exit code 1).
 alignment:
   namespace: IsolatedPoints085Registry
   statements:
   - source: >-
-      Lemma 2.2, Part 2(b) (uniform cutout weight of Sym^d X on every Vandermonde chart U_m,
+      Lemma 2.2, Part 2(b) (uniform cutout weight of Sym^d X on every Vandermonde affine chart U_m,
       conditional on Brill's equations hBrill): over an algebraically closed field K of
       characteristic 0, for any N, d, sigma, m in N and any family G of homogeneous polynomials in
-      K[X_0, ..., X_N] of degree at most sigma defining X subset P^N, assuming Split_d(P^N) cap V_0
-      (the range of chowCoord) is cut out in total degree at most d + 1 (hBrill), the affine image
-      of Sym^d X on chart U_m (points with l_m(x^(r)) = sum_j m^j x^(r)_j != 0 transported via g_m
-      to y'^(r)_i = x^(r)_{i+1} / l_m(x^(r))) is cut out in total degree at most max(d + 1, d*sigma)
+      K[X_0, ..., X_N] of degrees at most sigma defining X subset P^N, assuming Split_d(P^N) cap V_0
+      (Set.range chowCoord) is cut out set-theoretically in total degree at most d + 1 (hBrill),
+      the affine Chow-coordinate image of Sym^d X on chart U_m (d-tuples x^(1), ..., x^(d) on X
+      with l_m(x^(r)) = sum_{j=0}^N m^j x^(r)_j != 0 transported via g_m to y'^(r)_i =
+      x^(r)_{i+1} / l_m(x^(r))) is cut out set-theoretically in total degree at most
+      max(d + 1, d * sigma)
     lean: IsolatedPoints085Registry.lem_2_2_chart_cutout_weight
     module: RegistryChallenge
     status: proved
@@ -207,32 +202,3 @@ alignment:
       Proved in IsolatedPoints085.ChartsAll (chart_cutout_weight_all) from Lean's three standard
       axioms given the explicit cited hypothesis hBrill (Brill 1893, Gordan 1894, GKZ 1994 Ch. 4
       Sec. 2.H Thm 2.12, Briand 2010 Thm 1).
-  - source: >-
-      Lemma 4.4(2) (Poincare-Rosati eigenvalue descent inequality on a finite-dimensional real
-      inner product space V): for orthogonal projections pi_1, ..., pi_s (self-adjoint idempotents)
-      on V, d_1 >= 0, Psi = d_1 sum_{i=1}^s pi_i, and a monic polynomial q in Z[X] whose image in
-      R[X] has deg q real roots counted with multiplicity all lying in (0, s * d_1] and containing
-      every eigenvalue of Psi, if ||pi_i x|| <= U for every i then ||x||^2 <= (s * d_1)^(deg q) * U^2
-    lean: IsolatedPoints085Registry.lem_4_4_spectral_descent
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem; proved in IsolatedPoints085.SpectralDescent
-      (spectral_descent) using the integral spectral floor of IsolatedPoints085.SpectralFloor.
-  - source: >-
-      Lemma 6.1(1)-(3) (stabilizer fixed space, zero pseudo-reflections, characteristic polynomial,
-      complex eigenvalues, exact Reid-Tai age, and determinant): for any d, m in N and tau in S_d
-      acting on (C^m)^d by permuting the d summands (LinearMap.funLeft and permutation matrix of
-      (r, j) |-> (tau r, j) on Fin d x Fin m), the fixed space has dimension m * c (codimension
-      >= 2 for m >= 2, tau != 1, hence zero pseudo-reflections), the characteristic polynomial is
-      (prod_{l in tau.partition.parts} (X^l - 1))^m, all normalized angles theta in
-      reidTaiAngles tau m lie in [0, 1), the eigenvalue multiset is {exp(2 pi i theta)}, the exact
-      Reid-Tai age is m * (d - c) / 2 (c = tau.partition.parts.card, fixed points included),
-      tau != 1 implies age >= m/2 (>= 1 for m >= 2, > 1 for m >= 3), and det = (sgn tau)^m with
-      every even power equal to 1
-    lean: IsolatedPoints085Registry.lem_6_1_reid_tai_stabilizer
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem; proved in IsolatedPoints085.ReidTaiFixed,
-      IsolatedPoints085.ReidTaiAge, and IsolatedPoints085.PermDeterminant.

@@ -2,9 +2,7 @@
   "challenge_module": "RegistryChallenge",
   "solution_module": "RegistrySolution",
   "theorem_names": [
-    "IsolatedPoints085Registry.lem_2_2_chart_cutout_weight",
-    "IsolatedPoints085Registry.lem_4_4_spectral_descent",
-    "IsolatedPoints085Registry.lem_6_1_reid_tai_stabilizer"
+    "IsolatedPoints085Registry.lem_2_2_chart_cutout_weight"
   ],
   "definition_names": [],
   "permitted_axioms": [

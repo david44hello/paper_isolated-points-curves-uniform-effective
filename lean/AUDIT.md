@@ -1,6 +1,6 @@
 # Kernel axiom audit
 
-Lean reported dependencies for 50 distinct declarations in 23 mapped rows of CLAIM_MAP.tsv. Rows without a declaration: 32.
+Lean reported dependencies for 48 distinct declarations in 23 mapped rows of CLAIM_MAP.tsv. Rows without a declaration: 32.
 
 The permitted kernel axioms are `propext`, `Classical.choice` and `Quot.sound`. CLAIM_MAP.tsv describes the scope of each statement.
 
@@ -54,5 +54,3 @@ The permitted kernel axioms are `propext`, `Classical.choice` and `Quot.sound`. 
 | `IsolatedPoints085.tricanonical_chart_cutout_all` | 18 | `Classical.choice`, `Quot.sound`, `propext` |
 | `IsolatedPoints085.vandermonde_chart_cover` | 11 | `Classical.choice`, `Quot.sound`, `propext` |
 | `IsolatedPoints085Registry.lem_2_2_chart_cutout_weight` | 16 | `Classical.choice`, `Quot.sound`, `propext` |
-| `IsolatedPoints085Registry.lem_4_4_spectral_descent` | 31 | `Classical.choice`, `Quot.sound`, `propext` |
-| `IsolatedPoints085Registry.lem_6_1_reid_tai_stabilizer` | 46 | `Classical.choice`, `Quot.sound`, `propext` |
